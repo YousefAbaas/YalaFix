@@ -34,21 +34,19 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       if (!mounted) return;
 
-      Navigator.of(context).pushAndRemoveUntil(
+      final navigator = Navigator.of(context);
+      navigator.pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (_) => HomeScreen(
             userName: 'بك',
             userEmail: session.user.email,
             onLogout: () {
               AuthApi.instance.logout().then((_) {
-                if (!mounted) return;
-                Navigator.of(context).pushAndRemoveUntil(
+                navigator.pushAndRemoveUntil(
                   MaterialPageRoute(builder: (_) => const WelcomeScreen()),
                   (_) => false,
                 );
-              }).catchError((_) {
-                if (mounted) showMsg(context, 'تعذّر إنهاء الجلسة محلياً');
-              });
+              }).catchError((_) {});
             },
           ),
         ),
