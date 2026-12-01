@@ -4,6 +4,7 @@ import '../widgets.dart';
 import 'home_screen.dart';
 import 'signup_flow.dart';
 import 'forgot_password_screen.dart';
+import 'welcome_screen.dart';
 import '../services/auth_api.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -41,7 +42,10 @@ class _LoginScreenState extends State<LoginScreen> {
             onLogout: () {
               AuthApi.instance.logout().then((_) {
                 if (!mounted) return;
-                Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const WelcomeScreen()),
+                  (_) => false,
+                );
               }).catchError((_) {
                 if (mounted) showMsg(context, 'تعذّر إنهاء الجلسة محلياً');
               });
