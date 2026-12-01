@@ -241,7 +241,7 @@ class AuthApi {
     final code = error['code']?.toString() ?? 'http_${response.statusCode}';
     final message = error['message']?.toString() ??
         'The request could not be completed (HTTP ' +
-            response.statusCode.toString() + ' ).';
+            response.statusCode.toString() + ').';
     final detailsValue = error['details'];
     return ApiException(
       statusCode: response.statusCode,
