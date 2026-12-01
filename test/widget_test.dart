@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yalafix/main.dart';
+import 'package:yalafix/screens/forgot_password_screen.dart';
 import 'package:yalafix/screens/home_screen.dart';
 
 void main() {
@@ -28,5 +29,17 @@ void main() {
 
     expect(find.textContaining('طلب #1239'), findsOneWidget);
     expect(find.textContaining('طلب #4567'), findsNothing);
+  });
+
+  testWidgets('password recovery advances from email to verification code UI', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ForgotPasswordScreen()));
+
+    expect(find.text('نسيت كلمة المرور'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'test@example.com');
+    await tester.tap(find.text('إرسال رمز التحقق'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('أدخل رمز التحقق المكوّن من 6 أرقام'), findsOneWidget);
+    expect(find.text('تأكيد الرمز'), findsOneWidget);
   });
 }
