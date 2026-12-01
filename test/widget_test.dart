@@ -22,7 +22,7 @@ void main() {
     expect(find.textContaining('طلب #1239'), findsOneWidget);
     expect(find.textContaining('طلب #4567'), findsOneWidget);
 
-    await tester.tap(find.text('تم الإنجاز'));
+    await tester.tap(find.text('تم الإنجاز').first);
     await tester.pumpAndSettle();
 
     expect(find.textContaining('طلب #1239'), findsOneWidget);
