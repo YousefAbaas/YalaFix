@@ -91,7 +91,14 @@ const List<_Warranty> _warranties = [
 
 class HomeScreen extends StatefulWidget {
   final String userName;
-  const HomeScreen({super.key, this.userName = 'ليلى'});
+  final String userEmail;
+  final VoidCallback? onLogout;
+  const HomeScreen({
+    super.key,
+    this.userName = 'ليلى',
+    this.userEmail = '',
+    this.onLogout,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -158,6 +165,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _MessagesPage(onOpen: () => _openPage('chat')),
         _ProfilePage(
           userName: widget.userName,
+          userEmail: widget.userEmail,
+          onLogout: widget.onLogout,
           onWarranties: () => _openPage('warranties'),
           onNotifications: () => _openPage('notifications'),
         ),
@@ -961,12 +970,16 @@ class _MessagesPageState extends State<_MessagesPage> {
 
 class _ProfilePage extends StatelessWidget {
   final String userName;
+  final String userEmail;
+  final VoidCallback? onLogout;
   final VoidCallback onWarranties;
   final VoidCallback onNotifications;
   const _ProfilePage({
     required this.userName,
+    required this.userEmail,
     required this.onWarranties,
     required this.onNotifications,
+    this.onLogout,
   });
 
   @override
@@ -1005,8 +1018,8 @@ class _ProfilePage extends StatelessWidget {
                     children: [
                       Text(userName.isEmpty ? 'ليلى عنقا' : userName,
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
-                      const Text('lalaanka2003@gmail.com',
-                        style: TextStyle(color: Color(0xFFD4DDF2), fontSize: 12)),
+                      Text(userEmail.isEmpty ? 'لم يتم تحديد البريد الإلكتروني' : userEmail,
+                        style: const TextStyle(color: Color(0xFFD4DDF2), fontSize: 12)),
                     ],
                   ),
                   const SizedBox(width: 12),
@@ -1059,7 +1072,7 @@ class _ProfilePage extends StatelessWidget {
                 width: double.infinity,
                 height: 44,
                 child: OutlinedButton.icon(
-                  onPressed: () => showMsg(context, 'تسجيل الخروج يحتاج إلى ربط المصادقة'),
+                  onPressed: onLogout ?? () => showMsg(context, 'لا توجد جلسة مسجلة للخروج منها'),
                   icon: const Icon(Icons.logout, size: 17),
                   label: const Text('تسجيل الخروج'),
                   style: OutlinedButton.styleFrom(
