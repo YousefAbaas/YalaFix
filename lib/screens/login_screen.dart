@@ -3,6 +3,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'home_screen.dart';
 import 'signup_flow.dart';
+import 'forgot_password_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -52,7 +53,8 @@ class _LoginScreenState extends State<LoginScreen> {
             error: _passErr),
         const SizedBox(height: 16),
         TextButton(
-          onPressed: () => showMsg(context, 'قريباً: استعادة كلمة المرور'),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => const ForgotPasswordScreen())),
           child: const Text('نسيت كلمة المرور',
               style: TextStyle(
                   color: AppColors.navy,
