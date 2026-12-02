@@ -6,7 +6,11 @@ import 'package:http/http.dart' as http;
 
 /// Central API configuration for the YalaFix customer Flutter app.
 class ApiConfig {
-  static const String baseUrl = 'https://yalafix.147-45-79-108.sslip.io';
+  /// Override per build: flutter run --dart-define=API_BASE_URL=https://api.example.com
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://yalafix.147-45-79-108.sslip.io',
+  );
 
   static Uri endpoint(String path) {
     final normalizedPath = path.startsWith('/') ? path : '/$path';
@@ -59,18 +63,59 @@ class AuthSession {
   });
 }
 
+
+/// Minimal key-value store so session logic can be tested without platform plugins.
+abstract class TokenStore {
+  Future<String?> read(String key);
+  Future<void> write(String key, String value);
+  Future<void> delete(String key);
+}
+
+class SecureTokenStore implements TokenStore {
+  const SecureTokenStore();
+  static const FlutterSecureStorage _storage = FlutterSecureStorage();
+
+  @override
+  Future<String?> read(String key) => _storage.read(key: key);
+  @override
+  Future<void> write(String key, String value) =>
+      _storage.write(key: key, value: value);
+  @override
+  Future<void> delete(String key) => _storage.delete(key: key);
+}
+
+class MemoryTokenStore implements TokenStore {
+  final Map<String, String> _values = {};
+
+  @override
+  Future<String?> read(String key) async => _values[key];
+  @override
+  Future<void> write(String key, String value) async => _values[key] = value;
+  @override
+  Future<void> delete(String key) async => _values.remove(key);
+}
+
 /// JWT authentication for verified, active customer accounts.
 /// Admin credentials are never embedded in the mobile application.
 class AuthApi {
-  AuthApi._();
+  AuthApi._()
+      : _client = http.Client(),
+        _store = const SecureTokenStore();
+
+  /// Creates an instance with injected dependencies (used by unit tests).
+  AuthApi.custom({required http.Client client, required TokenStore store})
+      : _client = client,
+        _store = store;
+
   static final AuthApi instance = AuthApi._();
 
   static const String _accessKey = 'yalafix.auth.access';
   static const String _refreshKey = 'yalafix.auth.refresh';
   static const String _userKey = 'yalafix.auth.user';
-  static const FlutterSecureStorage _storage = FlutterSecureStorage();
 
-  final http.Client _client = http.Client();
+  final http.Client _client;
+  final TokenStore _store;
+  Future<String>? _refreshing;
 
   Future<AuthSession> login({
     required String email,
@@ -122,7 +167,7 @@ class AuthApi {
   /// Exchanges the saved refresh token for a new access token.
   /// Call this when a protected API request reports an expired access token.
   Future<String> refreshAccessToken() async {
-    final refresh = await _storage.read(key: _refreshKey);
+    final refresh = await _store.read(_refreshKey);
     if (refresh == null || refresh.isEmpty) {
       throw const ApiException(
         statusCode: 401,
@@ -150,14 +195,14 @@ class AuthApi {
         message: 'The server returned an incomplete token-refresh response.',
       );
     }
-    await _storage.write(key: _accessKey, value: access);
+    await _store.write(_accessKey, access);
     return access;
   }
 
-  Future<String?> readAccessToken() => _storage.read(key: _accessKey);
+  Future<String?> readAccessToken() => _store.read(_accessKey);
 
   Future<AuthUser?> readSavedUser() async {
-    final raw = await _storage.read(key: _userKey);
+    final raw = await _store.read(_userKey);
     if (raw == null || raw.isEmpty) return null;
     try {
       final value = jsonDecode(raw);
@@ -184,14 +229,95 @@ class AuthApi {
     };
   }
 
+  /// Returns the saved customer when a refresh token and user are stored.
+  /// Never throws: any storage problem is treated as "no session".
+  Future<AuthUser?> restoreSession() async {
+    try {
+      final refresh = await _store.read(_refreshKey);
+      if (refresh == null || refresh.isEmpty) return null;
+      final user = await readSavedUser();
+      if (user == null || user.role.toUpperCase() != 'CUSTOMER') return null;
+      return user;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Sends an authenticated JSON request. On HTTP 401 the access token is
+  /// refreshed once (shared between concurrent callers) and the request retried.
+  Future<http.Response> authorizedSend(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final token = await readAccessToken();
+    if (token == null || token.isEmpty) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'not_authenticated',
+        message: 'Please sign in before accessing this resource.',
+      );
+    }
+
+    final first = await _sendWithToken(method, path, token, body);
+    if (first.statusCode != 401) return first;
+
+    // Another request may already have refreshed the token.
+    final current = await readAccessToken();
+    final fresh = (current != null && current.isNotEmpty && current != token)
+        ? current
+        : await _refreshOnce();
+    return _sendWithToken(method, path, fresh, body);
+  }
+
+  Future<String> _refreshOnce() {
+    final inFlight = _refreshing;
+    if (inFlight != null) return inFlight;
+    final future = refreshAccessToken().whenComplete(() => _refreshing = null);
+    _refreshing = future;
+    return future;
+  }
+
+  Future<http.Response> _sendWithToken(
+    String method,
+    String path,
+    String token,
+    Map<String, dynamic>? body,
+  ) async {
+    final request = http.Request(method.toUpperCase(), ApiConfig.endpoint(path))
+      ..headers.addAll({
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+        if (body != null) 'Content-Type': 'application/json',
+      });
+    if (body != null) request.body = jsonEncode(body);
+    try {
+      final streamed =
+          await _client.send(request).timeout(const Duration(seconds: 25));
+      return await http.Response.fromStream(streamed);
+    } on TimeoutException {
+      throw const ApiException(
+        statusCode: 0,
+        code: 'request_timeout',
+        message: 'The server took too long to respond. Please try again.',
+      );
+    } on http.ClientException {
+      throw const ApiException(
+        statusCode: 0,
+        code: 'network_error',
+        message: 'Unable to reach the YalaFix server. Check your connection.',
+      );
+    }
+  }
+
   /// Clears the local session; no server logout route was documented.
   Future<void> logout() => clearSession();
 
   Future<void> clearSession() async {
     await Future.wait([
-      _storage.delete(key: _accessKey),
-      _storage.delete(key: _refreshKey),
-      _storage.delete(key: _userKey),
+      _store.delete(_accessKey),
+      _store.delete(_refreshKey),
+      _store.delete(_userKey),
     ]);
   }
 
@@ -201,9 +327,9 @@ class AuthApi {
     required AuthUser user,
   }) async {
     await Future.wait([
-      _storage.write(key: _accessKey, value: accessToken),
-      _storage.write(key: _refreshKey, value: refreshToken),
-      _storage.write(key: _userKey, value: jsonEncode(user.toJson())),
+      _store.write(_accessKey, accessToken),
+      _store.write(_refreshKey, refreshToken),
+      _store.write(_userKey, jsonEncode(user.toJson())),
     ]);
   }
 

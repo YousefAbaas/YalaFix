@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'home_screen.dart';
 import 'signup_flow.dart';
 import 'forgot_password_screen.dart';
-import 'welcome_screen.dart';
+import 'session_gate.dart';
 import '../services/auth_api.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -34,24 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       if (!mounted) return;
 
-      final navigator = Navigator.of(context);
-      navigator.pushAndRemoveUntil(
-        MaterialPageRoute(
-          builder: (_) => HomeScreen(
-            userName: 'بك',
-            userEmail: session.user.email,
-            onLogout: () {
-              AuthApi.instance.logout().then((_) {
-                navigator.pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (_) => const WelcomeScreen()),
-                  (_) => false,
-                );
-              }).catchError((_) {});
-            },
-          ),
-        ),
-        (_) => false,
-      );
+      openHome(context, session.user);
     } on ApiException catch (error) {
       if (!mounted) return;
       if (error.code == 'email_not_verified') {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   static const primary = Color(0xFF234A9C);
@@ -21,6 +20,8 @@ ThemeData buildTheme() {
     colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary, primary: AppColors.primary),
     scaffoldBackgroundColor: Colors.white,
+    // Bundled font: no network fetch at startup, works offline.
+    fontFamily: 'Tajawal',
   );
-  return base.copyWith(textTheme: GoogleFonts.tajawalTextTheme(base.textTheme));
+  return base;
 }
