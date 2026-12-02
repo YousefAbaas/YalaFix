@@ -119,6 +119,34 @@ class AuthApi {
     return AuthSession(accessToken: access, refreshToken: refresh, user: user);
   }
 
+  /// Restores a previously saved customer session without making a network
+  /// request. Protected API calls can refresh the access token when needed.
+  Future<AuthSession?> restoreSession() async {
+    final access = await _storage.read(key: _accessKey);
+    final refresh = await _storage.read(key: _refreshKey);
+    final user = await readSavedUser();
+
+    final validSession = access != null &&
+        access.isNotEmpty &&
+        refresh != null &&
+        refresh.isNotEmpty &&
+        user != null &&
+        user.id.isNotEmpty &&
+        user.email.isNotEmpty &&
+        user.role.toUpperCase() == 'CUSTOMER';
+
+    if (!validSession) {
+      await clearSession();
+      return null;
+    }
+
+    return AuthSession(
+      accessToken: access,
+      refreshToken: refresh,
+      user: user,
+    );
+  }
+
   /// Exchanges the saved refresh token for a new access token.
   /// Call this when a protected API request reports an expired access token.
   Future<String> refreshAccessToken() async {
