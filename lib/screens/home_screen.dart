@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../features/assistant/assistant_screen.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -39,7 +40,8 @@ class HomeScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 16, height: 1.5)),
               const SizedBox(height: 10),
               SecondaryButton('بدء تشخيص جديد',
-                  onPressed: () => showMsg(context, 'قريباً: التشخيص بالذكاء الاصطناعي')),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const AssistantScreen()))),
             ]),
           ),
           const SizedBox(height: 36),
