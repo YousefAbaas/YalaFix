@@ -1,9 +1,115 @@
 # YalaFix
-1. flutter create . --org com.yalafix --project-name yalafix   (generates android/ios folders; keeps lib/ and pubspec.yaml)
-2. flutter pub get
-3. flutter run
 
-Assets (optional, drop into assets/images/): logo.png, onboarding1.png, onboarding2.png, onboarding3.png
+YalaFix is a home-maintenance services platform being developed as a university graduation project. This repository currently contains the Flutter customer application.
 
-Android: add to AndroidManifest.xml -> ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, CAMERA, POST_NOTIFICATIONS
-iOS: add to Info.plist -> NSLocationWhenInUseUsageDescription, NSCameraUsageDescription
+## Current application scope
+
+- Onboarding, welcome, sign-in and sign-up UI.
+- Customer-only JWT sign-in against the documented authentication API.
+- Secure local storage for access and refresh tokens.
+- Local session restoration when the app starts.
+- Customer home, orders, messages and profile navigation.
+- Order, warranty, notification, chat and diagnosis interface previews.
+
+Some service areas are still presentation prototypes. They must not be treated as live backend integrations until the corresponding API contract is supplied and implemented.
+
+## Technology
+
+- Flutter / Dart
+- Material Design
+- `http` for API requests
+- `flutter_secure_storage` for authentication credentials
+- GitHub Actions for static analysis and automated tests
+
+## Getting started
+
+### Requirements
+
+- Flutter stable (Dart SDK constraint: `>=3.3.0 <4.0.0`)
+- Android Studio with Android SDK and Android SDK Command-line Tools
+- An Android emulator or physical Android device for device testing
+
+### Run locally
+
+From the repository root:
+
+```bash
+flutter doctor -v
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+If Android licenses have not been accepted:
+
+```bash
+flutter doctor --android-licenses
+```
+
+If `sdkmanager` is missing, open Android Studio → SDK Manager → SDK Tools and install **Android SDK Command-line Tools (latest)** and **Android SDK Platform-Tools**.
+
+## Authentication API
+
+The current base URL is configured in `lib/services/auth_api.dart`.
+
+Only these routes are currently confirmed by the backend contract:
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | `/api/v1/auth/login/` | Sign in with email and password |
+| POST | `/api/v1/auth/token/refresh/` | Exchange a refresh token for a new access token |
+
+The login response is expected to contain `access`, `refresh`, and `user` with `id`, `email`, and `role`.
+
+The mobile application accepts the `CUSTOMER` role only. Technician accounts belong in a separate technician client; administrator access is not part of this app.
+
+### Integration boundaries
+
+The following areas remain UI/local-data previews because their endpoint paths and request/response schemas have not yet been provided:
+
+- Registration and email verification
+- Password reset and OTP
+- Customer profile
+- Orders and order status updates
+- Warranty records and documents
+- Image/file uploads
+- Messaging and chat
+- Notifications
+- AI-assisted diagnosis and urgent-service requests
+
+Do not add guessed endpoint paths or assume that sample data represents live server records. When the backend OpenAPI contract becomes available, implement each integration against its documented schema and add request/response tests.
+
+## Project structure
+
+```text
+lib/
+  main.dart
+  theme.dart
+  widgets.dart
+  screens/
+    app_entry_screen.dart
+    home_screen.dart
+    login_screen.dart
+    onboarding_screen.dart
+    welcome_screen.dart
+    ...
+  services/
+    auth_api.dart
+test/
+  auth_api_test.dart
+  widget_test.dart
+.github/
+  workflows/
+    flutter-checks.yml
+```
+
+## Quality checks
+
+GitHub Actions runs package resolution, `flutter analyze`, and `flutter test` for pull requests targeting `master` and pushes to the active development branch.
+
+A passing CI run confirms those automated checks only; it does not replace testing on an Android emulator or physical device.
+
+## Development workflow
+
+The active UI/authentication work is maintained on `feat/figma-core-navigation` and proposed through a pull request. Keep changes on the feature branch until they have been reviewed; do not commit unfinished work directly to `master.
