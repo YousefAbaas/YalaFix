@@ -126,16 +126,14 @@ class AuthApi {
     final refresh = await _storage.read(key: _refreshKey);
     final user = await readSavedUser();
 
-    final validSession = access != null &&
-        access.isNotEmpty &&
-        refresh != null &&
-        refresh.isNotEmpty &&
-        user != null &&
-        user.id.isNotEmpty &&
-        user.email.isNotEmpty &&
-        user.role.toUpperCase() == 'CUSTOMER';
-
-    if (!validSession) {
+    if (access == null ||
+        access.isEmpty ||
+        refresh == null ||
+        refresh.isEmpty ||
+        user == null ||
+        user.id.isEmpty ||
+        user.email.isEmpty ||
+        user.role.toUpperCase() != 'CUSTOMER') {
       await clearSession();
       return null;
     }
