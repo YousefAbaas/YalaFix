@@ -19,6 +19,7 @@ Some service areas are still presentation prototypes. They must not be treated a
 - Material Design
 - `http` for API requests
 - `flutter_secure_storage` for authentication credentials
+- `flutter_launcher_icons` for Android and iOS launcher icons
 - GitHub Actions for static analysis, tests and Android debug builds
 
 ## Getting started
@@ -36,10 +37,13 @@ From the repository root:
 ```bash
 flutter doctor -v
 flutter pub get
+dart run flutter_launcher_icons
 flutter analyze
 flutter test
 flutter run
 ```
+
+The launcher icon source is `assets/images/logo.png`. Run the icon-generation command after `flutter pub get` to refresh the native Android and iOS app icon files. GitHub Actions also generates the icons before running its checks and Android debug build.
 
 To build an Android debug APK:
 
@@ -120,7 +124,7 @@ test/
 
 ## Quality checks
 
-GitHub Actions runs package resolution, `flutter analyze`, `flutter test`, and `flutter build apk --debug` for pull requests targeting `master` and pushes to the active development branch.
+GitHub Actions runs package resolution, launcher icon generation, `flutter analyze`, `flutter test`, and `flutter build apk --debug` for pull requests targeting `master` and pushes to the active development branch.
 
 A passing CI run confirms those automated checks and the Android debug build only; it does not replace testing on a physical device or emulator. iOS compilation is not currently part of this workflow.
 
