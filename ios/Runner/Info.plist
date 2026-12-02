@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>YalaFix uses your location to set your service address and match you with nearby technicians.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>YalaFix uses the camera so you can photograph the problem for diagnosis.</string>
 </dict>
 </plist>
