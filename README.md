@@ -19,7 +19,7 @@ Some service areas are still presentation prototypes. They must not be treated a
 - Material Design
 - `http` for API requests
 - `flutter_secure_storage` for authentication credentials
-- GitHub Actions for static analysis and automated tests
+- GitHub Actions for static analysis, tests and Android debug builds
 
 ## Getting started
 
@@ -41,6 +41,12 @@ flutter test
 flutter run
 ```
 
+To build an Android debug APK:
+
+```bash
+flutter build apk --debug
+```
+
 If Android licenses have not been accepted:
 
 ```bash
@@ -48,6 +54,14 @@ flutter doctor --android-licenses
 ```
 
 If `sdkmanager` is missing, open Android Studio → SDK Manager → SDK Tools and install **Android SDK Command-line Tools (latest)** and **Android SDK Platform-Tools**.
+
+## Platform configuration
+
+- Android application ID / namespace: `com.yalafix.yalafix`.
+- Android declares internet access and foreground coarse/fine location permissions.
+- iOS includes the foreground location usage description required by the location permission flow.
+- Location is requested only while the app is in use; background location access is not configured.
+- Configure a production Android signing key before publishing a release build. The current release signing configuration uses the debug key for local testing only.
 
 ## Authentication API
 
@@ -106,9 +120,9 @@ test/
 
 ## Quality checks
 
-GitHub Actions runs package resolution, `flutter analyze`, and `flutter test` for pull requests targeting `master` and pushes to the active development branch.
+GitHub Actions runs package resolution, `flutter analyze`, `flutter test`, and `flutter build apk --debug` for pull requests targeting `master` and pushes to the active development branch.
 
-A passing CI run confirms those automated checks only; it does not replace testing on an Android emulator or physical device.
+A passing CI run confirms those automated checks and the Android debug build only; it does not replace testing on a physical device or emulator. iOS compilation is not currently part of this workflow.
 
 ## Development workflow
 
