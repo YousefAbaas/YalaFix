@@ -112,4 +112,4 @@ A passing CI run confirms those automated checks only; it does not replace testi
 
 ## Development workflow
 
-The active UI/authentication work is maintained on `feat/figma-core-navigation` and proposed through a pull request. Keep changes on the feature branch until they have been reviewed; do not commit unfinished work directly to `master.
+The active UI/authentication work is maintained on `feat/figma-core-navigation` and proposed through a pull request. Keep changes on the feature branch until they have been reviewed; do not commit unfinished work directly to `master`.
