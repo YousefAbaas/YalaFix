@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'theme.dart';
-import 'screens/onboarding_screen.dart';
+import 'screens/session_gate.dart';
 
-void main() => runApp(const YalaFixApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const YalaFixApp());
+}
 
 class YalaFixApp extends StatelessWidget {
   const YalaFixApp({super.key});
@@ -21,7 +24,7 @@ class YalaFixApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: buildTheme(),
-      home: const OnboardingScreen(),
+      home: const SessionGate(),
     );
   }
 }
