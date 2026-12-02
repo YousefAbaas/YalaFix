@@ -7,13 +7,15 @@ import 'package:yalafix/screens/home_screen.dart';
 void main() {
   testWidgets('application starts with the Arabic onboarding screen', (tester) async {
     await tester.pumpWidget(const YalaFixApp());
+    // The session gate resolves (no saved session in tests) before onboarding shows.
+    await tester.pumpAndSettle();
 
     expect(find.text('شخّص العطل بالذكاء الاصطناعي'), findsOneWidget);
     expect(find.text('تخطي'), findsOneWidget);
   });
 
   testWidgets('home screen opens the orders tab and filters completed requests', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen(userName: 'ليلى')));
 
     expect(find.text('أهلاً ليلى'), findsOneWidget);
 

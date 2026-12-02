@@ -95,7 +95,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback? onLogout;
   const HomeScreen({
     super.key,
-    this.userName = 'ليلى',
+    this.userName = '',
     this.userEmail = '',
     this.onLogout,
   });
@@ -176,12 +176,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _background,
-      body: SafeArea(bottom: false, child: _buildContent()),
-      bottomNavigationBar: _BottomNav(
-        selected: _page == null ? _tab : -1,
-        onTap: _selectTab,
+    return PopScope(
+      // System back closes a sub-page first, then returns to the first tab.
+      canPop: _page == null && _tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_page != null) {
+          _back();
+        } else if (_tab != 0) {
+          _selectTab(0);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: _background,
+        body: SafeArea(bottom: false, child: _buildContent()),
+        bottomNavigationBar: _BottomNav(
+          selected: _page == null ? _tab : -1,
+          onTap: _selectTab,
+        ),
       ),
     );
   }
@@ -305,7 +317,7 @@ class _HomeTab extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text('أهلاً ' + (userName.isEmpty ? 'ليلى' : userName),
+                Text(userName.isEmpty ? 'أهلاً بك' : 'أهلاً ' + userName,
                   style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const Text('كيف حال احتياجاتك المنزلية اليوم؟',
                   style: TextStyle(color: AppColors.hint, fontSize: 12)),
@@ -1016,7 +1028,7 @@ class _ProfilePage extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(userName.isEmpty ? 'ليلى عنقا' : userName,
+                      Text(userName.isEmpty ? 'عميل YalaFix' : userName,
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
                       Text(userEmail.isEmpty ? 'لم يتم تحديد البريد الإلكتروني' : userEmail,
                         style: const TextStyle(color: Color(0xFFD4DDF2), fontSize: 12)),
