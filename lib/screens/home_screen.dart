@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import '../animations.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'ai_chat_screen.dart';
+import 'messages_screen.dart';
 
 /// Set to false to preview the empty state ("ليس لديك طلبات صيانة").
 const bool kDemoData = true;
@@ -16,6 +19,7 @@ const _requests = [
   _Request('طلب #4567 -السخان معطل', '30/5/2026', false),
 ];
 
+/// Home tab. Hosted by [MainShell] (which provides the Scaffold + nav bar).
 class HomeScreen extends StatelessWidget {
   final String userName;
   const HomeScreen({super.key, this.userName = 'ليلى'});
@@ -23,67 +27,90 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final requests = kDemoData ? _requests : const <_Request>[];
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(16), children: [
-          Text('أهلاً ${userName.isEmpty ? 'ليلى' : userName}',
-              style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 14),
-          _box(
-            radius: 10,
-            fill: Colors.white,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('ما المشكلة؟', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-              const SizedBox(height: 8),
-              const Text('دع مساعدك الذي يشخّص العطل ويقترح حلول أولية بسيطة',
-                  style: TextStyle(fontSize: 16, height: 1.5)),
-              const SizedBox(height: 10),
-              SecondaryButton('بدء تشخيص جديد',
-                  onPressed: () => showMsg(context, 'قريباً: التشخيص بالذكاء الاصطناعي')),
-            ]),
-          ),
-          const SizedBox(height: 36),
-          _section('طلبات جارية'),
-          if (requests.isEmpty)
-            _box(
-              child: const SizedBox(
-                height: 100,
-                child: Center(
-                    child: Text('ليس لديك طلبات صيانة',
-                        style: TextStyle(color: AppColors.hint, fontSize: 16))),
-              ),
-            )
-          else
-            for (final r in requests) ...[
-              _box(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    Expanded(
-                        child: Text(r.title,
-                            style: const TextStyle(
-                                color: AppColors.navy, fontWeight: FontWeight.w700, fontSize: 14))),
-                    _StatusChip(done: r.done),
-                  ]),
-                  const SizedBox(height: 10),
-                  _footer(r.date),
-                ]),
-              ),
-              const SizedBox(height: 12),
-            ],
-          if (requests.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            _section('ضمان نشط'),
-            _box(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('لابتوب DELL',
-                    style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.w800, fontSize: 14)),
-                const SizedBox(height: 18),
-                _footer('30/5/2026'),
-              ]),
-            ),
-          ],
+    final name = userName.isEmpty ? 'ليلى' : userName;
+    final blocks = <Widget>[
+      _box(
+        radius: 10,
+        fill: Colors.white,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('ما المشكلة؟',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+          const SizedBox(height: 8),
+          const Text('دع مساعدك الذكي يشخّص العطل ويقترح حلولاً أولية بسيطة',
+              style: TextStyle(fontSize: 16, height: 1.5)),
+          const SizedBox(height: 10),
+          SecondaryButton('بدء تشخيص جديد',
+              onPressed: () => Navigator.of(context)
+                  .push(appRoute(AiChatScreen(userName: name)))),
         ]),
       ),
+      const SizedBox(height: 24),
+      _section('طلبات جارية'),
+      if (requests.isEmpty)
+        _box(
+          child: const SizedBox(
+            height: 100,
+            child: Center(
+                child: Text('ليس لديك طلبات صيانة',
+                    style: TextStyle(color: AppColors.hint, fontSize: 16))),
+          ),
+        )
+      else
+        for (final r in requests) ...[
+          Pressable(
+            onTap: () => showMsg(context, 'قريباً: تفاصيل الطلب'),
+            child: _box(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Expanded(
+                      child: Text(r.title,
+                          style: const TextStyle(
+                              color: AppColors.navy,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14))),
+                  _StatusChip(done: r.done),
+                ]),
+                const SizedBox(height: 10),
+                _footer(r.date),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+      if (requests.isNotEmpty) ...[
+        const SizedBox(height: 24),
+        _section('ضمان نشط'),
+        _box(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('لابتوب DELL',
+                style: TextStyle(
+                    color: AppColors.navy, fontWeight: FontWeight.w800, fontSize: 14)),
+            const SizedBox(height: 18),
+            _footer('30/5/2026'),
+          ]),
+        ),
+      ],
+    ];
+
+    return SafeArea(
+      child: ListView(padding: const EdgeInsets.all(16), children: [
+        FadeSlideIn(
+          child: Row(children: [
+            Expanded(
+              child: Text('أهلاً $name',
+                  style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
+            ),
+            IconButton(
+              icon: const Icon(Icons.notifications_none_rounded, color: AppColors.navy),
+              onPressed: () => Navigator.of(context)
+                  .push(appRoute(const NotificationsScreen())),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 14),
+        for (var i = 0; i < blocks.length; i++)
+          FadeSlideIn(index: i + 1, child: blocks[i]),
+      ]),
     );
   }
 
@@ -92,7 +119,8 @@ class HomeScreen extends StatelessWidget {
         child: Text(t, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
       );
 
-  Widget _box({required Widget child, double radius = 12, Color fill = AppColors.field}) => Container(
+  Widget _box({required Widget child, double radius = 12, Color fill = AppColors.field}) =>
+      Container(
         width: double.infinity,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -103,7 +131,8 @@ class HomeScreen extends StatelessWidget {
         child: child,
       );
 
-  Widget _footer(String date) => Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+  Widget _footer(String date) =>
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         Text(date, style: const TextStyle(fontSize: 13)),
         const Row(children: [
           Icon(Icons.open_in_full, size: 16),
@@ -130,7 +159,8 @@ class _StatusChip extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(done ? Icons.check_box_outlined : Icons.build, size: 16, color: color),
         const SizedBox(width: 6),
-        Text(done ? 'تم الإنجاز' : 'قيد التنفيذ', style: TextStyle(color: color, fontSize: 13)),
+        Text(done ? 'تم الإنجاز' : 'قيد التنفيذ',
+            style: TextStyle(color: color, fontSize: 13)),
       ]),
     );
   }

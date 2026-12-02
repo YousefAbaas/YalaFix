@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import '../animations.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'login_screen.dart';
@@ -56,8 +57,8 @@ class _SignupFlowState extends State<SignupFlow> {
     }
     if (_step == 2) {
       if (!_validateAddress()) return;
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
-          builder: (_) => PermissionsScreen(userName: _name.text.trim())));
+      Navigator.of(context).pushReplacement(
+          appRoute(PermissionsScreen(userName: _name.text.trim())));
       return;
     }
     setState(() => _step++);
@@ -181,7 +182,7 @@ class _SignupFlowState extends State<SignupFlow> {
       },
       child: AuthScaffold(
         title: 'إنشاء حساب',
-        body: steps[_step],
+        body: StepSwitcher(step: _step, child: steps[_step]),
         bottom: Column(children: [
           StepDots(_step),
           const SizedBox(height: 20),
@@ -189,8 +190,7 @@ class _SignupFlowState extends State<SignupFlow> {
           if (_step == 0) ...[
             const SizedBox(height: 8),
             SecondaryButton('لدي حساب مسبقاً',
-                onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const LoginScreen()))),
+                onPressed: () => Navigator.of(context).pushReplacement(appRoute(const LoginScreen()))),
           ],
         ]),
       ),

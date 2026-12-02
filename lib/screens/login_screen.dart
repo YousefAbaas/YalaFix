@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'home_screen.dart';
+import '../animations.dart';
+import 'forgot_flow.dart';
+import 'main_shell.dart';
 import 'signup_flow.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -22,8 +24,8 @@ class _LoginScreenState extends State<LoginScreen> {
     });
     if (_emailErr != null || _passErr != null) return;
     // TODO: call your auth API / Firebase Auth here
-    Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const HomeScreen()), (_) => false);
+    Navigator.of(context)
+        .pushAndRemoveUntil(appRoute(const MainShell()), (_) => false);
   }
 
   @override
@@ -52,7 +54,8 @@ class _LoginScreenState extends State<LoginScreen> {
             error: _passErr),
         const SizedBox(height: 16),
         TextButton(
-          onPressed: () => showMsg(context, 'قريباً: استعادة كلمة المرور'),
+          onPressed: () =>
+              Navigator.of(context).push(appRoute(const ForgotFlow())),
           child: const Text('نسيت كلمة المرور',
               style: TextStyle(
                   color: AppColors.navy,
@@ -64,8 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
         PrimaryButton('تسجيل الدخول', onPressed: _submit),
         const SizedBox(height: 8),
         SecondaryButton('ليس لدي حساب',
-            onPressed: () => Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const SignupFlow()))),
+            onPressed: () => Navigator.of(context).pushReplacement(appRoute(const SignupFlow()))),
       ]),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'animations.dart';
 import 'theme.dart';
 
 /// Put your logo at assets/images/logo.png - falls back to an icon until then.
@@ -18,22 +19,52 @@ class AppLogo extends StatelessWidget {
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
-  const PrimaryButton(this.label, {super.key, this.onPressed});
+  final bool loading;
+  final Color color;
+  final IconData? icon;
+  const PrimaryButton(this.label,
+      {super.key,
+      this.onPressed,
+      this.loading = false,
+      this.color = AppColors.primary,
+      this.icon});
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: double.infinity,
-        height: 48,
-        child: FilledButton(
-          onPressed: onPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.primary,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+  Widget build(BuildContext context) => PressScale(
+        child: SizedBox(
+          width: double.infinity,
+          height: 48,
+          child: FilledButton(
+            onPressed: loading ? null : onPressed,
+            style: FilledButton.styleFrom(
+              backgroundColor: color,
+              disabledBackgroundColor: color,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
+            ),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              child: loading
+                  ? const SizedBox(
+                      key: ValueKey('l'),
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2.4, color: Colors.white))
+                  : Row(
+                      key: const ValueKey('t'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (icon != null) ...[
+                          Icon(icon, size: 18, color: Colors.white),
+                          const SizedBox(width: 8),
+                        ],
+                        Text(label,
+                            style: const TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600)),
+                      ]),
+            ),
           ),
-          child: Text(label,
-              style:
-                  const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
         ),
       );
 }
@@ -45,7 +76,8 @@ class SecondaryButton extends StatelessWidget {
   const SecondaryButton(this.label, {super.key, this.onPressed, this.icon});
 
   @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => PressScale(
+        child: SizedBox(
         width: double.infinity,
         height: 46,
         child: OutlinedButton(
@@ -64,10 +96,10 @@ class SecondaryButton extends StatelessWidget {
                     const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           ]),
         ),
-      );
+      ));
 }
 
-class AppField extends StatelessWidget {
+class AppField extends StatefulWidget {
   final String label, hint;
   final TextEditingController controller;
   final bool obscure;
@@ -84,7 +116,15 @@ class AppField extends StatelessWidget {
   });
 
   @override
+  State<AppField> createState() => _AppFieldState();
+}
+
+class _AppFieldState extends State<AppField> {
+  late bool _hidden = widget.obscure;
+
+  @override
   Widget build(BuildContext context) {
+    final error = widget.error;
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
       borderSide: error == null
@@ -94,19 +134,19 @@ class AppField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label,
+        Text(widget.label,
             style: const TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w700,
                 fontSize: 15)),
         const SizedBox(height: 8),
         TextField(
-          controller: controller,
-          obscureText: obscure,
-          keyboardType: keyboardType,
+          controller: widget.controller,
+          obscureText: _hidden,
+          keyboardType: widget.keyboardType,
           style: const TextStyle(fontSize: 14),
           decoration: InputDecoration(
-            hintText: hint,
+            hintText: widget.hint,
             hintStyle: const TextStyle(color: AppColors.hint, fontSize: 13),
             filled: true,
             fillColor: error == null ? AppColors.field : AppColors.errorBg,
@@ -116,14 +156,33 @@ class AppField extends StatelessWidget {
             border: border,
             enabledBorder: border,
             focusedBorder: border,
+            suffixIcon: widget.obscure
+                ? IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                        _hidden
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        size: 20,
+                        color: AppColors.hint),
+                    onPressed: () => setState(() => _hidden = !_hidden),
+                  )
+                : null,
           ),
         ),
-        if (error != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(error!,
-                style: const TextStyle(color: AppColors.error, fontSize: 12)),
-          ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          alignment: Alignment.topCenter,
+          child: error == null
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(error,
+                      style: const TextStyle(
+                          color: AppColors.error, fontSize: 12)),
+                ),
+        ),
       ]),
     );
   }
@@ -140,7 +199,9 @@ class StepDots extends StatelessWidget {
       if (i > 0) {
         items.add(Container(width: 10, height: 1.5, color: AppColors.dotOff));
       }
-      items.add(Container(
+      items.add(AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
         width: 14,
         height: 14,
         decoration: BoxDecoration(
@@ -192,3 +253,145 @@ void showMsg(BuildContext context, String text) =>
 
 bool isValidEmail(String v) =>
     RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$').hasMatch(v.trim());
+
+/// Technician photo. Drop assets/images/technician.png to use a real picture.
+class TechAvatar extends StatelessWidget {
+  final double size;
+  final bool? online;
+  const TechAvatar({super.key, this.size = 48, this.online});
+
+  @override
+  Widget build(BuildContext context) {
+    final avatar = ClipOval(
+      child: Container(
+        width: size,
+        height: size,
+        color: AppColors.field,
+        child: Image.asset('assets/images/technician.png',
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Icon(Icons.engineering_rounded,
+                size: size * 0.55, color: AppColors.primary)),
+      ),
+    );
+    if (online == null) return avatar;
+    return Stack(clipBehavior: Clip.none, children: [
+      avatar,
+      PositionedDirectional(
+        end: 0,
+        bottom: 0,
+        child: Container(
+          width: size * 0.26,
+          height: size * 0.26,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: online! ? AppColors.okGreen : AppColors.dotOff,
+            border: Border.all(color: Colors.white, width: 1.5),
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+/// Small rounded label (status / badge).
+class Pill extends StatelessWidget {
+  final String text;
+  final IconData? icon;
+  final Color fg, bg;
+  final double fontSize;
+  const Pill(this.text,
+      {super.key,
+      this.icon,
+      required this.fg,
+      required this.bg,
+      this.fontSize = 12});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration:
+            BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (icon != null) ...[
+            Icon(icon, size: fontSize + 3, color: fg),
+            const SizedBox(width: 4),
+          ],
+          Text(text,
+              style: TextStyle(
+                  color: fg, fontSize: fontSize, fontWeight: FontWeight.w600)),
+        ]),
+      );
+}
+
+/// White bordered card used across the new screens.
+class InfoCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final Color? border;
+  const InfoCard(
+      {super.key,
+      required this.child,
+      this.padding = const EdgeInsets.all(14),
+      this.border});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: border ?? AppColors.line),
+          boxShadow: const [
+            BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 2))
+          ],
+        ),
+        child: child,
+      );
+}
+
+/// Simple top bar: back arrow, centred title, optional trailing badge.
+class AppTopBar extends StatelessWidget {
+  final String title;
+  final int badge;
+  final bool showBack;
+  const AppTopBar(this.title, {super.key, this.badge = 0, this.showBack = true});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+        child: Row(children: [
+          if (showBack)
+            IconButton(
+              icon: const Icon(Icons.arrow_forward_rounded, color: AppColors.navy),
+              onPressed: () => Navigator.of(context).maybePop(),
+            )
+          else
+            const SizedBox(width: 12),
+          const SizedBox(width: 4),
+          Text(title,
+              style: const TextStyle(
+                  fontSize: 18, fontWeight: FontWeight.w800, color: Colors.black87)),
+          const SizedBox(width: 8),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            transitionBuilder: (w, a) => ScaleTransition(scale: a, child: w),
+            child: badge > 0
+                ? Container(
+                    key: ValueKey(badge),
+                    width: 22,
+                    height: 22,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                        shape: BoxShape.circle, color: Color(0xFF4F46E5)),
+                    child: Text('$badge',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700)),
+                  )
+                : const SizedBox.shrink(key: ValueKey(0)),
+          ),
+        ]),
+      );
+}
