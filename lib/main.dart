@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'theme.dart';
+import 'screens/app_entry_screen.dart';
 import 'screens/onboarding_screen.dart';
 
 void main() {
@@ -9,7 +10,9 @@ void main() {
 }
 
 class YalaFixApp extends StatelessWidget {
-  const YalaFixApp({super.key});
+  final Widget? home;
+
+  const YalaFixApp({super.key, this.home});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +27,7 @@ class YalaFixApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: buildTheme(),
-      home: const OnboardingScreen(),
+      home: home ?? const AppEntryScreen(),
     );
   }
 }
