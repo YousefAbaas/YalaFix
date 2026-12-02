@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../animations.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'welcome_screen.dart';
@@ -27,8 +28,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _controller = PageController();
   int _index = 0;
 
-  void _finish() => Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const WelcomeScreen()));
+  void _finish() => Navigator.of(context)
+      .pushReplacement(appRoute(const WelcomeScreen()));
 
   void _next() {
     if (_index == _pages.length - 1) {

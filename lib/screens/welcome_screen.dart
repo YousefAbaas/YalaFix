@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'home_screen.dart';
+import '../animations.dart';
+import 'main_shell.dart';
 import 'login_screen.dart';
 import 'signup_flow.dart';
 
@@ -16,13 +17,12 @@ class WelcomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(children: [
             const SizedBox(height: 60),
-            const AppLogo(height: 150),
+            const FadeSlideIn(dy: 24, duration: Duration(milliseconds: 600), child: AppLogo(height: 150)),
             const SizedBox(height: 90),
-            PrimaryButton('تسجيل الدخول بالبريد الإلكتروني',
-                onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const LoginScreen()))),
+            FadeSlideIn(index: 2, child: PrimaryButton('تسجيل الدخول بالبريد الإلكتروني',
+                onPressed: () => Navigator.of(context).push(appRoute(const LoginScreen())))),
             const SizedBox(height: 14),
-            SecondaryButton(
+            FadeSlideIn(index: 3, child: SecondaryButton(
               'المتابعة باستخدام Google',
               icon: const Text('G',
                   style: TextStyle(
@@ -31,13 +31,11 @@ class WelcomeScreen extends StatelessWidget {
                       fontSize: 18)),
               // TODO: Google Sign-In (google_sign_in package + Firebase)
               onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (_) => const HomeScreen()),
-                  (_) => false),
-            ),
+                  appRoute(const MainShell()), (_) => false),
+            )),
             const SizedBox(height: 18),
             TextButton(
-              onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const SignupFlow())),
+              onPressed: () => Navigator.of(context).push(appRoute(const SignupFlow())),
               child: const Text('إنشاء حساب جديد',
                   style: TextStyle(
                       color: AppColors.navy,
