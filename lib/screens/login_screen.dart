@@ -21,8 +21,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _submit() async {
     setState(() {
-      _emailErr = isValidEmail(_email.text) ? null : 'تأكدمن بريدك الإلكتروني';
-      _passErr = _pass.text.isEmpty ? 'تأكدمن كلمة المرور' : null;
+      _emailErr = isValidEmail(_email.text) ? null : 'تأكد من بريدك الإلكتروني';
+      _passErr = _pass.text.isEmpty ? 'تأكد من كلمة المرور' : null;
     });
     if (_emailErr != null || _passErr != null) return;
 

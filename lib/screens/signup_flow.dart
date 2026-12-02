@@ -30,7 +30,7 @@ class _SignupFlowState extends State<SignupFlow> {
   bool _validateAccount() {
     setState(() {
       _nameErr = _name.text.trim().isEmpty ? 'أدخل اسمك الكامل' : null;
-      _emailErr = isValidEmail(_email.text) ? null : 'تأكدمن بريدك الإلكتروني';
+      _emailErr = isValidEmail(_email.text) ? null : 'تأكد من بريدك الإلكتروني';
       _passErr = _pass.text.length < 6 ? 'كلمة المرور 6 أحرف على الأقل' : null;
       _confirmErr = _confirm.text == _pass.text ? null : 'كلمتا المرور غير متطابقتين';
       _termsErr = !_agreed;
