@@ -1,0 +1,54 @@
+# Releasing YalaFix
+
+Application ID (Android) and bundle ID (iOS): `com.yalafix.yalafix`.
+Choose it once - it cannot be changed after the first store upload.
+
+## Versioning
+`pubspec.yaml` `version: x.y.z+N` is the only version source. `N` must be higher than every build ever uploaded
+(a failed upload still burns its number).
+
+## Android signing (one-time)
+1. Create an upload key and keep it **outside the repository**:
+   ```bash
+   keytool -genkey -v -keystore ~/yalafix-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+2. Create `android/key.properties` (git-ignored):
+   ```properties
+   storeFile=/absolute/path/to/yalafix-upload.jks
+   storePassword=...
+   keyAlias=upload
+   keyPassword=...
+   ```
+3. Enrol in **Play App Signing** when creating the app in Play Console, and back up the keystore and passwords.
+   `bundleRelease` fails on purpose if `key.properties` is missing.
+
+## Build (release)
+```bash
+flutter build appbundle --release --obfuscate --split-debug-info=symbols/1.0.0+1
+flutter build ipa       --release --obfuscate --split-debug-info=symbols/1.0.0+1
+```
+Archive `symbols/<version>+<N>/` with the artifact (off-machine): it is the only way to read that release's crash traces.
+Sample data is off in release; for demos use `--dart-define=DEMO_DATA=true`.
+
+## Expected permissions (assert against the *merged* manifest)
+| Platform | Permissions |
+|---|---|
+| Android | `INTERNET`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `CAMERA`, `POST_NOTIFICATIONS` |
+| iOS | `NSLocationWhenInUseUsageDescription`, `NSCameraUsageDescription` (notifications are requested at runtime) |
+
+Check the merged result after `flutter build appbundle`: `android/app/build/intermediates/merged_manifests/release/`.
+Any permission not in the table above came from a plugin and must be reviewed or removed with `tools:node="remove"`.
+
+## Store declarations (must match the code at release time)
+- **Location** (precise): collected to set the service address and find nearby technicians; linked to the user account; not used for tracking. Declared in `ios/Runner/PrivacyInfo.xcprivacy`; enter the same in Play *Data safety* and App Store *privacy labels*.
+- **Camera / photos / voice**: the UI is designed but not wired yet - declare them when the feature sends data to the backend.
+- **Account data** (name, email) and **chat messages**: collected once the backend is connected - add them to the declarations in the same change.
+- No analytics, advertising or crash-reporting SDK is included. If one is added, update the declarations in the same pull request.
+- Both stores require a **privacy policy URL** (not part of this repository).
+
+## Before every release
+- [ ] CI green on the release commit; working tree clean
+- [ ] Version bumped in `pubspec.yaml` only
+- [ ] Release artifact installed and run on a real device (not debug/profile), including an upgrade over the previous release
+- [ ] Merged permission set matches the table above
+- [ ] Symbols archived; commit tagged; staged rollout with a written halt criterion

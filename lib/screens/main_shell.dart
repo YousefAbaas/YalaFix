@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../animations.dart';
 import '../theme.dart';
 import 'home_screen.dart';
@@ -24,12 +25,12 @@ class _MainShellState extends State<MainShell> {
   ];
 
   Widget _tab() => switch (_i) {
-        0 => HomeScreen(userName: widget.userName),
-        2 => const MessagesScreen(showBack: false),
-        // TODO: "My requests" and "Account" are not in the Figma file yet.
-        1 => const _ComingSoon('طلباتي'),
-        _ => const _ComingSoon('حسابي'),
-      };
+    0 => HomeScreen(userName: widget.userName),
+    2 => const MessagesScreen(showBack: false),
+    // TODO: "My requests" and "Account" are not in the Figma file yet.
+    1 => const _ComingSoon('طلباتي'),
+    _ => const _ComingSoon('حسابي'),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -46,43 +47,56 @@ class _MainShellState extends State<MainShell> {
           margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-              color: AppColors.navBg, borderRadius: BorderRadius.circular(30)),
-          child: Row(children: [
-            for (var i = 0; i < _items.length; i++)
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: Pressable(
-                    onTap: () => setState(() => _i = i),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 260),
-                      curve: Curves.easeOutCubic,
-                      height: 42,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: _i == i ? AppColors.primary : Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                      ),
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 200),
-                        transitionBuilder: (w, a) =>
-                            FadeTransition(opacity: a, child: ScaleTransition(scale: a, child: w)),
-                        child: _i == i
-                            ? Icon(_items[i].$1,
-                                key: ValueKey('i$i'), color: Colors.white, size: 22)
-                            : Text(_items[i].$2,
-                                key: ValueKey('t$i'),
-                                maxLines: 1,
-                                style: const TextStyle(
+            color: AppColors.navBg,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Row(
+            children: [
+              for (var i = 0; i < _items.length; i++)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Pressable(
+                      onTap: () => setState(() => _i = i),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 260),
+                        curve: Curves.easeOutCubic,
+                        height: 42,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: _i == i ? AppColors.primary : Colors.white,
+                          borderRadius: BorderRadius.circular(22),
+                        ),
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          transitionBuilder: (w, a) => FadeTransition(
+                            opacity: a,
+                            child: ScaleTransition(scale: a, child: w),
+                          ),
+                          child: _i == i
+                              ? Icon(
+                                  _items[i].$1,
+                                  key: ValueKey('i$i'),
+                                  color: Colors.white,
+                                  size: 22,
+                                )
+                              : Text(
+                                  _items[i].$2,
+                                  key: ValueKey('t$i'),
+                                  maxLines: 1,
+                                  style: const TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.navy)),
+                                    color: AppColors.navy,
+                                  ),
+                                ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ]),
+            ],
+          ),
         ),
       ),
     );
@@ -95,8 +109,11 @@ class _ComingSoon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SafeArea(
-        child: Center(
-            child: Text('$title - قريباً',
-                style: const TextStyle(color: AppColors.hint, fontSize: 16))),
-      );
+    child: Center(
+      child: Text(
+        '$title - قريباً',
+        style: const TextStyle(color: AppColors.hint, fontSize: 16),
+      ),
+    ),
+  );
 }

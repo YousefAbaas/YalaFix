@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../animations.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -20,21 +21,36 @@ class _ForgotFlowState extends State<ForgotFlow> {
   final _confirm = TextEditingController();
   String? _emailErr, _codeErr, _passErr, _confirmErr;
 
-  static const _titles = ['هل نسيت كلمة المرور', 'أدخل الرمز', 'كلمة مرور جديدة'];
+  static const _titles = [
+    'هل نسيت كلمة المرور',
+    'أدخل الرمز',
+    'كلمة مرور جديدة',
+  ];
 
   Future<void> _next() async {
     switch (_step) {
       case 0:
-        setState(() =>
-            _emailErr = isValidEmail(_email.text) ? null : 'تأكد من بريدك الإلكتروني');
+        setState(
+          () => _emailErr = isValidEmail(_email.text)
+              ? null
+              : 'تأكد من بريدك الإلكتروني',
+        );
         if (_emailErr != null) return;
       case 1:
-        setState(() => _codeErr = _code.text.length == 6 ? null : 'أدخل الرمز المكوّن من 6 أرقام');
+        setState(
+          () => _codeErr = _code.text.length == 6
+              ? null
+              : 'أدخل الرمز المكوّن من 6 أرقام',
+        );
         if (_codeErr != null) return;
       default:
         setState(() {
-          _passErr = _pass.text.length < 6 ? 'كلمة المرور 6 أحرف على الأقل' : null;
-          _confirmErr = _confirm.text == _pass.text ? null : 'كلمتا المرور غير متطابقتين';
+          _passErr = _pass.text.length < 6
+              ? 'كلمة المرور 6 أحرف على الأقل'
+              : null;
+          _confirmErr = _confirm.text == _pass.text
+              ? null
+              : 'كلمتا المرور غير متطابقتين';
         });
         if (_passErr != null || _confirmErr != null) return;
     }
@@ -60,26 +76,37 @@ class _ForgotFlowState extends State<ForgotFlow> {
   }
 
   Widget _stepBody() => switch (_step) {
-        0 => AppField(
-            label: 'أدخل بريدك الإلكتروني',
-            hint: 'me@mail.com',
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            error: _emailErr),
-        1 => _OtpField(
-            controller: _code,
-            error: _codeErr,
-            onChanged: (_) => setState(() => _codeErr = null)),
-        _ => Column(children: [
-            AppField(label: 'كلمة المرور', hint: 'كلمة المرور', controller: _pass, obscure: true, error: _passErr),
-            AppField(
-                label: 'تأكيد كلمة المرور',
-                hint: 'أدخل كلمة المرور مجدداً',
-                controller: _confirm,
-                obscure: true,
-                error: _confirmErr),
-          ]),
-      };
+    0 => AppField(
+      label: 'أدخل بريدك الإلكتروني',
+      hint: 'me@mail.com',
+      controller: _email,
+      keyboardType: TextInputType.emailAddress,
+      error: _emailErr,
+    ),
+    1 => _OtpField(
+      controller: _code,
+      error: _codeErr,
+      onChanged: (_) => setState(() => _codeErr = null),
+    ),
+    _ => Column(
+      children: [
+        AppField(
+          label: 'كلمة المرور',
+          hint: 'كلمة المرور',
+          controller: _pass,
+          obscure: true,
+          error: _passErr,
+        ),
+        AppField(
+          label: 'تأكيد كلمة المرور',
+          hint: 'أدخل كلمة المرور مجدداً',
+          controller: _confirm,
+          obscure: true,
+          error: _confirmErr,
+        ),
+      ],
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -90,12 +117,14 @@ class _ForgotFlowState extends State<ForgotFlow> {
       },
       child: AuthScaffold(
         title: _titles[_step],
-        body: Column(children: [
-          const SizedBox(height: 24),
-          StepSwitcher(step: _step, child: _stepBody()),
-          const SizedBox(height: 8),
-          PrimaryButton('التالي', loading: _busy, onPressed: _next),
-        ]),
+        body: Column(
+          children: [
+            const SizedBox(height: 24),
+            StepSwitcher(step: _step, child: _stepBody()),
+            const SizedBox(height: 8),
+            PrimaryButton('التالي', loading: _busy, onPressed: _next),
+          ],
+        ),
         bottom: const SizedBox.shrink(),
       ),
     );
@@ -107,7 +136,11 @@ class _OtpField extends StatefulWidget {
   final TextEditingController controller;
   final String? error;
   final ValueChanged<String> onChanged;
-  const _OtpField({required this.controller, required this.onChanged, this.error});
+  const _OtpField({
+    required this.controller,
+    required this.onChanged,
+    this.error,
+  });
 
   @override
   State<_OtpField> createState() => _OtpFieldState();
@@ -137,69 +170,90 @@ class _OtpFieldState extends State<_OtpField> {
   @override
   Widget build(BuildContext context) {
     final text = widget.controller.text;
-    return Column(children: [
-      Directionality(
-        textDirection: TextDirection.ltr,
-        child: Stack(children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            for (var i = 0; i < 6; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                width: 46,
-                height: 52,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: widget.error != null
-                        ? AppColors.error
-                        : (_focus.hasFocus && i == text.length) || i < text.length
-                            ? AppColors.orange
-                            : AppColors.orange.withAlpha(110),
-                    width: (_focus.hasFocus && i == text.length) ? 2 : 1.2,
+    return Column(
+      children: [
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Stack(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  for (var i = 0; i < 6; i++)
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      width: 46,
+                      height: 52,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: widget.error != null
+                              ? AppColors.error
+                              : (_focus.hasFocus && i == text.length) ||
+                                    i < text.length
+                              ? AppColors.orange
+                              : AppColors.orange.withAlpha(110),
+                          width: (_focus.hasFocus && i == text.length)
+                              ? 2
+                              : 1.2,
+                        ),
+                      ),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 140),
+                        transitionBuilder: (w, a) =>
+                            ScaleTransition(scale: a, child: w),
+                        child: Text(
+                          i < text.length ? text[i] : '',
+                          key: ValueKey('$i${i < text.length ? text[i] : ''}'),
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              Positioned.fill(
+                child: Opacity(
+                  opacity: 0,
+                  child: TextField(
+                    controller: widget.controller,
+                    focusNode: _focus,
+                    autofocus: true,
+                    keyboardType: TextInputType.number,
+                    autofillHints: const [AutofillHints.oneTimeCode],
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(6),
+                    ],
+                    onChanged: widget.onChanged,
+                    showCursor: false,
+                    enableInteractiveSelection: false,
                   ),
                 ),
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 140),
-                  transitionBuilder: (w, a) => ScaleTransition(scale: a, child: w),
-                  child: Text(i < text.length ? text[i] : '',
-                      key: ValueKey('$i${i < text.length ? text[i] : ''}'),
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                ),
               ),
-          ]),
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0,
-              child: TextField(
-                controller: widget.controller,
-                focusNode: _focus,
-                autofocus: true,
-                keyboardType: TextInputType.number,
-                autofillHints: const [AutofillHints.oneTimeCode],
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(6),
-                ],
-                onChanged: widget.onChanged,
-                showCursor: false,
-                enableInteractiveSelection: false,
-              ),
-            ),
+            ],
           ),
-        ]),
-      ),
-      AnimatedSize(
-        duration: const Duration(milliseconds: 200),
-        child: widget.error == null
-            ? const SizedBox(width: double.infinity)
-            : Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(widget.error!,
-                    style: const TextStyle(color: AppColors.error, fontSize: 12)),
-              ),
-      ),
-    ]);
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          child: widget.error == null
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    widget.error!,
+                    style: const TextStyle(
+                      color: AppColors.error,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+        ),
+      ],
+    );
   }
 }

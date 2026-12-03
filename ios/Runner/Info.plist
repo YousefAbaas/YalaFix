@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>نستخدم موقعك لتحديد عنوان الخدمة واقتراح أقرب الفنيين إليك.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>نستخدم الكاميرا لتصوير العطل وإرفاق الصورة بطلب الصيانة.</string>
 </dict>
 </plist>
