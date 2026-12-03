@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'home_screen.dart';
+import '../motion/fade_slide_in.dart';
+import 'main_shell.dart';
 import 'login_screen.dart';
 import 'signup_flow.dart';
 
@@ -16,24 +17,25 @@ class WelcomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(children: [
             const SizedBox(height: 60),
-            const AppLogo(height: 150),
+            const FadeSlideIn(dy: 0.15, child: AppLogo(height: 150)),
             const SizedBox(height: 90),
-            PrimaryButton('تسجيل الدخول بالبريد الإلكتروني',
-                onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const LoginScreen()))),
+            Staggered(
+              index: 2,
+              child: PrimaryButton('تسجيل الدخول بالبريد الإلكتروني',
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const LoginScreen()))),
+            ),
             const SizedBox(height: 14),
-            SecondaryButton(
+            Staggered(
+              index: 3,
+              child: SecondaryButton(
               'المتابعة باستخدام Google',
-              icon: const Text('G',
-                  style: TextStyle(
-                      color: Color(0xFF4285F4),
-                      fontWeight: FontWeight.w900,
-                      fontSize: 18)),
+              icon: const GoogleGlyph(),
               // TODO: Google Sign-In (google_sign_in package + Firebase)
               onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (_) => const HomeScreen()),
+                  MaterialPageRoute(builder: (_) => const MainShell()),
                   (_) => false),
-            ),
+            )),
             const SizedBox(height: 18),
             TextButton(
               onPressed: () => Navigator.of(context).push(

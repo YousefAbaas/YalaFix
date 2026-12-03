@@ -1,14 +1,29 @@
 import 'package:flutter/material.dart';
 
+import '../../../motion/pressable.dart';
 import '../../../theme.dart';
 
+/// Chat header: avatar + title/status on the start side, two square buttons on
+/// the end side. Defaults describe the AI assistant; the technician chat passes
+/// its own [title], [status], [avatar] and [actionIcon].
 class AssistantHeader extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback onMenu;
+  final String title;
+  final String status;
+  final Widget avatar;
+  final IconData actionIcon;
+  final String actionLabel;
+
   const AssistantHeader({
     super.key,
     required this.onBack,
     required this.onMenu,
+    this.title = 'المساعد الذكي',
+    this.status = 'جاهز لتشخيص العطل',
+    this.avatar = const BotAvatar(),
+    this.actionIcon = Icons.menu,
+    this.actionLabel = 'سجل المحادثات',
   });
 
   @override
@@ -25,12 +40,12 @@ class AssistantHeader extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(17, 14, 20, 14),
           child: Row(
             children: [
-              const BotAvatar(),
+              avatar,
               const SizedBox(width: 10),
-              const Expanded(child: _Titles()),
+              Expanded(child: _Titles(title: title, status: status)),
               _SquareButton(
-                icon: Icons.menu,
-                label: 'سجل المحادثات',
+                icon: actionIcon,
+                label: actionLabel,
                 onTap: onMenu,
               ),
               const SizedBox(width: 13),
@@ -48,41 +63,97 @@ class AssistantHeader extends StatelessWidget {
 }
 
 class _Titles extends StatelessWidget {
-  const _Titles();
+  final String title;
+  final String status;
+  const _Titles({required this.title, required this.status});
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'المساعد الذكي',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: AppColors.ink,
-          ),
+          title,
+          style: const TextStyle(
+              fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink),
         ),
-        SizedBox(height: 3),
+        const SizedBox(height: 3),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.online,
-                shape: BoxShape.circle,
-              ),
-              child: SizedBox(width: 9, height: 9),
-            ),
-            SizedBox(width: 8),
-            Text(
-              'جاهز لتشخيص العطل',
-              style: TextStyle(fontSize: 14, color: AppColors.ink),
-            ),
+            const _PresenceDot(),
+            const SizedBox(width: 8),
+            Text(status,
+                style: const TextStyle(fontSize: 14, color: AppColors.ink)),
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Green "online" dot with a slow, soft pulse (static under reduce-motion).
+class _PresenceDot extends StatefulWidget {
+  const _PresenceDot();
+
+  @override
+  State<_PresenceDot> createState() => _PresenceDotState();
+}
+
+class _PresenceDotState extends State<_PresenceDot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pulse.stop();
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 14,
+      height: 14,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          AnimatedBuilder(
+            animation: _pulse,
+            builder: (context, _) {
+              final t = _pulse.value;
+              return Container(
+                width: 9 + 5 * t,
+                height: 9 + 5 * t,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  // AppColors.online (22,163,74) fading out; avoids newer-Flutter-only APIs.
+                  color: Color.fromRGBO(22, 163, 74, 0.35 * (1 - t)),
+                ),
+              );
+            },
+          ),
+          const DecoratedBox(
+            decoration:
+                BoxDecoration(color: AppColors.online, shape: BoxShape.circle),
+            child: SizedBox(width: 9, height: 9),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -116,32 +187,29 @@ class _SquareButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  const _SquareButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
+  const _SquareButton(
+      {required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
       label: label,
-      child: Material(
-        color: AppColors.slate100,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
+      child: Pressable(
+        child: Material(
+          color: AppColors.slate100,
           borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: SizedBox(
-            width: 36,
-            height: 36,
-            // Force the arrow to point left like the design (even in RTL).
-            child: Icon(
-              icon,
-              size: 20,
-              color: AppColors.primary,
-              textDirection: TextDirection.ltr,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onTap,
+            child: SizedBox(
+              width: 36,
+              height: 36,
+              // Force the arrow to point left like the design (even in RTL).
+              child: Icon(icon,
+                  size: 20,
+                  color: AppColors.primary,
+                  textDirection: TextDirection.ltr),
             ),
           ),
         ),

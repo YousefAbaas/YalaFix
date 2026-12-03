@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'motion/page_transitions.dart';
 
 class AppColors {
   static const primary = Color(0xFF234A9C);
@@ -50,5 +51,8 @@ ThemeData buildTheme() {
         seedColor: AppColors.primary, primary: AppColors.primary),
     scaffoldBackgroundColor: Colors.white,
   );
-  return base.copyWith(textTheme: GoogleFonts.tajawalTextTheme(base.textTheme));
+  return base.copyWith(
+    textTheme: GoogleFonts.tajawalTextTheme(base.textTheme),
+    pageTransitionsTheme: appPageTransitionsTheme,
+  );
 }

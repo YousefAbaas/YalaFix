@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import '../features/auth/forgot_password_flow.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'home_screen.dart';
+import 'main_shell.dart';
 import 'signup_flow.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -23,7 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_emailErr != null || _passErr != null) return;
     // TODO: call your auth API / Firebase Auth here
     Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const HomeScreen()), (_) => false);
+        MaterialPageRoute(builder: (_) => const MainShell()), (_) => false);
   }
 
   @override
@@ -50,20 +51,31 @@ class _LoginScreenState extends State<LoginScreen> {
             controller: _pass,
             obscure: true,
             error: _passErr),
-        const SizedBox(height: 16),
+        const SizedBox(height: 10),
+        PrimaryButton('تسجيل الدخول', onPressed: _submit),
+        const SizedBox(height: 14),
         TextButton(
-          onPressed: () => showMsg(context, 'قريباً: استعادة كلمة المرور'),
-          child: const Text('نسيت كلمة المرور',
+          onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                  builder: (_) => const ForgotPasswordFlow())),
+          child: const Text('هل نسيت كلمة المرور؟',
               style: TextStyle(
                   color: AppColors.navy,
                   fontWeight: FontWeight.w700,
-                  fontSize: 15)),
+                  fontSize: 15,
+                  decoration: TextDecoration.underline,
+                  decorationColor: AppColors.navy)),
         ),
       ]),
       bottom: Column(children: [
-        PrimaryButton('تسجيل الدخول', onPressed: _submit),
+        SecondaryButton(
+          'المتابعة باستخدام Google',
+          icon: const GoogleGlyph(),
+          // TODO: Google Sign-In (google_sign_in package + Firebase)
+          onPressed: () => showMsg(context, 'قريباً: تسجيل الدخول عبر Google'),
+        ),
         const SizedBox(height: 8),
-        SecondaryButton('ليس لدي حساب',
+        SecondaryButton('انشاء حساب',
             onPressed: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute(builder: (_) => const SignupFlow()))),
       ]),

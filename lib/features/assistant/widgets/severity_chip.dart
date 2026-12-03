@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../motion/motion.dart';
 import '../assistant_models.dart';
 import 'severity_style.dart';
 
@@ -24,15 +25,23 @@ class SeverityChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: st.chipIconBg,
-                  shape: BoxShape.circle,
-                ),
-                child: SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: Icon(st.chipIcon, size: 13, color: Colors.white),
+              // Icon pops in with a small overshoot (instant under reduce-motion).
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(begin: 0, end: 1),
+                duration: Motion.reduced(context) ? Duration.zero : Motion.slow,
+                curve: Motion.pop,
+                builder: (context, scale, child) =>
+                    Transform.scale(scale: scale, child: child),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: st.chipIconBg,
+                    shape: BoxShape.circle,
+                  ),
+                  child: SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: Icon(st.chipIcon, size: 13, color: Colors.white),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),

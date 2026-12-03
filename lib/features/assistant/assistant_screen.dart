@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../motion/fade_slide_in.dart';
+import '../../motion/motion.dart';
 import '../../theme.dart';
 import '../../widgets.dart';
 import '../report/report_details_screen.dart';
-import '../report/technician_request_flow.dart';
+import '../technicians/technicians_list_screen.dart';
 import 'assistant_controller.dart';
 import 'assistant_models.dart';
 import 'widgets/advice_actions.dart';
@@ -114,24 +116,36 @@ class _AssistantScreenState extends State<AssistantScreen> {
 
   Widget _buildList() {
     final rows = <Widget>[DayChip(_chat.dayLabel)];
-    for (final item in _chat.items) {
-      rows.add(_rowFor(item));
+    for (var i = 0; i < _chat.items.length; i++) {
+      final item = _chat.items[i];
+      // Position-based key: each message animates in exactly once.
+      rows.add(KeyedSubtree(
+        key: ValueKey('item-$i'),
+        child: _entrance(item, _rowFor(item)),
+      ));
     }
-    if (_chat.thinking) rows.add(const ChatSkeleton());
+    if (_chat.thinking) {
+      rows.add(const FadeSlideIn(
+          key: ValueKey('skeleton'), dy: 0.05, child: ChatSkeleton()));
+    }
     final pending = _chat.pending;
     if (pending != null) {
       final advice = _chat.items.whereType<AdviceItem>().last.advice;
       rows.add(
-        Padding(
+        FadeSlideIn(
+          key: ValueKey('actions-${_chat.items.length}'),
+          // Buttons appear after the card's steps have finished entering.
+          delay: const Duration(milliseconds: 700),
+          child: Padding(
           padding: const EdgeInsets.only(top: 12),
           child: AdviceActions(
             advice: advice,
             onResolved: _chat.markResolved,
             onRequestReport: _chat.requestReport,
-            onRequestTechnician: () => startTechnicianRequest(context),
+            onRequestTechnician: _openTechnicians,
             onCivilDefense: () => _soon('الاتصال بالدفاع المدني'),
           ),
-        ),
+        )),
       );
     }
     return ListView.separated(
@@ -140,6 +154,22 @@ class _AssistantScreenState extends State<AssistantScreen> {
       itemCount: rows.length,
       separatorBuilder: (_, __) => const SizedBox(height: 14),
       itemBuilder: (_, i) => rows[i],
+    );
+  }
+
+  void _openTechnicians() => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const TechniciansListScreen()),
+      );
+
+  /// Assistant content slides in from the start side, the user's own bubbles
+  /// from the end side.
+  Widget _entrance(ChatItem item, Widget child) {
+    final fromUser = item is TextItem && item.sender == Sender.user;
+    return FadeSlideIn(
+      dx: fromUser ? -0.1 : 0.1,
+      dy: 0.04,
+      duration: Motion.medium,
+      child: child,
     );
   }
 

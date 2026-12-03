@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../widgets.dart';
-import 'home_screen.dart';
+import 'main_shell.dart';
 
 class PermissionsScreen extends StatelessWidget {
   final String userName;
@@ -12,7 +12,7 @@ class PermissionsScreen extends StatelessWidget {
     // TODO: send the collected signup data to your backend here
     if (!context.mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => HomeScreen(userName: userName)),
+        MaterialPageRoute(builder: (_) => MainShell(userName: userName)),
         (_) => false);
   }
 

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../motion/fade_slide_in.dart';
+import '../../motion/motion.dart';
+import '../../motion/pressable.dart';
 import '../../theme.dart';
 import '../../widgets.dart';
 import 'tech_avatar.dart';
@@ -92,10 +95,14 @@ class _NearestTechniciansSheetState extends State<NearestTechniciansSheet> {
                   shrinkWrap: true,
                   itemCount: kNearbyTechnicians.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 10),
-                  itemBuilder: (_, i) => _TechnicianTile(
+                  itemBuilder: (_, i) => Staggered(
+                    index: i,
+                    baseDelay: const Duration(milliseconds: 120),
+                    child: _TechnicianTile(
                     technician: kNearbyTechnicians[i],
                     selected: i == _selected,
                     onTap: () => setState(() => _selected = i),
+                  ),
                   ),
                 ),
               ),
@@ -183,7 +190,9 @@ class _TechnicianTile extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
-          child: Ink(
+          child: AnimatedContainer(
+            duration: Motion.base,
+            curve: Motion.standard,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
@@ -346,8 +355,11 @@ class _RadioDot extends StatelessWidget {
         width: 1.5,
       ),
     ),
-    child: selected
-        ? const Icon(Icons.check, size: 15, color: Colors.white)
-        : null,
+    child: AnimatedScale(
+      duration: Motion.base,
+      curve: Motion.pop,
+      scale: selected ? 1 : 0,
+      child: const Icon(Icons.check, size: 15, color: Colors.white),
+    ),
   );
 }

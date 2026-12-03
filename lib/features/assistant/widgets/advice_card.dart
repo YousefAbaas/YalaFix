@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../motion/fade_slide_in.dart';
 import '../../../theme.dart';
 import '../assistant_models.dart';
 import 'severity_style.dart';
@@ -54,7 +55,12 @@ class AdviceCard extends StatelessWidget {
             ),
             const _Rule(),
             for (var i = 0; i < advice.steps.length; i++) ...[
-              _StepRow(index: i, step: advice.steps[i], style: st),
+              FadeSlideIn(
+                delay: Duration(milliseconds: 280 + 110 * i),
+                dx: 0.05,
+                dy: 0.04,
+                child: _StepRow(index: i, step: advice.steps[i], style: st),
+              ),
               if (i != advice.steps.length - 1) const SizedBox(height: 12),
             ],
             if (advice.warning != null) ...[

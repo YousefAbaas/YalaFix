@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../features/assistant/assistant_screen.dart';
+import '../features/messaging/notifications_screen.dart';
+import '../motion/fade_slide_in.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -26,9 +28,22 @@ class HomeScreen extends StatelessWidget {
     final requests = kDemoData ? _requests : const <_Request>[];
     return Scaffold(
       body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(16), children: [
-          Text('أهلاً ${userName.isEmpty ? 'ليلى' : userName}',
-              style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
+        child: ListView(padding: const EdgeInsets.all(16), children: _staggered([
+          Row(children: [
+            Expanded(
+              child: Text('أهلاً ${userName.isEmpty ? 'ليلى' : userName}',
+                  style: const TextStyle(
+                      fontSize: 30, fontWeight: FontWeight.w800)),
+            ),
+            IconButton(
+              tooltip: 'الإشعارات',
+              onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => const NotificationsScreen())),
+              icon: const Icon(Icons.notifications_none_rounded,
+                  size: 28, color: AppColors.navy),
+            ),
+          ]),
           const SizedBox(height: 14),
           _box(
             radius: 10,
@@ -84,10 +99,16 @@ class HomeScreen extends StatelessWidget {
               ]),
             ),
           ],
-        ]),
+        ])),
       ),
     );
   }
+
+  /// Entrance: each top-level block rises in with a small delay.
+  List<Widget> _staggered(List<Widget> items) => [
+        for (var i = 0; i < items.length; i++)
+          Staggered(index: i, child: items[i]),
+      ];
 
   Widget _section(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 12),

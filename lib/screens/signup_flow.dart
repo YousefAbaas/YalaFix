@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import '../motion/motion.dart';
+import '../motion/shake.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'login_screen.dart';
 import 'permissions_screen.dart';
+
+const _termsOrange = Color(0xFFC77D0A);
 
 /// 3 steps: 0 = account info, 1 = map location, 2 = address details.
 class SignupFlow extends StatefulWidget {
@@ -23,6 +27,7 @@ class _SignupFlowState extends State<SignupFlow> {
   final _area = TextEditingController();
   final _extra = TextEditingController();
   bool _agreed = false, _termsErr = false;
+  int _termsTick = 0;
   String? _nameErr, _emailErr, _passErr, _confirmErr;
   String? _govErr, _cityErr, _areaErr;
   double? _lat, _lng;
@@ -34,6 +39,7 @@ class _SignupFlowState extends State<SignupFlow> {
       _passErr = _pass.text.length < 6 ? 'كلمة المرور 6 أحرف على الأقل' : null;
       _confirmErr = _confirm.text == _pass.text ? null : 'كلمتا المرور غير متطابقتين';
       _termsErr = !_agreed;
+      if (!_agreed) _termsTick++;
     });
     return [_nameErr, _emailErr, _passErr, _confirmErr].every((e) => e == null) &&
         _agreed;
@@ -107,17 +113,31 @@ class _SignupFlowState extends State<SignupFlow> {
             controller: _confirm,
             obscure: true,
             error: _confirmErr),
-        Row(children: [
-          Checkbox(
-            value: _agreed,
-            side: BorderSide(color: _termsErr ? AppColors.error : AppColors.primary, width: 1.5),
-            onChanged: (v) => setState(() {
-              _agreed = v ?? false;
-              _termsErr = false;
-            }),
-          ),
-          const Expanded(child: Text('أوافق على الشروط وسياسة الخصوصية', style: TextStyle(fontSize: 13))),
-        ]),
+        Shake(
+          trigger: _termsErr ? _termsTick : null,
+          child: Row(children: [
+            Checkbox(
+              value: _agreed,
+              shape:
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+              side: BorderSide(
+                  color: _termsErr ? AppColors.error : AppColors.orange,
+                  width: 1.5),
+              onChanged: (v) => setState(() {
+                _agreed = v ?? false;
+                _termsErr = false;
+              }),
+            ),
+            Expanded(
+                child: AnimatedDefaultTextStyle(
+              duration: Motion.base,
+              style: TextStyle(
+                  fontSize: 13,
+                  color: _termsErr ? AppColors.error : _termsOrange),
+              child: const Text('أوافق على الشروط وسياسة الخصوصية'),
+            )),
+          ]),
+        ),
       ]);
 
   Widget _mapStep() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -132,7 +152,19 @@ class _SignupFlowState extends State<SignupFlow> {
             border: Border.all(color: AppColors.primary),
           ),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Icon(Icons.location_on, color: Color(0xFFDC2626), size: 52),
+            // Drops in on entry and again once a location is captured.
+            TweenAnimationBuilder<double>(
+              key: ValueKey(_lat),
+              tween: Tween<double>(begin: -28, end: 0),
+              duration: Motion.slow + Motion.base,
+              curve: Curves.bounceOut,
+              builder: (context, dy, child) => Opacity(
+                opacity: (1 + dy / 28).clamp(0.0, 1.0),
+                child: Transform.translate(offset: Offset(0, dy), child: child),
+              ),
+              child: const Icon(Icons.location_on,
+                  color: Color(0xFFDC2626), size: 52),
+            ),
             if (_lat != null)
               Text('${_lat!.toStringAsFixed(4)} , ${_lng!.toStringAsFixed(4)}',
                   textDirection: TextDirection.ltr,
@@ -168,7 +200,7 @@ class _SignupFlowState extends State<SignupFlow> {
             hint: 'وصف إضافي: اسم الشارع / البناء / الطابق',
             controller: _extra),
         const Text('سيحفظ هذا الموقع ك "العنوان الرئيسي" و يمكنك تعديله عند تقديم طلب صيانة',
-            style: TextStyle(fontSize: 13, height: 1.5)),
+            style: TextStyle(fontSize: 13, height: 1.5, color: _termsOrange)),
       ]);
 
   @override
@@ -181,7 +213,7 @@ class _SignupFlowState extends State<SignupFlow> {
       },
       child: AuthScaffold(
         title: 'إنشاء حساب',
-        body: steps[_step],
+        body: KeyedSubtree(key: ValueKey(_step), child: steps[_step]),
         bottom: Column(children: [
           StepDots(_step),
           const SizedBox(height: 20),

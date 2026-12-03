@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../motion/fade_slide_in.dart';
+import '../../motion/pressable.dart';
 import '../../theme.dart';
 import 'technician_request_flow.dart';
 
@@ -19,19 +21,22 @@ class ReportDetailsScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(13, 6, 13, 12),
                 children: const [
-                  _SummaryCard(),
+                  Staggered(index: 0, child: _SummaryCard()),
                   SizedBox(height: 12),
-                  _DiagnosisCard(),
+                  Staggered(index: 1, child: _DiagnosisCard()),
                   SizedBox(height: 12),
-                  _SafetyCard(),
+                  Staggered(index: 2, child: _SafetyCard()),
                   SizedBox(height: 12),
-                  _RequirementsCard(),
+                  Staggered(index: 3, child: _RequirementsCard()),
                 ],
               ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(23, 4, 23, 16),
-              child: SizedBox(
+              child: FadeSlideIn(
+                delay: const Duration(milliseconds: 320),
+                child: Pressable(
+                  child: SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: FilledButton(
@@ -46,6 +51,8 @@ class ReportDetailsScreen extends StatelessWidget {
                     'طلب فني',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
+                ),
+              ),
                 ),
               ),
             ),

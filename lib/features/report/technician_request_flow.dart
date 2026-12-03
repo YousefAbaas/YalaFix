@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme.dart';
-import '../../widgets.dart';
+import '../messaging/technician_chat_screen.dart';
 import 'nearest_technicians_sheet.dart';
 import 'report_sent_dialog.dart';
 import 'technician.dart';
@@ -21,6 +21,7 @@ Future<void> startTechnicianRequest(BuildContext context) async {
 
   final goToChat = await showReportSentDialog(context, technician: picked);
   if (goToChat == true && context.mounted) {
-    showMsg(context, 'قريباً: محادثة الفني');
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => TechnicianChatScreen(technicianName: picked.name)));
   }
 }
