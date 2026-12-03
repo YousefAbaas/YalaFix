@@ -76,6 +76,7 @@ class _SignupFlowState extends State<SignupFlow> {
         return;
       }
       final pos = await Geolocator.getCurrentPosition();
+      if (!mounted) return;
       setState(() {
         _lat = pos.latitude;
         _lng = pos.longitude;
