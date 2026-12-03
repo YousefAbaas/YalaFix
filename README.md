@@ -1,20 +1,100 @@
+<div align="center">
+
+<img src="assets/images/logo.png" alt="YalaFix logo" height="120">
+
 # YalaFix
-1. flutter create . --org com.yalafix --project-name yalafix   (generates android/ios folders; keeps lib/ and pubspec.yaml)
-2. flutter pub get
-3. flutter run
 
-Assets (optional, drop into assets/images/): logo.png, onboarding1.png, onboarding2.png, onboarding3.png
+**An AI-assisted home-maintenance app: diagnose a fault, get a technical report, and book a verified technician.**
 
-Android: add to AndroidManifest.xml -> ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, CAMERA, POST_NOTIFICATIONS
-iOS: add to Info.plist -> NSLocationWhenInUseUsageDescription, NSCameraUsageDescription
+Flutter · Dart · Arabic-first (RTL) · Material 3
 
-## Screens added (from the Figma "Graduation Project" export)
-Forgot-password flow (email → code → new password), bottom navigation shell, AI assistant chat
-(+ history drawer, simple / complex / danger diagnosis states), technical report (skeleton → content),
-suggested technicians sheet + sent dialog, technicians list + profile + order confirmation,
-technician chat, conversations list, notifications.
+*Graduation project - Informatics Engineering*
 
-- All data is mock: see `lib/data.dart` and the `// TODO` markers (diagnosis, report, orders, chat, OTP).
-- Shared animations live in `lib/animations.dart` and respect the OS "reduce motion" setting.
-- Optional asset: `assets/images/technician.png` (falls back to an icon).
-- Not designed yet (placeholders): "طلباتي" and "حسابي" tabs, request details.
+</div>
+
+---
+
+## Overview
+
+Fixing something at home usually means guessing what is wrong, phoning around, and hoping the price is fair.
+YalaFix turns that into one guided flow:
+
+1. **Describe the problem** in text (photo and voice input are designed, not yet wired) and the AI assistant classifies it as *simple*, *complex* or *dangerous*.
+2. **Simple faults** get safe step-by-step self-repair instructions. **Complex or dangerous faults** get safety guidance and a recommendation to call a professional (with an emergency path for hazards such as electrical sparks or gas).
+3. **Generate a technical report** from the diagnosis and send it, automatically attached, to the best-matching nearby technician.
+4. **Chat with the technician**, confirm the order, and track it.
+
+## Screens
+
+> The images below are the **Figma UI designs** the app is built from.
+
+| Authentication | AI assistant |
+|---|---|
+| ![Authentication](docs/screenshots/auth.png) | ![AI assistant](docs/screenshots/ai-assistant.png) |
+
+**Technicians, booking and chat**
+
+![Technicians](docs/screenshots/technicians.png)
+
+## Features
+
+| Area | What is implemented |
+|---|---|
+| Onboarding & auth | 3-page onboarding, login, 3-step sign-up (account → location → address), permissions, forgot-password flow with 6-digit code |
+| AI assistant | Chat UI, typing indicator, history drawer, three diagnosis severities (simple / complex / danger) with matching actions |
+| Report & booking | Technical report with skeleton loading, AI-suggested technicians sheet, success dialogs, technician list with filters and search, technician profile, order confirmation |
+| Communication | Technician chat, conversations list, notifications |
+| Navigation | Bottom navigation shell (home, requests, messages, account) |
+| UX polish | Staggered entrance animations, press feedback, RTL-aware page transitions, animated dialogs; all of it respects the OS *reduce motion* setting |
+
+## Project status
+
+This repository is the **client UI**, currently a working prototype with **mock data**.
+
+- Done: all screens and navigation above, shared design tokens, reusable widgets and animations.
+- Not yet connected: the diagnosis service, authentication, orders, real-time chat and notifications. Every integration point is marked with a `// TODO` and the mock data lives in [`lib/data.dart`](lib/data.dart).
+- Not yet designed: the "My requests" and "Account" tabs (placeholders).
+- Planned backend: Django REST API described with OpenAPI.
+
+## Tech stack
+
+- **Flutter / Dart 3** (Material 3, `flutter_localizations`, Arabic locale)
+- `google_fonts` (Tajawal), `geolocator`, `permission_handler`
+- Plain `StatefulWidget` + `Navigator` for now; state management and an HTTP client will arrive with the backend integration
+
+## Project structure
+
+```
+lib/
+  main.dart            app entry, theme, RTL locale
+  theme.dart           colour tokens + ThemeData
+  widgets.dart         shared widgets (buttons, fields, cards, avatar)
+  animations.dart      entrance/press/route/dialog animations (reduce-motion aware)
+  data.dart            mock models and sample data
+  screens/             one file per screen or flow
+assets/images/         logo and onboarding illustrations
+docs/screenshots/      UI design previews used in this README
+```
+
+## Getting started
+
+Requirements: Flutter SDK with Dart `>=3.3`.
+
+```bash
+git clone https://github.com/YousefAbaas/YalaFix.git
+cd YalaFix
+flutter pub get
+flutter run
+```
+
+Before running on a device, declare the permissions the app requests:
+
+- **Android** (`AndroidManifest.xml`): `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `CAMERA`, `POST_NOTIFICATIONS`
+- **iOS** (`Info.plist`): `NSLocationWhenInUseUsageDescription`, `NSCameraUsageDescription`
+
+Optional asset: `assets/images/technician.png` (an icon is shown when it is missing).
+
+## Author
+
+**Yousef Abaas** - Informatics Engineering student (expected graduation 2027), Flutter developer.
+GitHub: [@YousefAbaas](https://github.com/YousefAbaas)
