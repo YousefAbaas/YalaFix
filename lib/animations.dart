@@ -54,12 +54,12 @@ class _FadeSlideInState extends State<FadeSlideIn>
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _curve,
-        child: widget.child,
-        builder: (_, child) => Opacity(
-          opacity: _curve.value,
-          child: Transform.translate(
+  Widget build(BuildContext context) => FadeTransition(
+        opacity: _curve,
+        child: AnimatedBuilder(
+          animation: _curve,
+          child: widget.child,
+          builder: (_, child) => Transform.translate(
               offset: Offset(0, (1 - _curve.value) * widget.dy), child: child),
         ),
       );
