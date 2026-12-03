@@ -59,7 +59,7 @@ This repository is the **client UI**, currently a working prototype with **mock 
 ## Tech stack
 
 - **Flutter / Dart 3** (Material 3, `flutter_localizations`, Arabic locale)
-- `google_fonts` (Tajawal), `geolocator`, `permission_handler`
+- `geolocator`, `permission_handler`; the Tajawal font is bundled (no runtime downloads)
 - Plain `StatefulWidget` + `Navigator` for now; state management and an HTTP client will arrive with the backend integration
 
 ## Project structure
@@ -73,6 +73,7 @@ lib/
   data.dart            mock models and sample data
   screens/             one file per screen or flow
 assets/images/         logo and onboarding illustrations
+assets/fonts/          Tajawal (SIL OFL)
 docs/screenshots/      UI design previews used in this README
 ```
 
@@ -87,10 +88,11 @@ flutter pub get
 flutter run
 ```
 
-Before running on a device, declare the permissions the app requests:
+Permissions (location, camera, notifications) are already declared for Android and iOS.
+Sample requests on the home screen are hidden by default; show them with `flutter run --dart-define=DEMO_DATA=true`.
 
-- **Android** (`AndroidManifest.xml`): `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `CAMERA`, `POST_NOTIFICATIONS`
-- **iOS** (`Info.plist`): `NSLocationWhenInUseUsageDescription`, `NSCameraUsageDescription`
+Tests and static analysis: `flutter analyze` and `flutter test` (also run by CI).
+Release process, signing and store declarations: [docs/RELEASING.md](docs/RELEASING.md).
 
 Optional asset: `assets/images/technician.png` (an icon is shown when it is missing).
 

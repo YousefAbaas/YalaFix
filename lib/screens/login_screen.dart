@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme.dart';
 import '../widgets.dart';
 import '../animations.dart';
@@ -39,36 +40,49 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return AuthScaffold(
       title: 'تسجيل الدخول',
-      body: Column(children: [
-        AppField(
+      body: Column(
+        children: [
+          AppField(
             label: 'البريد الإلكتروني',
             hint: 'me@mail.com',
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            error: _emailErr),
-        AppField(
+            error: _emailErr,
+          ),
+          AppField(
             label: 'كلمة المرور',
             hint: 'كلمة المرور',
             controller: _pass,
             obscure: true,
-            error: _passErr),
-        const SizedBox(height: 16),
-        TextButton(
-          onPressed: () =>
-              Navigator.of(context).push(appRoute(const ForgotFlow())),
-          child: const Text('نسيت كلمة المرور',
+            error: _passErr,
+          ),
+          const SizedBox(height: 16),
+          TextButton(
+            onPressed: () =>
+                Navigator.of(context).push(appRoute(const ForgotFlow())),
+            child: const Text(
+              'نسيت كلمة المرور',
               style: TextStyle(
-                  color: AppColors.navy,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 15)),
-        ),
-      ]),
-      bottom: Column(children: [
-        PrimaryButton('تسجيل الدخول', onPressed: _submit),
-        const SizedBox(height: 8),
-        SecondaryButton('ليس لدي حساب',
-            onPressed: () => Navigator.of(context).pushReplacement(appRoute(const SignupFlow()))),
-      ]),
+                color: AppColors.navy,
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+              ),
+            ),
+          ),
+        ],
+      ),
+      bottom: Column(
+        children: [
+          PrimaryButton('تسجيل الدخول', onPressed: _submit),
+          const SizedBox(height: 8),
+          SecondaryButton(
+            'ليس لدي حساب',
+            onPressed: () =>
+                Navigator.of(context)
+                    .pushReplacement(appRoute(const SignupFlow())),
+          ),
+        ],
+      ),
     );
   }
 }

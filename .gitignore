@@ -43,3 +43,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Release signing & store credentials - never commit
+android/key.properties
+**/*.jks
+**/*.keystore
+*.p8
+*.p12
+*service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# Obfuscation symbols are archived per release outside git
+symbols/

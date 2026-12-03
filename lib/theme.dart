@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   static const primary = Color(0xFF234A9C);
@@ -26,12 +25,12 @@ class AppColors {
   static const navBg = Color(0xFFE3E8F4);
 }
 
-ThemeData buildTheme() {
-  final base = ThemeData(
-    useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary, primary: AppColors.primary),
-    scaffoldBackgroundColor: Colors.white,
-  );
-  return base.copyWith(textTheme: GoogleFonts.tajawalTextTheme(base.textTheme));
-}
+ThemeData buildTheme() => ThemeData(
+  useMaterial3: true,
+  fontFamily: 'Tajawal', // bundled in assets/fonts (no runtime download)
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: AppColors.primary,
+    primary: AppColors.primary,
+  ),
+  scaffoldBackgroundColor: Colors.white,
+);
