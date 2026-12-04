@@ -729,6 +729,24 @@ abstract class AppLocalizations {
 
   /// Sample content (mock data, to be replaced by the backend)
   String get sampleDateNov14;
+
+  /// Sign-in errors and sign-out.
+  String get errLoginInvalid;
+
+  /// Sign-in errors and sign-out.
+  String get errNetwork;
+
+  /// Sign-in errors and sign-out.
+  String get errTimeout;
+
+  /// Sign-in errors and sign-out.
+  String get errCustomerOnly;
+
+  /// Sign-in errors and sign-out.
+  String get errGeneric;
+
+  /// Sign-in errors and sign-out.
+  String get logout;
 }
 
 class _AppLocalizationsDelegate
