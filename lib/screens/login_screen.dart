@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
+import '../core/auth/auth_api.dart';
+import '../core/auth/auth_scope.dart';
 import '../core/security/validators.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
@@ -18,18 +22,44 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _pass = TextEditingController();
-  String? _emailErr, _passErr;
+  String? _emailErr, _passErr, _formErr;
+  bool _loading = false;
 
-  void _submit() {
+  Future<void> _submit() async {
+    final l = context.l10n;
     setState(() {
-      _emailErr = isValidEmail(_email.text) ? null : context.l10n.errEmailCheck;
-      _passErr = _pass.text.isEmpty ? context.l10n.errPasswordCheck : null;
+      _emailErr = isValidEmail(_email.text) ? null : l.errEmailCheck;
+      _passErr = _pass.text.isEmpty ? l.errPasswordCheck : null;
+      _formErr = null;
     });
     if (_emailErr != null || _passErr != null) return;
-    // TODO: call your auth API / Firebase Auth here
-    Navigator.of(context)
-        .pushAndRemoveUntil(appRoute(MainShell()), (_) => false);
+
+    final auth = AuthScope.of(context);
+    final navigator = Navigator.of(context);
+    setState(() => _loading = true);
+    try {
+      await auth.login(email: _email.text, password: _pass.text);
+      if (!mounted) return;
+      unawaited(
+        navigator.pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+      );
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _formErr = _authErrorText(l, e));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
+
+  String _authErrorText(AppLocalizations l, ApiException e) => switch (e.code) {
+    'network_error' => l.errNetwork,
+    'request_timeout' => l.errTimeout,
+    'unsupported_role' => l.errCustomerOnly,
+    _ =>
+      e.statusCode == 400 || e.statusCode == 401
+          ? l.errLoginInvalid
+          : l.errGeneric,
+  };
 
   @override
   void dispose() {
@@ -58,6 +88,17 @@ class _LoginScreenState extends State<LoginScreen> {
             obscure: true,
             error: _passErr,
           ),
+          if (_formErr != null)
+            Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  _formErr!,
+                  style: TextStyle(color: AppColors.error, fontSize: 14),
+                ),
+              ),
+            ),
           SizedBox(height: 16),
           TextButton(
             onPressed: () => Navigator.of(context).push(appRoute(ForgotFlow())),
@@ -74,7 +115,11 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       bottom: Column(
         children: [
-          PrimaryButton(context.l10n.login, onPressed: _submit),
+          PrimaryButton(
+            context.l10n.login,
+            onPressed: _submit,
+            loading: _loading,
+          ),
           SizedBox(height: 8),
           SecondaryButton(
             context.l10n.noAccount,

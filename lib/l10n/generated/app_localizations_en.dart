@@ -785,4 +785,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleDateNov14 => 'Nov 14';
+
+  @override
+  String get errLoginInvalid => 'Incorrect email or password';
+
+  @override
+  String get errNetwork => 'Can\'t reach YalaFix. Check your connection and try again';
+
+  @override
+  String get errTimeout => 'The server is taking too long. Please try again';
+
+  @override
+  String get errCustomerOnly => 'This app is for customer accounts only';
+
+  @override
+  String get errGeneric => 'Something went wrong. Please try again';
+
+  @override
+  String get logout => 'Log out';
 }

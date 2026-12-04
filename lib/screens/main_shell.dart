@@ -43,6 +43,17 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    // System back returns to the first tab before leaving the app.
+    return PopScope(
+      canPop: _i == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _i = 0);
+      },
+      child: _scaffold(context),
+    );
+  }
+
+  Widget _scaffold(BuildContext context) {
     final labels = _labels(context.l10n);
     return Scaffold(
       body: AnimatedSwitcher(

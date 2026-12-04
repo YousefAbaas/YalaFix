@@ -229,5 +229,11 @@
   "sampleTime1145": "11:45 ص",
   "sampleTime1146": "11:46 ص",
   "sampleYesterday": "أمس",
-  "sampleDateNov14": "14 نوفمبر"
+  "sampleDateNov14": "14 نوفمبر",
+  "errLoginInvalid": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "errNetwork": "تعذّر الاتصال بـ YalaFix. تحقق من الاتصال وحاول مجدداً",
+  "errTimeout": "الخادم يستغرق وقتاً طويلاً. حاول مجدداً",
+  "errCustomerOnly": "هذا التطبيق مخصص لحسابات العملاء فقط",
+  "errGeneric": "حدث خطأ ما. حاول مرة أخرى",
+  "logout": "تسجيل الخروج"
 }
