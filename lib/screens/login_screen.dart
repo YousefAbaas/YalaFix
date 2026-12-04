@@ -55,10 +55,12 @@ class _LoginScreenState extends State<LoginScreen> {
     'network_error' => l.errNetwork,
     'request_timeout' => l.errTimeout,
     'unsupported_role' => l.errCustomerOnly,
-    _ =>
-      e.statusCode == 400 || e.statusCode == 401
-          ? l.errLoginInvalid
-          : l.errGeneric,
+    'email_not_verified' => l.errEmailNotVerified,
+    _ => switch (e.statusCode) {
+      400 || 401 => l.errLoginInvalid,
+      423 => l.errAccountLocked,
+      _ => l.errGeneric,
+    },
   };
 
   @override
