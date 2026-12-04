@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
-import '../data.dart';
+import '../data/data.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'tech_chat_screen.dart';
@@ -24,7 +25,7 @@ class _ReportScreenState extends State<ReportScreen> {
   void initState() {
     super.initState();
     // TODO: replace with the real report-generation request.
-    _timer = Timer(const Duration(milliseconds: 1600), () {
+    _timer = Timer(Duration(milliseconds: 1600), () {
       if (mounted) setState(() => _loading = false);
     });
   }
@@ -40,16 +41,16 @@ class _ReportScreenState extends State<ReportScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => const _SuggestedSheet(),
+      builder: (_) => _SuggestedSheet(),
     );
     if (tech == null || !mounted) return;
     final go = await showAppDialog<bool>(
       context,
       (c) => ResultDialog(
-        title: 'تم إرسال التقرير بنجاح',
-        subtitle: 'وصل التقرير إلى الفني المختص، ويمكنك الآن المتابعة معه مباشرة في المحادثة.',
+        title: context.l10n.reportSentTitle,
+        subtitle: context.l10n.reportSentBody,
         body: _SentCard(tech: tech),
-        primaryLabel: 'الانتقال للمحادثة',
+        primaryLabel: context.l10n.goToChat,
         primaryIcon: Icons.chat_bubble_outline_rounded,
         onPrimary: () => Navigator.of(c).pop(true),
       ),
@@ -63,25 +64,28 @@ class _ReportScreenState extends State<ReportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FB),
+      backgroundColor: Color(0xFFF4F6FB),
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar('تفاصيل التقرير الفني'),
+            AppTopBar(context.l10n.reportDetailsTitle),
             Expanded(
               child: AnimatedSwitcher(
                 duration: reduceMotion(context)
                     ? Duration.zero
-                    : const Duration(milliseconds: 300),
-                child: _loading ? const _Skeleton() : const _Content(),
+                    : Duration(milliseconds: 300),
+                child: _loading ? _Skeleton() : _Content(),
               ),
             ),
             if (!_loading)
               FadeSlideIn(
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                  padding: EdgeInsetsDirectional.fromSTEB(16, 10, 16, 14),
                   color: Colors.white,
-                  child: PrimaryButton('طلب فني', onPressed: _requestTech),
+                  child: PrimaryButton(
+                    context.l10n.requestTechnician,
+                    onPressed: _requestTech,
+                  ),
                 ),
               ),
           ],
@@ -97,9 +101,9 @@ class _Skeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Shimmer(
     child: ListView(
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(14),
-      children: const [
+      physics: NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.all(14),
+      children: [
         SkeletonBox(height: 90, radius: 12),
         SizedBox(height: 12),
         SkeletonBox(height: 130, radius: 12),
@@ -118,32 +122,29 @@ class _Content extends StatelessWidget {
   Widget _title(IconData icon, String t) => Row(
     children: [
       Icon(icon, size: 18, color: AppColors.primary),
-      const SizedBox(width: 8),
-      Text(
-        t,
-        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
-      ),
+      SizedBox(width: 8),
+      Text(t, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
     ],
   );
 
   Widget _bullet(String t) => Padding(
-    padding: const EdgeInsets.only(top: 6),
+    padding: EdgeInsets.only(top: 6),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(top: 7, left: 8),
+        Padding(
+          padding: EdgeInsetsDirectional.only(top: 7, end: 8),
           child: Icon(Icons.circle, size: 5, color: AppColors.hint),
         ),
         Expanded(
-          child: Text(t, style: const TextStyle(fontSize: 12.5, height: 1.55)),
+          child: Text(t, style: TextStyle(fontSize: 12.5, height: 1.55)),
         ),
       ],
     ),
   );
 
   Widget _step(int n, String t) => Padding(
-    padding: const EdgeInsets.only(top: 8),
+    padding: EdgeInsets.only(top: 8),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -151,43 +152,41 @@ class _Content extends StatelessWidget {
           width: 20,
           height: 20,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.warnBg,
           ),
           child: Text(
             '$n',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w800,
               color: AppColors.warn,
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: 8),
         Expanded(
-          child: Text(t, style: const TextStyle(fontSize: 12.5, height: 1.55)),
+          child: Text(t, style: TextStyle(fontSize: 12.5, height: 1.55)),
         ),
       ],
     ),
   );
 
   Widget _kv(String k, String v) => Padding(
-    padding: const EdgeInsets.only(top: 8),
+    padding: EdgeInsets.only(top: 8),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '$k: ',
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 12.5,
             color: AppColors.navy,
           ),
         ),
-        Expanded(
-          child: Text(v, style: const TextStyle(fontSize: 12.5, height: 1.5)),
-        ),
+        Expanded(child: Text(v, style: TextStyle(fontSize: 12.5, height: 1.5))),
       ],
     ),
   );
@@ -201,31 +200,31 @@ class _Content extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.description_outlined, color: AppColors.navy),
-                const SizedBox(width: 8),
-                const Expanded(
+                Icon(Icons.description_outlined, color: AppColors.navy),
+                SizedBox(width: 8),
+                Expanded(
                   child: Text(
-                    'تقرير فحص تسريب مياه',
+                    context.l10n.reportLeakTitle,
                     style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
-            const Pill(
-              'تقييم الخطورة: معقد - يتطلب فنياً مختصاً',
+            SizedBox(height: 10),
+            Pill(
+              context.l10n.severityLabel(context.l10n.severityComplex),
               icon: Icons.warning_amber_rounded,
               fg: AppColors.warn,
               bg: AppColors.warnBg,
             ),
-            const SizedBox(height: 12),
-            const Text(
-              'وصف البلاغ',
+            SizedBox(height: 12),
+            Text(
+              context.l10n.reportDescriptionLabel,
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
             ),
-            const SizedBox(height: 4),
-            const Text(
-              'تقطيط مستمر من الحنفية مع تسريب قوي ظاهر من داخل الجدار.',
+            SizedBox(height: 4),
+            Text(
+              context.l10n.reportDescriptionText,
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.55,
@@ -239,13 +238,9 @@ class _Content extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _title(Icons.search_rounded, 'التشخيص الفني المبدئي'),
-            _bullet(
-              'احتمال وجود شرخ أو تآكل في وصلة الماسورة الداخلية المغذية للحنفية خلف الجدار.',
-            ),
-            _bullet(
-              'استمرار تسرب المياه تحت الضغط يؤدي إلى تشبّع الجدار بالرطوبة وظهور البقع تدريجياً.',
-            ),
+            _title(Icons.search_rounded, context.l10n.reportDiagnosisTitle),
+            _bullet(context.l10n.reportDiagnosisPoint1),
+            _bullet(context.l10n.reportDiagnosisPoint2),
           ],
         ),
       ),
@@ -253,31 +248,19 @@ class _Content extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _title(
-              Icons.health_and_safety_outlined,
-              'توصيات السلامة والخطوات الوقائية',
-            ),
-            _step(
-              1,
-              'إغلاق المحبس الرئيسي فوراً لوقف تدفق المياه داخل الجدران.',
-            ),
-            _step(
-              2,
-              'تجنب تشغيل الكهرباء أو لمس القواطع والمقابس المجاورة للمكان الرطب.',
-            ),
-            _step(
-              3,
-              'التقاط صورة واضحة للتسريب لإرفاقها مباشرة في التقرير للفني المختص.',
-            ),
-            const SizedBox(height: 10),
+            _title(Icons.health_and_safety_outlined, context.l10n.safetyTitle),
+            _step(1, context.l10n.safetyStep1),
+            _step(2, context.l10n.safetyStep2),
+            _step(3, context.l10n.safetyStep3),
+            SizedBox(height: 10),
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: AppColors.warnBg,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Text(
-                'تنبيه: محاولة كسر السيراميك أو فك المواسير الداخلية دون معدات خاصة قد تفاقم الضرر.',
+              child: Text(
+                context.l10n.reportSafetyNote,
                 style: TextStyle(
                   fontSize: 12,
                   color: AppColors.warn,
@@ -292,26 +275,26 @@ class _Content extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _title(Icons.build_circle_outlined, 'متطلبات التنفيذ والتخصص'),
-            _kv('التخصص المطلوب', 'سباك كشف تسريبات'),
-            _kv('المدة التقديرية', '45 - 60 دقيقة'),
+            _title(Icons.build_circle_outlined, context.l10n.requirementsTitle),
             _kv(
-              'المعدات المتوقعة',
-              'جهاز كشف حراري، قاطع سيراميك دقيق، وصلات نحاسية بديلة.',
+              context.l10n.requiredSpecialty,
+              context.l10n.specialtyLeakPlumber,
             ),
+            _kv(context.l10n.estimatedDuration, context.l10n.durationRange),
+            _kv(context.l10n.expectedEquipment, context.l10n.equipmentList),
           ],
         ),
       ),
     ];
     return ListView(
-      key: const ValueKey('content'),
-      padding: const EdgeInsets.all(14),
+      key: ValueKey('content'),
+      padding: EdgeInsets.all(14),
       children: [
         for (var i = 0; i < cards.length; i++)
           FadeSlideIn(
             index: i,
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: EdgeInsets.only(bottom: 12),
               child: cards[i],
             ),
           ),
@@ -326,7 +309,7 @@ class _SentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(12),
+    padding: EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: AppColors.field,
       borderRadius: BorderRadius.circular(10),
@@ -334,28 +317,28 @@ class _SentCard extends StatelessWidget {
     child: Row(
       children: [
         TechAvatar(size: 44),
-        const SizedBox(width: 10),
+        SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 tech.name,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 14,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
               ),
-              const SizedBox(height: 2),
+              SizedBox(height: 2),
               Text(
-                'التقرير TR-2048 • الوصول خلال 15 دقيقة',
-                style: const TextStyle(fontSize: 11.5, color: AppColors.hint),
+                context.l10n.reportSentSummary(
+                  'TR-2048',
+                  context.l10n.etaWithinMinutes(15),
+                ),
+                style: TextStyle(fontSize: 11.5, color: AppColors.hint),
               ),
             ],
           ),
         ),
-        const Pill(
-          'تم الإرسال',
+        Pill(
+          context.l10n.sentLabel,
           fg: AppColors.success,
           bg: AppColors.okBg,
           fontSize: 11,
@@ -373,8 +356,11 @@ class _SuggestedSheet extends StatefulWidget {
 }
 
 class _SuggestedSheetState extends State<_SuggestedSheet> {
-  // Plumber first: "الأنسب" for a water-leak report.
-  final _techs = [kTechnicians[1], kTechnicians[1], kTechnicians[1]];
+  // Plumber first: the best match for a water-leak report.
+  late final _techs = () {
+    final t = SampleData(context.l10n).bestLeakPlumber;
+    return [t, t, t];
+  }();
   int _selected = 0;
 
   @override
@@ -385,13 +371,13 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
       maxChildSize: 0.95,
       minChildSize: 0.5,
       builder: (_, controller) => Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
         child: Column(
           children: [
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Container(
               width: 40,
               height: 4,
@@ -401,16 +387,16 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+              padding: EdgeInsetsDirectional.fromSTEB(16, 10, 16, 6),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
-                          'أقرب الفنيين المقترحين',
+                          context.l10n.suggestedTechsTitle,
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 17,
@@ -418,7 +404,7 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
                         ),
                         SizedBox(height: 4),
                         Text(
-                          'اختار الذكاء الاصطناعي هؤلاء بناءً على تخصص السباكة وقرب الموقع.',
+                          context.l10n.suggestedTechsSubtitle,
                           style: TextStyle(
                             fontSize: 12.5,
                             color: AppColors.hint,
@@ -429,21 +415,21 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded),
+                    icon: Icon(Icons.close_rounded),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               child: Container(
-                padding: const EdgeInsets.all(10),
+                padding: EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: AppColors.field,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
                     Icon(
                       Icons.attach_file_rounded,
@@ -452,7 +438,7 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
                     ),
                     SizedBox(width: 8),
                     Text(
-                      'سيتم إرفاق التقرير الفني تلقائياً',
+                      context.l10n.reportAttachedAuto,
                       style: TextStyle(fontSize: 12.5),
                     ),
                   ],
@@ -462,7 +448,7 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
             Expanded(
               child: ListView.builder(
                 controller: controller,
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: EdgeInsetsDirectional.fromSTEB(16, 8, 16, 8),
                 itemCount: _techs.length,
                 itemBuilder: (_, i) => FadeSlideIn(
                   index: i,
@@ -477,11 +463,11 @@ class _SuggestedSheetState extends State<_SuggestedSheet> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+              padding: EdgeInsetsDirectional.fromSTEB(16, 4, 16, 14),
               child: SafeArea(
                 top: false,
                 child: PrimaryButton(
-                  'إرسال التقرير إلى ${_techs[_selected].name}',
+                  context.l10n.sendReportTo(_techs[_selected].name),
                   icon: Icons.send_rounded,
                   onPressed: () => Navigator.of(context).pop(_techs[_selected]),
                 ),
@@ -509,12 +495,12 @@ class _TechOption extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(
     onTap: onTap,
     child: AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
+      duration: Duration(milliseconds: 220),
       curve: Curves.easeOut,
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
+      margin: EdgeInsets.only(bottom: 10),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xFFF3F6FF) : Colors.white,
+        color: selected ? Color(0xFFF3F6FF) : Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: selected ? AppColors.primary : AppColors.line,
@@ -524,7 +510,7 @@ class _TechOption extends StatelessWidget {
       child: Row(
         children: [
           AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
+            duration: Duration(milliseconds: 220),
             width: 22,
             height: 22,
             decoration: BoxDecoration(
@@ -536,10 +522,10 @@ class _TechOption extends StatelessWidget {
               ),
             ),
             child: selected
-                ? const Icon(Icons.check_rounded, size: 15, color: Colors.white)
+                ? Icon(Icons.check_rounded, size: 15, color: Colors.white)
                 : null,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -548,53 +534,49 @@ class _TechOption extends StatelessWidget {
                   children: [
                     Text(
                       tech.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    SizedBox(width: 6),
                     if (best)
-                      const Pill(
-                        'الأنسب',
+                      Pill(
+                        context.l10n.bestMatch,
                         fg: AppColors.success,
                         bg: AppColors.okBg,
                         fontSize: 10.5,
                       ),
                   ],
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   tech.specialty,
-                  style: const TextStyle(fontSize: 12, color: AppColors.hint),
+                  style: TextStyle(fontSize: 12, color: AppColors.hint),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 Row(
                   children: [
-                    const Icon(
-                      Icons.star_rounded,
-                      size: 15,
-                      color: AppColors.orange,
-                    ),
+                    Icon(Icons.star_rounded, size: 15, color: AppColors.orange),
                     Text(
                       ' ${tech.rating} (${tech.reviews})  •  ',
-                      style: const TextStyle(fontSize: 11.5),
+                      style: TextStyle(fontSize: 11.5),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.near_me_outlined,
                       size: 13,
                       color: AppColors.hint,
                     ),
                     Text(
-                      ' ${tech.km} كم  •  15 د',
-                      style: const TextStyle(fontSize: 11.5),
+                      context.l10n.distanceAndEta(tech.km, 15),
+                      style: TextStyle(fontSize: 11.5),
                     ),
                   ],
                 ),
               ],
             ),
           ),
-          const TechAvatar(size: 46),
+          TechAvatar(size: 46),
         ],
       ),
     ),
@@ -625,8 +607,8 @@ class ResultDialog extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
     child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24),
-      padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+      margin: EdgeInsets.symmetric(horizontal: 24),
+      padding: EdgeInsetsDirectional.fromSTEB(18, 22, 18, 18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
@@ -634,29 +616,29 @@ class ResultDialog extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SuccessBadge(),
-          const SizedBox(height: 12),
+          SuccessBadge(),
+          SizedBox(height: 12),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               color: AppColors.hint,
               height: 1.5,
             ),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           body,
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           PrimaryButton(primaryLabel, icon: primaryIcon, onPressed: onPrimary),
           if (secondaryLabel != null) ...[
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             SecondaryButton(secondaryLabel!, onPressed: onSecondary),
           ],
         ],

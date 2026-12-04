@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../animations.dart';
+import '../core/security/text_sanitizer.dart';
+import '../core/security/validators.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'login_screen.dart';
@@ -31,12 +34,16 @@ class _SignupFlowState extends State<SignupFlow> {
 
   bool _validateAccount() {
     setState(() {
-      _nameErr = _name.text.trim().isEmpty ? 'أدخل اسمك الكامل' : null;
-      _emailErr = isValidEmail(_email.text) ? null : 'تأكدمن بريدك الإلكتروني';
-      _passErr = _pass.text.length < 6 ? 'كلمة المرور 6 أحرف على الأقل' : null;
+      _nameErr = _name.text.trim().isEmpty
+          ? context.l10n.errNameRequired
+          : null;
+      _emailErr = isValidEmail(_email.text) ? null : context.l10n.errEmailCheck;
+      _passErr = PasswordPolicy.isAcceptable(_pass.text, email: _email.text)
+          ? null
+          : context.l10n.errPasswordWeak;
       _confirmErr = _confirm.text == _pass.text
           ? null
-          : 'كلمتا المرور غير متطابقتين';
+          : context.l10n.errPasswordMismatch;
       _termsErr = !_agreed;
     });
     return [
@@ -50,9 +57,15 @@ class _SignupFlowState extends State<SignupFlow> {
 
   bool _validateAddress() {
     setState(() {
-      _govErr = _gov.text.trim().isEmpty ? 'أدخل المحافظة' : null;
-      _cityErr = _city.text.trim().isEmpty ? 'أدخل المدينة' : null;
-      _areaErr = _area.text.trim().isEmpty ? 'أدخل الحي أو المنطقة' : null;
+      _govErr = _gov.text.trim().isEmpty
+          ? context.l10n.errGovernorateRequired
+          : null;
+      _cityErr = _city.text.trim().isEmpty
+          ? context.l10n.errCityRequired
+          : null;
+      _areaErr = _area.text.trim().isEmpty
+          ? context.l10n.errDistrictRequired
+          : null;
     });
     return [_govErr, _cityErr, _areaErr].every((e) => e == null);
   }
@@ -60,13 +73,17 @@ class _SignupFlowState extends State<SignupFlow> {
   void _next() {
     if (_step == 0 && !_validateAccount()) return;
     if (_step == 1 && _lat == null) {
-      showMsg(context, 'اضغط "استخدم موقعي الحالي" أولاً');
+      showMsg(context, context.l10n.errUseLocationFirst);
       return;
     }
     if (_step == 2) {
       if (!_validateAddress()) return;
       Navigator.of(context).pushReplacement(
-        appRoute(PermissionsScreen(userName: _name.text.trim())),
+        appRoute(
+          PermissionsScreen(
+            userName: sanitizeChatText(_name.text, maxLength: 60),
+          ),
+        ),
       );
       return;
     }
@@ -81,7 +98,7 @@ class _SignupFlowState extends State<SignupFlow> {
       }
       if (perm == LocationPermission.denied ||
           perm == LocationPermission.deniedForever) {
-        if (mounted) showMsg(context, 'يرجى السماح بالوصول إلى الموقع');
+        if (mounted) showMsg(context, context.l10n.errLocationPermission);
         return;
       }
       final pos = await Geolocator.getCurrentPosition();
@@ -91,7 +108,7 @@ class _SignupFlowState extends State<SignupFlow> {
         _lng = pos.longitude;
       });
     } catch (_) {
-      if (mounted) showMsg(context, 'تعذّر تحديد الموقع');
+      if (mounted) showMsg(context, context.l10n.errLocationFailed);
     }
   }
 
@@ -115,28 +132,28 @@ class _SignupFlowState extends State<SignupFlow> {
   Widget _accountStep() => Column(
     children: [
       AppField(
-        label: 'الاسم الكامل',
-        hint: 'اسمك',
+        label: context.l10n.fullName,
+        hint: context.l10n.fullNameHint,
         controller: _name,
         error: _nameErr,
       ),
       AppField(
-        label: 'البريد الإلكتروني',
+        label: context.l10n.email,
         hint: 'me@mail.com',
         controller: _email,
         keyboardType: TextInputType.emailAddress,
         error: _emailErr,
       ),
       AppField(
-        label: 'كلمة المرور',
-        hint: 'كلمة المرور',
+        label: context.l10n.password,
+        hint: context.l10n.password,
         controller: _pass,
         obscure: true,
         error: _passErr,
       ),
       AppField(
-        label: 'تأكيد كلمة المرور',
-        hint: 'ادخل كلمة المرور مجدداً',
+        label: context.l10n.confirmPassword,
+        hint: context.l10n.confirmPasswordHint,
         controller: _confirm,
         obscure: true,
         error: _confirmErr,
@@ -154,9 +171,9 @@ class _SignupFlowState extends State<SignupFlow> {
               _termsErr = false;
             }),
           ),
-          const Expanded(
+          Expanded(
             child: Text(
-              'أوافق على الشروط وسياسة الخصوصية',
+              context.l10n.agreeTerms,
               style: TextStyle(fontSize: 13),
             ),
           ),
@@ -168,8 +185,11 @@ class _SignupFlowState extends State<SignupFlow> {
   Widget _mapStep() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text('الموقع', style: TextStyle(fontWeight: FontWeight.w700)),
-      const SizedBox(height: 10),
+      Text(
+        context.l10n.location,
+        style: TextStyle(fontWeight: FontWeight.w700),
+      ),
+      SizedBox(height: 10),
       // TODO: replace with a real map (google_maps_flutter / flutter_map)
       Container(
         height: 240,
@@ -181,39 +201,39 @@ class _SignupFlowState extends State<SignupFlow> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.location_on, color: Color(0xFFDC2626), size: 52),
+            Icon(Icons.location_on, color: Color(0xFFDC2626), size: 52),
             if (_lat != null)
               Text(
                 '${_lat!.toStringAsFixed(4)} , ${_lng!.toStringAsFixed(4)}',
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(color: AppColors.hint),
+                style: TextStyle(color: AppColors.hint),
               ),
           ],
         ),
       ),
-      const SizedBox(height: 10),
+      SizedBox(height: 10),
       SizedBox(
         width: double.infinity,
         height: 42,
         child: OutlinedButton(
           onPressed: _useCurrentLocation,
           style: OutlinedButton.styleFrom(
-            backgroundColor: const Color(0xFFEFF8F8),
+            backgroundColor: Color(0xFFEFF8F8),
             foregroundColor: AppColors.navy,
-            side: const BorderSide(color: AppColors.primary),
+            side: BorderSide(color: AppColors.primary),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
           ),
-          child: const Text(
-            'استخدم موقعي الحالي',
+          child: Text(
+            context.l10n.useCurrentLocation,
             style: TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
       ),
-      const SizedBox(height: 10),
-      const Text(
-        'لا يُعرض موقعك الدقيق للفني قبل قبول الطلب ولكن يرى موقع تقريبي فقط',
+      SizedBox(height: 10),
+      Text(
+        context.l10n.locationPrivacyNote,
         style: TextStyle(fontSize: 13, height: 1.5),
       ),
     ],
@@ -223,30 +243,30 @@ class _SignupFlowState extends State<SignupFlow> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       AppField(
-        label: 'المحافظة',
-        hint: 'محافظتك',
+        label: context.l10n.governorate,
+        hint: context.l10n.governorateHint,
         controller: _gov,
         error: _govErr,
       ),
       AppField(
-        label: 'المدينة',
-        hint: 'مدينتك',
+        label: context.l10n.city,
+        hint: context.l10n.cityHint,
         controller: _city,
         error: _cityErr,
       ),
       AppField(
-        label: 'الحي أو المنطقة',
-        hint: 'اسم الحي / المنطقة',
+        label: context.l10n.district,
+        hint: context.l10n.districtHint,
         controller: _area,
         error: _areaErr,
       ),
       AppField(
-        label: 'تفاصيل إضافية (اختياري)',
-        hint: 'وصف إضافي: اسم الشارع / البناء / الطابق',
+        label: context.l10n.extraDetails,
+        hint: context.l10n.extraDetailsHint,
         controller: _extra,
       ),
-      const Text(
-        'سيحفظ هذا الموقع ك "العنوان الرئيسي" و يمكنك تعديله عند تقديم طلب صيانة',
+      Text(
+        context.l10n.addressSavedNote,
         style: TextStyle(fontSize: 13, height: 1.5),
       ),
     ],
@@ -261,23 +281,23 @@ class _SignupFlowState extends State<SignupFlow> {
         if (!didPop) setState(() => _step--);
       },
       child: AuthScaffold(
-        title: 'إنشاء حساب',
+        title: context.l10n.createAccount,
         body: StepSwitcher(step: _step, child: steps[_step]),
         bottom: Column(
           children: [
             StepDots(_step),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             PrimaryButton(
-              _step == 1 ? 'تأكيد الموقع' : 'التالي',
+              _step == 1 ? context.l10n.confirmLocation : context.l10n.next,
               onPressed: _next,
             ),
             if (_step == 0) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               SecondaryButton(
-                'لدي حساب مسبقاً',
+                context.l10n.haveAccount,
                 onPressed: () =>
                     Navigator.of(context)
-                        .pushReplacement(appRoute(const LoginScreen())),
+                        .pushReplacement(appRoute(LoginScreen())),
               ),
             ],
           ],

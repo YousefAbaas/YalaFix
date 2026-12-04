@@ -67,8 +67,13 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>نستخدم موقعك لتحديد عنوان الخدمة واقتراح أقرب الفنيين إليك.</string>
+	<string>Your location is used to set the service address and suggest the nearest technicians.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>نستخدم الكاميرا لتصوير العطل وإرفاق الصورة بطلب الصيانة.</string>
+	<string>The camera is used to photograph a fault and attach it to a maintenance request.</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+	</array>
 </dict>
 </plist>

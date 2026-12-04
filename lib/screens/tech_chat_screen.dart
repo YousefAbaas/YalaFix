@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
-import '../data.dart';
+import '../core/security/text_sanitizer.dart';
+import '../data/data.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -27,25 +29,25 @@ class _TechChatScreenState extends State<TechChatScreen> {
   final _scroll = ScrollController();
   // TODO: load/stream from the backend (WebSocket/Firebase) instead of mock text.
   late final List<_Msg> _msgs = [
-    const _Msg(
-      'أهلاً بك، وصلني التقرير الفني وأطلعت على تفاصيل التسريب، جهزت جهاز الكشف الحراري والوصلات البديلة وأنا في طريقي إليك الآن.',
+    _Msg(
+      context.l10n.sampleChatMsg1,
       mine: false,
-      time: '11:45 ص',
+      time: context.l10n.sampleTime1145,
     ),
-    const _Msg(
-      'شكراً لك، أغلقت المحبس الرئيسي حسب التوصيات وبانتظارك.',
+    _Msg(
+      context.l10n.sampleChatMsg2,
       mine: true,
-      time: '11:46 ص',
+      time: context.l10n.sampleTime1146,
     ),
-    const _Msg(
-      'ممتاز جداً، سأتصل بك فور وصولي للبوابة.',
+    _Msg(
+      context.l10n.sampleChatMsg3,
       mine: false,
-      time: '11:46 ص',
+      time: context.l10n.sampleTime1146,
     ),
   ];
 
   void _send() {
-    final t = _input.text.trim();
+    final t = sanitizeChatText(_input.text);
     if (t.isEmpty) return;
     setState(
       () =>
@@ -59,7 +61,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
           ? _scroll.jumpTo(end)
           : _scroll.animateTo(
               end,
-              duration: const Duration(milliseconds: 280),
+              duration: Duration(milliseconds: 280),
               curve: Curves.easeOutCubic,
             );
     });
@@ -81,14 +83,14 @@ class _TechChatScreenState extends State<TechChatScreen> {
         maxWidth: MediaQuery.sizeOf(context).width * 0.76,
       ),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
+        margin: EdgeInsets.only(bottom: 10),
+        padding: EdgeInsetsDirectional.fromSTEB(14, 10, 14, 6),
         decoration: BoxDecoration(
           color: m.mine ? AppColors.chatTeal : Colors.white,
           borderRadius: BorderRadius.circular(14),
           boxShadow: m.mine
               ? null
-              : const [BoxShadow(color: Color(0x14000000), blurRadius: 6)],
+              : [BoxShadow(color: Color(0x14000000), blurRadius: 6)],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,7 +103,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
                 color: m.mine ? Colors.white : Colors.black87,
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               m.time,
               style: TextStyle(
@@ -118,8 +120,8 @@ class _TechChatScreenState extends State<TechChatScreen> {
   Widget _reportCard() => Align(
     alignment: AlignmentDirectional.centerEnd,
     child: Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
+      margin: EdgeInsets.only(bottom: 10),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.chatTeal,
         borderRadius: BorderRadius.circular(14),
@@ -128,19 +130,19 @@ class _TechChatScreenState extends State<TechChatScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: const EdgeInsets.all(8),
+            padding: EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: Colors.white24,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Icon(Icons.description_outlined, color: Colors.white),
+            child: Icon(Icons.description_outlined, color: Colors.white),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'التقرير الفني للعطل',
+              Text(
+                context.l10n.reportFileTitle,
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
@@ -150,7 +152,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
               Text(
                 '${widget.reportId}.pdf • 1.4 MB',
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(color: Colors.white70, fontSize: 11.5),
+                style: TextStyle(color: Colors.white70, fontSize: 11.5),
               ),
             ],
           ),
@@ -163,13 +165,13 @@ class _TechChatScreenState extends State<TechChatScreen> {
   Widget build(BuildContext context) {
     final t = widget.tech;
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FB),
+      backgroundColor: Color(0xFFF4F6FB),
       body: SafeArea(
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(8, 8, 14, 8),
-              decoration: const BoxDecoration(
+              padding: EdgeInsetsDirectional.fromSTEB(8, 8, 14, 8),
+              decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(18),
@@ -179,19 +181,21 @@ class _TechChatScreenState extends State<TechChatScreen> {
               child: Row(
                 children: [
                   TechAvatar(size: 42, online: t.availableNow),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         t.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
                         ),
                       ),
                       Text(
-                        t.availableNow ? 'متصل الآن' : 'غير متصل',
+                        t.availableNow
+                            ? context.l10n.onlineNow
+                            : context.l10n.offline,
                         style: TextStyle(
                           fontSize: 11.5,
                           color: t.availableNow
@@ -201,17 +205,15 @@ class _TechChatScreenState extends State<TechChatScreen> {
                       ),
                     ],
                   ),
-                  const Spacer(),
+                  Spacer(),
                   IconButton(
-                    icon: const Icon(
-                      Icons.call_outlined,
-                      color: AppColors.navy,
-                    ),
-                    onPressed: () => showMsg(context, 'قريباً: الاتصال بالفني'),
+                    icon: Icon(Icons.call_outlined, color: AppColors.navy),
+                    onPressed: () =>
+                        showMsg(context, context.l10n.comingSoonCallTech),
                   ),
                   IconButton(
-                    icon: const Icon(
-                      Icons.chevron_right_rounded,
+                    icon: Icon(
+                      Icons.adaptive.arrow_back,
                       color: AppColors.navy,
                     ),
                     onPressed: () => Navigator.of(context).maybePop(),
@@ -222,7 +224,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: const EdgeInsets.all(14),
+                padding: EdgeInsets.all(14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -240,37 +242,34 @@ class _TechChatScreenState extends State<TechChatScreen> {
               ),
             ),
             Container(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              padding: EdgeInsetsDirectional.fromSTEB(12, 8, 12, 10),
               color: Colors.white,
               child: Row(
                 children: [
                   Expanded(
                     child: Container(
                       height: 46,
-                      padding: const EdgeInsetsDirectional.only(
-                        start: 14,
-                        end: 6,
-                      ),
+                      padding: EdgeInsetsDirectional.only(start: 14, end: 6),
                       decoration: BoxDecoration(
                         color: AppColors.field,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.photo_camera_outlined,
                             size: 20,
                             color: AppColors.hint,
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: 10),
                           Expanded(
                             child: TextField(
                               controller: _input,
                               textInputAction: TextInputAction.send,
                               onSubmitted: (_) => _send(),
-                              style: const TextStyle(fontSize: 13.5),
-                              decoration: const InputDecoration(
-                                hintText: 'اكتب رسالتك للفني...',
+                              style: TextStyle(fontSize: 13.5),
+                              decoration: InputDecoration(
+                                hintText: context.l10n.chatInputHint,
                                 hintStyle: TextStyle(
                                   color: AppColors.hint,
                                   fontSize: 13,
@@ -284,15 +283,15 @@ class _TechChatScreenState extends State<TechChatScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   PressScale(
                     child: Material(
                       color: AppColors.navy,
-                      shape: const CircleBorder(),
+                      shape: CircleBorder(),
                       child: InkWell(
-                        customBorder: const CircleBorder(),
+                        customBorder: CircleBorder(),
                         onTap: _send,
-                        child: const SizedBox(
+                        child: SizedBox(
                           width: 46,
                           height: 46,
                           child: Icon(

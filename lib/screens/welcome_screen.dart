@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../animations.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import '../animations.dart';
-import 'main_shell.dart';
+import 'language_sheet.dart';
 import 'login_screen.dart';
+import 'main_shell.dart';
 import 'signup_flow.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -14,66 +16,79 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            children: [
-              const SizedBox(height: 60),
-              const FadeSlideIn(
-                dy: 24,
-                duration: Duration(milliseconds: 600),
-                child: AppLogo(height: 150),
-              ),
-              const SizedBox(height: 90),
-              FadeSlideIn(
-                index: 2,
-                child: PrimaryButton(
-                  'تسجيل الدخول بالبريد الإلكتروني',
-                  onPressed: () =>
-                      Navigator.of(context).push(appRoute(const LoginScreen())),
-                ),
-              ),
-              const SizedBox(height: 14),
-              FadeSlideIn(
-                index: 3,
-                child: SecondaryButton(
-                  'المتابعة باستخدام Google',
-                  icon: const Text(
-                    'G',
-                    style: TextStyle(
-                      color: Color(0xFF4285F4),
-                      fontWeight: FontWeight.w900,
-                      fontSize: 18,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  SizedBox(height: 60),
+                  FadeSlideIn(
+                    dy: 24,
+                    duration: Duration(milliseconds: 600),
+                    child: AppLogo(height: 150),
+                  ),
+                  SizedBox(height: 90),
+                  FadeSlideIn(
+                    index: 2,
+                    child: PrimaryButton(
+                      context.l10n.loginWithEmail,
+                      onPressed: () =>
+                          Navigator.of(context).push(appRoute(LoginScreen())),
                     ),
                   ),
-                  // TODO: Google Sign-In (google_sign_in package + Firebase)
-                  onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-                    appRoute(const MainShell()),
-                    (_) => false,
+                  SizedBox(height: 14),
+                  FadeSlideIn(
+                    index: 3,
+                    child: SecondaryButton(
+                      context.l10n.continueWithGoogle,
+                      icon: Text(
+                        'G',
+                        style: TextStyle(
+                          color: Color(0xFF4285F4),
+                          fontWeight: FontWeight.w900,
+                          fontSize: 18,
+                        ),
+                      ),
+                      // TODO: Google Sign-In (google_sign_in package + Firebase)
+                      onPressed: () => Navigator.of(
+                        context,
+                      ).pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 18),
-              TextButton(
-                onPressed: () =>
-                    Navigator.of(context).push(appRoute(const SignupFlow())),
-                child: const Text(
-                  'إنشاء حساب جديد',
-                  style: TextStyle(
-                    color: AppColors.navy,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15,
+                  SizedBox(height: 18),
+                  TextButton(
+                    onPressed: () =>
+                        Navigator.of(context).push(appRoute(SignupFlow())),
+                    child: Text(
+                      context.l10n.createNewAccount,
+                      style: TextStyle(
+                        color: AppColors.navy,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
+                    ),
                   ),
-                ),
+                  Spacer(),
+                  Text(
+                    context.l10n.termsNotice,
+                    style: TextStyle(fontSize: 13),
+                  ),
+                  SizedBox(height: 24),
+                ],
               ),
-              const Spacer(),
-              const Text(
-                'بالمتابعة فأنت توافق على الشروط وسياسة الخصوصية',
-                style: TextStyle(fontSize: 13),
+            ),
+            PositionedDirectional(
+              top: 4,
+              end: 8,
+              child: IconButton(
+                tooltip: context.l10n.languageTitle,
+                icon: const Icon(Icons.language_rounded, color: AppColors.navy),
+                onPressed: () => showLanguageSheet(context),
               ),
-              const SizedBox(height: 24),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

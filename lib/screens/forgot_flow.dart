@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../animations.dart';
+import '../core/security/attempt_limiter.dart';
+import '../core/security/validators.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -21,11 +24,7 @@ class _ForgotFlowState extends State<ForgotFlow> {
   final _confirm = TextEditingController();
   String? _emailErr, _codeErr, _passErr, _confirmErr;
 
-  static const _titles = [
-    'هل نسيت كلمة المرور',
-    'أدخل الرمز',
-    'كلمة مرور جديدة',
-  ];
+  final _limiter = AttemptLimiter();
 
   Future<void> _next() async {
     switch (_step) {
@@ -33,35 +32,45 @@ class _ForgotFlowState extends State<ForgotFlow> {
         setState(
           () => _emailErr = isValidEmail(_email.text)
               ? null
-              : 'تأكد من بريدك الإلكتروني',
+              : context.l10n.errEmailCheck,
         );
         if (_emailErr != null) return;
       case 1:
+        // TODO(server): call _limiter.registerFailure() when the backend rejects a code.
+        if (_limiter.isLocked) {
+          setState(
+            () => _codeErr = context.l10n.errTooManyAttempts(
+              _limiter.remaining.inSeconds,
+            ),
+          );
+          return;
+        }
         setState(
           () => _codeErr = _code.text.length == 6
               ? null
-              : 'أدخل الرمز المكوّن من 6 أرقام',
+              : context.l10n.errOtpLength,
         );
         if (_codeErr != null) return;
       default:
         setState(() {
-          _passErr = _pass.text.length < 6
-              ? 'كلمة المرور 6 أحرف على الأقل'
-              : null;
+          _passErr = PasswordPolicy.isAcceptable(_pass.text, email: _email.text)
+              ? null
+              : context.l10n.errPasswordWeak;
           _confirmErr = _confirm.text == _pass.text
               ? null
-              : 'كلمتا المرور غير متطابقتين';
+              : context.l10n.errPasswordMismatch;
         });
         if (_passErr != null || _confirmErr != null) return;
     }
     // TODO: call the backend (send code / verify code / reset password).
     setState(() => _busy = true);
-    await Future<void>.delayed(const Duration(milliseconds: 700));
+    await Future<void>.delayed(Duration(milliseconds: 700));
     if (!mounted) return;
     setState(() => _busy = false);
+    if (_step == 1) _limiter.reset();
     if (_step == 2) {
       Navigator.of(context).pop();
-      showMsg(context, 'تم تغيير كلمة المرور، سجّل دخولك الآن');
+      showMsg(context, context.l10n.passwordChanged);
     } else {
       setState(() => _step++);
     }
@@ -77,7 +86,7 @@ class _ForgotFlowState extends State<ForgotFlow> {
 
   Widget _stepBody() => switch (_step) {
     0 => AppField(
-      label: 'أدخل بريدك الإلكتروني',
+      label: context.l10n.enterEmail,
       hint: 'me@mail.com',
       controller: _email,
       keyboardType: TextInputType.emailAddress,
@@ -91,15 +100,15 @@ class _ForgotFlowState extends State<ForgotFlow> {
     _ => Column(
       children: [
         AppField(
-          label: 'كلمة المرور',
-          hint: 'كلمة المرور',
+          label: context.l10n.password,
+          hint: context.l10n.password,
           controller: _pass,
           obscure: true,
           error: _passErr,
         ),
         AppField(
-          label: 'تأكيد كلمة المرور',
-          hint: 'أدخل كلمة المرور مجدداً',
+          label: context.l10n.confirmPassword,
+          hint: context.l10n.confirmPasswordHint,
           controller: _confirm,
           obscure: true,
           error: _confirmErr,
@@ -116,16 +125,20 @@ class _ForgotFlowState extends State<ForgotFlow> {
         if (!didPop) setState(() => _step--);
       },
       child: AuthScaffold(
-        title: _titles[_step],
+        title: [
+          context.l10n.forgotTitle,
+          context.l10n.otpTitle,
+          context.l10n.newPasswordTitle,
+        ][_step],
         body: Column(
           children: [
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
             StepSwitcher(step: _step, child: _stepBody()),
-            const SizedBox(height: 8),
-            PrimaryButton('التالي', loading: _busy, onPressed: _next),
+            SizedBox(height: 8),
+            PrimaryButton(context.l10n.next, loading: _busy, onPressed: _next),
           ],
         ),
-        bottom: const SizedBox.shrink(),
+        bottom: SizedBox.shrink(),
       ),
     );
   }
@@ -181,7 +194,7 @@ class _OtpFieldState extends State<_OtpField> {
                 children: [
                   for (var i = 0; i < 6; i++)
                     AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
+                      duration: Duration(milliseconds: 180),
                       width: 46,
                       height: 52,
                       alignment: Alignment.center,
@@ -201,13 +214,13 @@ class _OtpFieldState extends State<_OtpField> {
                         ),
                       ),
                       child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 140),
+                        duration: Duration(milliseconds: 140),
                         transitionBuilder: (w, a) =>
                             ScaleTransition(scale: a, child: w),
                         child: Text(
                           i < text.length ? text[i] : '',
                           key: ValueKey('$i${i < text.length ? text[i] : ''}'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                           ),
@@ -224,7 +237,7 @@ class _OtpFieldState extends State<_OtpField> {
                     focusNode: _focus,
                     autofocus: true,
                     keyboardType: TextInputType.number,
-                    autofillHints: const [AutofillHints.oneTimeCode],
+                    autofillHints: [AutofillHints.oneTimeCode],
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(6),
@@ -239,17 +252,14 @@ class _OtpFieldState extends State<_OtpField> {
           ),
         ),
         AnimatedSize(
-          duration: const Duration(milliseconds: 200),
+          duration: Duration(milliseconds: 200),
           child: widget.error == null
-              ? const SizedBox(width: double.infinity)
+              ? SizedBox(width: double.infinity)
               : Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: EdgeInsets.only(top: 8),
                   child: Text(
                     widget.error!,
-                    style: const TextStyle(
-                      color: AppColors.error,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: AppColors.error, fontSize: 12),
                   ),
                 ),
         ),
