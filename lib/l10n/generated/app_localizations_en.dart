@@ -790,7 +790,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errLoginInvalid => 'Incorrect email or password';
 
   @override
-  String get errNetwork => 'Can\'t reach YalaFix. Check your connection and try again';
+  String get errNetwork => 'Unable to reach YalaFix. Check your connection and try again';
 
   @override
   String get errTimeout => 'The server is taking too long. Please try again';
