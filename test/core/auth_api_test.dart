@@ -168,4 +168,37 @@ void main() {
       throwsA(isA<ApiException>().having((e) => e.code, 'code', 'not_authenticated')),
     );
   });
+
+  test('unverified email (403) keeps the documented error code', () async {
+    final api = _api(
+      (_) async => _json({
+        'success': false,
+        'error': {
+          'code': 'email_not_verified',
+          'message': 'Please verify your email address before logging in.',
+        },
+      }, 403),
+    );
+    await expectLater(
+      api.login(email: 'c@example.com', password: 'secret'),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.statusCode, 'statusCode', 403)
+            .having((e) => e.code, 'code', 'email_not_verified'),
+      ),
+    );
+  });
+
+  test('locked account (423) is reported with its status', () async {
+    final api = _api(
+      (_) async => _json({
+        'success': false,
+        'error': {'code': 'account_locked', 'message': 'Locked'},
+      }, 423),
+    );
+    await expectLater(
+      api.login(email: 'c@example.com', password: 'secret'),
+      throwsA(isA<ApiException>().having((e) => e.statusCode, 'statusCode', 423)),
+    );
+  });
 }

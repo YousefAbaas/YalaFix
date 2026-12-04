@@ -747,6 +747,12 @@ abstract class AppLocalizations {
 
   /// Sign-in errors and sign-out.
   String get logout;
+
+  /// Sign-in errors and sign-out.
+  String get errEmailNotVerified;
+
+  /// Sign-in errors and sign-out.
+  String get errAccountLocked;
 }
 
 class _AppLocalizationsDelegate
