@@ -64,11 +64,21 @@ class SessionStore {
 
   static const _accessKey = 'access_token';
   static const _refreshKey = 'refresh_token';
+  static const _userKey = 'user_json';
 
   Future<void> save({required String access, required String refresh}) async {
     await _store.write(_accessKey, access);
     await _store.write(_refreshKey, refresh);
   }
+
+  /// Stores a refreshed access token (the refresh token stays the same).
+  Future<void> saveAccess(String access) => _store.write(_accessKey, access);
+
+  /// Non-secret profile (id, email, role) kept so the app can restore the
+  /// signed-in state at launch without a network call.
+  Future<void> saveUser(String json) => _store.write(_userKey, json);
+
+  Future<String?> get userJson => _store.read(_userKey);
 
   Future<String?> get accessToken => _store.read(_accessKey);
   Future<String?> get refreshToken => _store.read(_refreshKey);
@@ -78,5 +88,6 @@ class SessionStore {
   Future<void> signOut() async {
     await _store.delete(_accessKey);
     await _store.delete(_refreshKey);
+    await _store.delete(_userKey);
   }
 }
