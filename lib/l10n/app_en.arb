@@ -1017,5 +1017,13 @@
   "logout": "Log out",
   "@logout": {
     "description": "Sign-in errors and sign-out."
+  },
+  "errEmailNotVerified": "Please verify your email address before logging in",
+  "@errEmailNotVerified": {
+    "description": "Sign-in errors and sign-out."
+  },
+  "errAccountLocked": "This account is locked. Please try again later",
+  "@errAccountLocked": {
+    "description": "Sign-in errors and sign-out."
   }
 }
