@@ -998,7 +998,7 @@
   "@errLoginInvalid": {
     "description": "Sign-in errors and sign-out."
   },
-  "errNetwork": "Can't reach YalaFix. Check your connection and try again",
+  "errNetwork": "Unable to reach YalaFix. Check your connection and try again",
   "@errNetwork": {
     "description": "Sign-in errors and sign-out."
   },
