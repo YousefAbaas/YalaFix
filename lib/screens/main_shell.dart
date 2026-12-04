@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../features/messaging/app_bottom_nav.dart';
 import '../features/messaging/conversations_screen.dart';
+import '../features/orders/orders_screen.dart';
 import '../motion/motion.dart';
 import '../theme.dart';
 import 'home_screen.dart';
@@ -22,7 +23,7 @@ class _MainShellState extends State<MainShell> {
   Widget _tab(int i) => switch (i) {
         0 => HomeScreen(userName: widget.userName),
         2 => ConversationsScreen(onBack: () => setState(() => _index = 0)),
-        1 => const _TabPlaceholder('طلباتي'),
+        1 => const OrdersScreen(),
         _ => const _TabPlaceholder('حسابي'),
       };
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../motion/fade_slide_in.dart';
 import '../../motion/motion.dart';
 import '../../motion/pressable.dart';
 import '../../theme.dart';
 import '../report/tech_avatar.dart';
+import '../shared/search_top_bar.dart';
 import 'technician_models.dart';
 import 'technician_profile_screen.dart';
 
@@ -49,11 +49,14 @@ class _TechniciansListScreenState extends State<TechniciansListScreen> {
       backgroundColor: AppColors.chatBg,
       body: Column(
         children: [
-          _TopBar(
-            search: _search,
-            trade: _trade,
-            onSearch: () => setState(() {}),
-            onTrade: (t) => setState(() => _trade = t),
+          SearchTopBar(
+            title: 'الفنيون المتاحون',
+            hint: 'ابحث بنوع العطل',
+            searchController: _search,
+            onSearchChanged: () => setState(() {}),
+            filters: kTradeFilters,
+            selectedFilter: _trade,
+            onFilter: (t) => setState(() => _trade = t),
           ),
           Expanded(
             child: AnimatedSwitcher(
@@ -85,169 +88,6 @@ class _TechniciansListScreenState extends State<TechniciansListScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Header: title + back arrow, search field and filter chips on a 95% white
-/// bar with a hairline bottom border and a soft shadow.
-class _TopBar extends StatelessWidget {
-  final TextEditingController search;
-  final String trade;
-  final VoidCallback onSearch;
-  final ValueChanged<String> onTrade;
-  const _TopBar({
-    required this.search,
-    required this.trade,
-    required this.onSearch,
-    required this.onTrade,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Color(0xF2FFFFFF),
-        border: Border(bottom: BorderSide(color: AppColors.slate100)),
-        boxShadow: [
-          BoxShadow(color: Color(0x0D000000), blurRadius: 2, offset: Offset(0, 1)),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 13),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  const Expanded(
-                    child: Text(
-                      'الفنيون المتاحون',
-                      style: TextStyle(
-                        fontSize: 18,
-                        height: 30 / 18,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 40,
-                    height: 40,
-                    child: IconButton(
-                      tooltip: 'رجوع',
-                      padding: EdgeInsets.zero,
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
-                        Icons.arrow_back,
-                        size: 24,
-                        color: AppColors.ink,
-                        textDirection: TextDirection.ltr,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              SizedBox(
-                height: 42,
-                child: TextField(
-                  controller: search,
-                  onChanged: (_) => onSearch(),
-                  style: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.w500),
-                  decoration: InputDecoration(
-                    hintText: 'ابحث بنوع العطل',
-                    hintStyle: GoogleFonts.cairo(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.slate400,
-                    ),
-                    prefixIcon: const Icon(
-                      Icons.search,
-                      size: 20,
-                      color: AppColors.slate500,
-                    ),
-                    filled: true,
-                    fillColor: AppColors.slate100,
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                    border: _round(BorderSide.none),
-                    enabledBorder: _round(BorderSide.none),
-                    focusedBorder: _round(
-                      const BorderSide(color: AppColors.primary, width: 1.2),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              SizedBox(
-                height: 30,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: kTradeFilters.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 4),
-                  itemBuilder: (_, i) => _FilterChip(
-                    label: kTradeFilters[i],
-                    selected: kTradeFilters[i] == trade,
-                    onTap: () => onTrade(kTradeFilters[i]),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  OutlineInputBorder _round(BorderSide side) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: side,
-      );
-}
-
-class _FilterChip extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  const _FilterChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Pressable(
-        child: GestureDetector(
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: Motion.base,
-            curve: Motion.standard,
-            padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 14),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: selected ? const Color(0xFF1E3A8A) : AppColors.slate100,
-              borderRadius: BorderRadius.circular(9999),
-            ),
-            child: AnimatedDefaultTextStyle(
-              duration: Motion.base,
-              style: TextStyle(
-                fontSize: 12,
-                height: 16 / 12,
-                fontWeight: FontWeight.w700,
-                color: selected ? Colors.white : AppColors.slate600,
-              ),
-              child: Text(label),
-            ),
-          ),
-        ),
       ),
     );
   }

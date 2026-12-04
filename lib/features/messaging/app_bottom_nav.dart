@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../motion/motion.dart';
@@ -17,8 +19,10 @@ const kMainDestinations = [
   NavDestination('حسابي', Icons.person_outline_rounded),
 ];
 
-/// Pill bar: the selected destination grows into a blue pill showing only its
-/// icon, the others are white pills with a label. Widths and colours animate.
+/// Bottom bar from the Figma "bar" component: #DFE5F1 sheet with 16pt top
+/// corners holding four 84x40 pills. The selected pill is solid primary and
+/// shows only its icon; the others are pale with a bold label. Colours and
+/// content cross-fade when the selection changes.
 class AppBottomNav extends StatelessWidget {
   final int current;
   final ValueChanged<int> onSelect;
@@ -31,43 +35,29 @@ class AppBottomNav extends StatelessWidget {
     this.destinations = kMainDestinations,
   });
 
-  static const _gap = 8.0;
-  static const _pad = 8.0;
-  static const _selectedFactor = 1.35;
-
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.blue100,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: const Color(0xFFE1E7F3),
-            borderRadius: BorderRadius.circular(26),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(_pad),
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final n = destinations.length;
-                final free = box.maxWidth - _gap * (n - 1);
-                final unit = free / (n - 1 + _selectedFactor);
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    for (var i = 0; i < n; i++)
-                      _NavPill(
-                        destination: destinations[i],
-                        selected: i == current,
-                        width: i == current ? unit * _selectedFactor : unit,
-                        onTap: () => onSelect(i),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ),
+        // 77pt total in the design (pills are 40pt tall).
+        padding: EdgeInsets.fromLTRB(16, 18, 16, math.max(18, bottomInset)),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (var i = 0; i < destinations.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              _NavPill(
+                destination: destinations[i],
+                selected: i == current,
+                onTap: () => onSelect(i),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -77,12 +67,10 @@ class AppBottomNav extends StatelessWidget {
 class _NavPill extends StatelessWidget {
   final NavDestination destination;
   final bool selected;
-  final double width;
   final VoidCallback onTap;
   const _NavPill({
     required this.destination,
     required this.selected,
-    required this.width,
     required this.onTap,
   });
 
@@ -99,11 +87,11 @@ class _NavPill extends StatelessWidget {
           child: AnimatedContainer(
             duration: Motion.medium,
             curve: Motion.standard,
-            width: width,
-            height: 46,
+            width: 84,
+            height: 40,
             decoration: BoxDecoration(
-              color: selected ? AppColors.primary : Colors.white,
-              borderRadius: BorderRadius.circular(23),
+              color: selected ? AppColors.primary : AppColors.actionSubtle,
+              borderRadius: BorderRadius.circular(999),
             ),
             child: Center(
               child: AnimatedSwitcher(
@@ -115,7 +103,7 @@ class _NavPill extends StatelessWidget {
                 child: selected
                     ? Icon(destination.icon,
                         key: const ValueKey('icon'),
-                        size: 22,
+                        size: 20,
                         color: Colors.white)
                     : Text(destination.label,
                         key: const ValueKey('label'),
@@ -123,8 +111,9 @@ class _NavPill extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.ink)),
+                            height: 24 / 14,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.navy)),
               ),
             ),
           ),
