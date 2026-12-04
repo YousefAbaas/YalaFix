@@ -1,0 +1,260 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../security/secure_store.dart';
+
+/// Backend location. Override per build:
+/// `flutter run --dart-define=API_BASE_URL=https://api.example.com`
+class ApiConfig {
+  const ApiConfig._();
+
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://yalafix.147-45-79-108.sslip.io',
+  );
+
+  static Uri endpoint(String path) => Uri.parse('$baseUrl$path');
+}
+
+/// Failure with a stable [code]; the UI maps codes to localized text, so
+/// [message] is never shown to the user.
+class ApiException implements Exception {
+  const ApiException({
+    required this.statusCode,
+    required this.code,
+    required this.message,
+  });
+
+  final int statusCode;
+  final String code;
+  final String message;
+
+  @override
+  String toString() => 'ApiException($statusCode, $code)';
+}
+
+class AuthUser {
+  const AuthUser({required this.id, required this.email, required this.role});
+
+  factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
+    id: json['id']?.toString() ?? '',
+    email: json['email']?.toString() ?? '',
+    role: json['role']?.toString() ?? '',
+  );
+
+  final String id;
+  final String email;
+  final String role;
+
+  Map<String, dynamic> toJson() => {'id': id, 'email': email, 'role': role};
+}
+
+/// JWT authentication for customer accounts. Tokens live only in the
+/// [SessionStore] (secure storage).
+class AuthApi {
+  AuthApi({required SessionStore session, http.Client? client})
+    : _session = session,
+      _client = client ?? http.Client();
+
+  static const _timeout = Duration(seconds: 25);
+  static const _jsonHeaders = {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+  };
+
+  final SessionStore _session;
+  final http.Client _client;
+  Future<String>? _refreshing;
+
+  Future<AuthUser> login({
+    required String email,
+    required String password,
+  }) async {
+    final response = await _guard(
+      () => _client.post(
+        ApiConfig.endpoint('/api/v1/auth/login/'),
+        headers: _jsonHeaders,
+        body: jsonEncode({'email': email.trim(), 'password': password}),
+      ),
+    );
+    if (response.statusCode != 200) throw _toException(response);
+
+    final body = _decode(response.body);
+    final access = body['access']?.toString() ?? '';
+    final refresh = body['refresh']?.toString() ?? '';
+    final userValue = body['user'];
+    if (access.isEmpty || refresh.isEmpty || userValue is! Map<String, dynamic>) {
+      throw const ApiException(
+        statusCode: 502,
+        code: 'invalid_auth_response',
+        message: 'Incomplete authentication response.',
+      );
+    }
+    final user = AuthUser.fromJson(userValue);
+    if (user.id.isEmpty || user.email.isEmpty || user.role.isEmpty) {
+      throw const ApiException(
+        statusCode: 502,
+        code: 'invalid_user_response',
+        message: 'Incomplete user information.',
+      );
+    }
+    // This is the customer app; technician accounts use a separate app.
+    if (user.role.toUpperCase() != 'CUSTOMER') {
+      throw const ApiException(
+        statusCode: 403,
+        code: 'unsupported_role',
+        message: 'Customer accounts only.',
+      );
+    }
+    await _session.save(access: access, refresh: refresh);
+    await _session.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  /// The saved customer, or null. Never throws: a storage problem simply
+  /// means "not signed in".
+  Future<AuthUser?> restoreSession() async {
+    try {
+      final refresh = await _session.refreshToken;
+      if (refresh == null || refresh.isEmpty) return null;
+      final raw = await _session.userJson;
+      if (raw == null || raw.isEmpty) return null;
+      final value = jsonDecode(raw);
+      if (value is! Map<String, dynamic>) return null;
+      final user = AuthUser.fromJson(value);
+      return user.role.toUpperCase() == 'CUSTOMER' ? user : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Authenticated JSON request. On HTTP 401 the access token is refreshed
+  /// once (shared between concurrent callers) and the request is retried.
+  Future<http.Response> authorizedSend(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final token = await _session.accessToken;
+    if (token == null || token.isEmpty) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'not_authenticated',
+        message: 'Sign in required.',
+      );
+    }
+    final first = await _sendWithToken(method, path, token, body);
+    if (first.statusCode != 401) return first;
+
+    // Another request may already have refreshed the token.
+    final current = await _session.accessToken;
+    final fresh = (current != null && current.isNotEmpty && current != token)
+        ? current
+        : await _refreshOnce();
+    return _sendWithToken(method, path, fresh, body);
+  }
+
+  Future<void> logout() => _session.signOut();
+
+  Future<String> _refreshOnce() {
+    final inFlight = _refreshing;
+    if (inFlight != null) return inFlight;
+    final future = _refreshAccessToken().whenComplete(() => _refreshing = null);
+    _refreshing = future;
+    return future;
+  }
+
+  Future<String> _refreshAccessToken() async {
+    final refresh = await _session.refreshToken;
+    if (refresh == null || refresh.isEmpty) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'missing_refresh_token',
+        message: 'No saved session.',
+      );
+    }
+    final response = await _guard(
+      () => _client.post(
+        ApiConfig.endpoint('/api/v1/auth/token/refresh/'),
+        headers: _jsonHeaders,
+        body: jsonEncode({'refresh': refresh}),
+      ),
+    );
+    if (response.statusCode != 200) {
+      final error = _toException(response);
+      if (response.statusCode == 400 || response.statusCode == 401) {
+        await _session.signOut();
+      }
+      throw error;
+    }
+    final access = _decode(response.body)['access']?.toString() ?? '';
+    if (access.isEmpty) {
+      throw const ApiException(
+        statusCode: 502,
+        code: 'invalid_refresh_response',
+        message: 'Incomplete refresh response.',
+      );
+    }
+    await _session.saveAccess(access);
+    return access;
+  }
+
+  Future<http.Response> _sendWithToken(
+    String method,
+    String path,
+    String token,
+    Map<String, dynamic>? body,
+  ) {
+    return _guard(() async {
+      final request = http.Request(method.toUpperCase(), ApiConfig.endpoint(path))
+        ..headers.addAll({
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+          if (body != null) 'Content-Type': 'application/json',
+        });
+      if (body != null) request.body = jsonEncode(body);
+      final streamed = await _client.send(request);
+      return http.Response.fromStream(streamed);
+    });
+  }
+
+  Future<http.Response> _guard(Future<http.Response> Function() call) async {
+    try {
+      return await call().timeout(_timeout);
+    } on TimeoutException {
+      throw const ApiException(
+        statusCode: 0,
+        code: 'request_timeout',
+        message: 'Request timed out.',
+      );
+    } on http.ClientException {
+      throw const ApiException(
+        statusCode: 0,
+        code: 'network_error',
+        message: 'Network unreachable.',
+      );
+    }
+  }
+
+  ApiException _toException(http.Response response) {
+    final decoded = _decode(response.body);
+    final errorValue = decoded['error'];
+    final error = errorValue is Map<String, dynamic> ? errorValue : decoded;
+    return ApiException(
+      statusCode: response.statusCode,
+      code: error['code']?.toString() ?? 'http_${response.statusCode}',
+      message: error['message']?.toString() ?? 'HTTP ${response.statusCode}',
+    );
+  }
+
+  Map<String, dynamic> _decode(String body) {
+    try {
+      final value = jsonDecode(body);
+      return value is Map<String, dynamic> ? value : const {};
+    } on FormatException {
+      return const {};
+    }
+  }
+}

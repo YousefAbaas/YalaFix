@@ -785,4 +785,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sampleDateNov14 => '14 نوفمبر';
+
+  @override
+  String get errLoginInvalid => 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get errNetwork => 'تعذّر الاتصال بـ YalaFix. تحقق من الاتصال وحاول مجدداً';
+
+  @override
+  String get errTimeout => 'الخادم يستغرق وقتاً طويلاً. حاول مجدداً';
+
+  @override
+  String get errCustomerOnly => 'هذا التطبيق مخصص لحسابات العملاء فقط';
+
+  @override
+  String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى';
+
+  @override
+  String get logout => 'تسجيل الخروج';
 }

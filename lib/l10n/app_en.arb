@@ -993,5 +993,29 @@
   "sampleDateNov14": "Nov 14",
   "@sampleDateNov14": {
     "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "errLoginInvalid": "Incorrect email or password",
+  "@errLoginInvalid": {
+    "description": "Sign-in errors and sign-out."
+  },
+  "errNetwork": "Unable to reach YalaFix. Check your connection and try again",
+  "@errNetwork": {
+    "description": "Sign-in errors and sign-out."
+  },
+  "errTimeout": "The server is taking too long. Please try again",
+  "@errTimeout": {
+    "description": "Sign-in errors and sign-out."
+  },
+  "errCustomerOnly": "This app is for customer accounts only",
+  "@errCustomerOnly": {
+    "description": "Sign-in errors and sign-out."
+  },
+  "errGeneric": "Something went wrong. Please try again",
+  "@errGeneric": {
+    "description": "Sign-in errors and sign-out."
+  },
+  "logout": "Log out",
+  "@logout": {
+    "description": "Sign-in errors and sign-out."
   }
 }

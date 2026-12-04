@@ -1,0 +1,171 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:yalafix/core/auth/auth_api.dart';
+import 'package:yalafix/core/security/secure_store.dart';
+
+http.Response _json(Object body, [int status = 200]) => http.Response(
+  jsonEncode(body),
+  status,
+  headers: {'content-type': 'application/json'},
+);
+
+Map<String, dynamic> _loginBody({String access = 'old', String role = 'CUSTOMER'}) => {
+  'access': access,
+  'refresh': 'refresh-1',
+  'user': {'id': 'u1', 'email': 'c@example.com', 'role': role},
+};
+
+AuthApi _api(MockClientHandler handler, [SessionStore? session]) => AuthApi(
+  session: session ?? SessionStore(MemorySecureStore()),
+  client: MockClient(handler),
+);
+
+void main() {
+  test('login stores tokens and the customer profile', () async {
+    final session = SessionStore(MemorySecureStore());
+    final api = _api((_) async => _json(_loginBody()), session);
+
+    final user = await api.login(email: ' c@example.com ', password: 'secret');
+
+    expect(user.email, 'c@example.com');
+    expect(await session.accessToken, 'old');
+    expect(await session.refreshToken, 'refresh-1');
+    expect((await api.restoreSession())?.id, 'u1');
+  });
+
+  test('login sends the trimmed email and password as JSON', () async {
+    late http.Request seen;
+    final api = _api((request) async {
+      seen = request;
+      return _json(_loginBody());
+    });
+
+    await api.login(email: ' c@example.com ', password: 'secret');
+
+    expect(seen.url.path, endsWith('/api/v1/auth/login/'));
+    expect(jsonDecode(seen.body), {'email': 'c@example.com', 'password': 'secret'});
+  });
+
+  test('wrong credentials surface a stable error code', () async {
+    final api = _api(
+      (_) async => _json({
+        'error': {'code': 'invalid_credentials', 'message': 'no'},
+      }, 401),
+    );
+    await expectLater(
+      api.login(email: 'c@example.com', password: 'bad'),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.statusCode, 'statusCode', 401)
+            .having((e) => e.code, 'code', 'invalid_credentials'),
+      ),
+    );
+  });
+
+  test('technician accounts are rejected and nothing is saved', () async {
+    final session = SessionStore(MemorySecureStore());
+    final api = _api((_) async => _json(_loginBody(role: 'TECHNICIAN')), session);
+
+    await expectLater(
+      api.login(email: 't@example.com', password: 'x'),
+      throwsA(isA<ApiException>().having((e) => e.code, 'code', 'unsupported_role')),
+    );
+    expect(await session.isSignedIn, isFalse);
+  });
+
+  test('network failure maps to network_error', () async {
+    final api = _api((_) async => throw http.ClientException('offline'));
+    await expectLater(
+      api.login(email: 'c@example.com', password: 'x'),
+      throwsA(isA<ApiException>().having((e) => e.code, 'code', 'network_error')),
+    );
+  });
+
+  test('restoreSession is null without a session and after logout', () async {
+    final api = _api((_) async => _json(_loginBody()));
+    expect(await api.restoreSession(), isNull);
+
+    await api.login(email: 'c@example.com', password: 'secret');
+    expect(await api.restoreSession(), isNotNull);
+
+    await api.logout();
+    expect(await api.restoreSession(), isNull);
+  });
+
+  test('authorizedSend refreshes once on 401 and retries', () async {
+    var refreshCalls = 0;
+    final seenAuth = <String>[];
+    final api = _api((request) async {
+      final path = request.url.path;
+      if (path.endsWith('/auth/login/')) return _json(_loginBody());
+      if (path.endsWith('/auth/token/refresh/')) {
+        refreshCalls++;
+        return _json({'access': 'new'});
+      }
+      seenAuth.add(request.headers['Authorization'] ?? '');
+      return request.headers['Authorization'] == 'Bearer new'
+          ? _json({'ok': true})
+          : _json({'detail': 'expired'}, 401);
+    });
+    await api.login(email: 'c@example.com', password: 'secret');
+
+    final response = await api.authorizedSend('GET', '/api/v1/me/');
+
+    expect(response.statusCode, 200);
+    expect(refreshCalls, 1);
+    expect(seenAuth, ['Bearer old', 'Bearer new']);
+  });
+
+  test('concurrent 401 responses share one refresh request', () async {
+    var refreshCalls = 0;
+    final api = _api((request) async {
+      final path = request.url.path;
+      if (path.endsWith('/auth/login/')) return _json(_loginBody());
+      if (path.endsWith('/auth/token/refresh/')) {
+        refreshCalls++;
+        return _json({'access': 'new'});
+      }
+      return request.headers['Authorization'] == 'Bearer new'
+          ? _json({'ok': true})
+          : _json({'detail': 'expired'}, 401);
+    });
+    await api.login(email: 'c@example.com', password: 'secret');
+
+    final results = await Future.wait([
+      api.authorizedSend('GET', '/api/v1/a/'),
+      api.authorizedSend('GET', '/api/v1/b/'),
+      api.authorizedSend('GET', '/api/v1/c/'),
+    ]);
+
+    expect(results.map((r) => r.statusCode).toList(), [200, 200, 200]);
+    expect(refreshCalls, 1);
+  });
+
+  test('a rejected refresh token signs the user out', () async {
+    final session = SessionStore(MemorySecureStore());
+    final api = _api((request) async {
+      final path = request.url.path;
+      if (path.endsWith('/auth/login/')) return _json(_loginBody());
+      return _json({'detail': 'invalid'}, 401);
+    }, session);
+    await api.login(email: 'c@example.com', password: 'secret');
+
+    await expectLater(
+      api.authorizedSend('GET', '/api/v1/me/'),
+      throwsA(isA<ApiException>()),
+    );
+    expect(await session.isSignedIn, isFalse);
+    expect(await api.restoreSession(), isNull);
+  });
+
+  test('authorizedSend without a session throws not_authenticated', () async {
+    final api = _api((_) async => _json({}));
+    await expectLater(
+      api.authorizedSend('GET', '/api/v1/me/'),
+      throwsA(isA<ApiException>().having((e) => e.code, 'code', 'not_authenticated')),
+    );
+  });
+}
