@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
-import '../data.dart';
+import '../core/security/text_sanitizer.dart';
+import '../data/data.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'report_screen.dart';
@@ -25,8 +27,8 @@ class _DiagnosisEntry extends _Entry {
 }
 
 class AiChatScreen extends StatefulWidget {
-  final String userName;
-  const AiChatScreen({super.key, this.userName = 'ليلى'});
+  final String? userName;
+  const AiChatScreen({super.key, this.userName});
 
   @override
   State<AiChatScreen> createState() => _AiChatScreenState();
@@ -43,16 +45,27 @@ class _AiChatScreenState extends State<AiChatScreen> {
   @override
   void initState() {
     super.initState();
-    _entries.add(_welcome());
   }
 
   _TextEntry _welcome() => _TextEntry(
-    'أهلاً ${widget.userName} أنا مساعدك الذكي، صف لي ماذا يحدث لك أو أرسل لنا صورة أو سجل صوت وسأحدد العطل فوراً!',
+    context.l10n.assistantWelcome(
+      widget.userName ?? context.l10n.defaultUserName,
+    ),
     fromUser: false,
   );
 
+  bool _welcomed = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_welcomed) return;
+    _welcomed = true;
+    _entries.add(_welcome());
+  }
+
   void _send() {
-    final text = _input.text.trim();
+    final text = sanitizeChatText(_input.text);
     if (text.isEmpty || _typing) return;
     setState(() {
       _entries.add(_TextEntry(text, fromUser: true));
@@ -61,11 +74,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
     _input.clear();
     _toBottom();
     // TODO: replace with the real diagnosis API call.
-    _replyTimer = Timer(const Duration(milliseconds: 1500), () {
+    _replyTimer = Timer(Duration(milliseconds: 1500), () {
       if (!mounted) return;
       setState(() {
         _typing = false;
-        _entries.add(_DiagnosisEntry(mockDiagnose(text)));
+        _entries.add(_DiagnosisEntry(SampleData(context.l10n).diagnose(text)));
       });
       _toBottom();
     });
@@ -79,7 +92,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     } else {
       _scroll.animateTo(
         end,
-        duration: const Duration(milliseconds: 320),
+        duration: Duration(milliseconds: 320),
         curve: Curves.easeOutCubic,
       );
     }
@@ -98,19 +111,15 @@ class _AiChatScreenState extends State<AiChatScreen> {
   void _resolved() {
     setState(
       () => _entries.add(
-        _TextEntry(
-          'يسعدني أن المشكلة انحلّت! إن ظهر أي عطل آخر فأنا هنا لمساعدتك.',
-          fromUser: false,
-        ),
+        _TextEntry(context.l10n.assistantResolved, fromUser: false),
       ),
     );
     _toBottom();
   }
 
-  void _openReport() =>
-      Navigator.of(context).push(appRoute(const ReportScreen()));
+  void _openReport() => Navigator.of(context).push(appRoute(ReportScreen()));
   void _openTechnicians() =>
-      Navigator.of(context).push(appRoute(const TechniciansScreen()));
+      Navigator.of(context).push(appRoute(TechniciansScreen()));
 
   @override
   void dispose() {
@@ -124,7 +133,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffold,
-      backgroundColor: const Color(0xFFF4F6FB),
+      backgroundColor: Color(0xFFF4F6FB),
       drawer: _HistoryDrawer(
         onNewChat: () {
           Navigator.of(context).pop();
@@ -138,7 +147,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+                padding: EdgeInsetsDirectional.fromSTEB(14, 14, 14, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -155,7 +164,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                                 onTech: _openTechnicians,
                               ),
                       ),
-                    if (_typing) const FadeSlideIn(child: _TypingBubble()),
+                    if (_typing) FadeSlideIn(child: _TypingBubble()),
                   ],
                 ),
               ),
@@ -187,33 +196,29 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+    padding: EdgeInsetsDirectional.fromSTEB(14, 10, 14, 10),
     decoration: BoxDecoration(
       color: Colors.white,
       border: Border.all(color: AppColors.chatTeal.withAlpha(90)),
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+      borderRadius: BorderRadius.vertical(bottom: Radius.circular(18)),
     ),
     child: Row(
       children: [
         Container(
           width: 44,
           height: 44,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColors.chatBlue,
           ),
-          child: const Icon(
-            Icons.smart_toy_rounded,
-            color: Colors.white,
-            size: 26,
-          ),
+          child: Icon(Icons.smart_toy_rounded, color: Colors.white, size: 26),
         ),
-        const SizedBox(width: 10),
+        SizedBox(width: 10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'المساعد الذكي',
+            Text(
+              context.l10n.assistantTitle,
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
             ),
             Row(
@@ -221,27 +226,24 @@ class _Header extends StatelessWidget {
                 Container(
                   width: 8,
                   height: 8,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.okGreen,
                   ),
                 ),
-                const SizedBox(width: 5),
-                const Text(
-                  'جاهز لتشخيص العطل',
+                SizedBox(width: 5),
+                Text(
+                  context.l10n.assistantReady,
                   style: TextStyle(fontSize: 12, color: AppColors.hint),
                 ),
               ],
             ),
           ],
         ),
-        const Spacer(),
+        Spacer(),
         _box(Icons.menu_rounded, onMenu),
-        const SizedBox(width: 8),
-        _box(
-          Icons.chevron_right_rounded,
-          () => Navigator.of(context).maybePop(),
-        ),
+        SizedBox(width: 8),
+        _box(Icons.adaptive.arrow_back, () => Navigator.of(context).maybePop()),
       ],
     ),
   );
@@ -265,15 +267,15 @@ class _Bubble extends StatelessWidget {
           maxWidth: MediaQuery.sizeOf(context).width * 0.78,
         ),
         child: Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+          margin: EdgeInsets.only(bottom: 12),
+          padding: EdgeInsetsDirectional.fromSTEB(14, 12, 14, 8),
           decoration: BoxDecoration(
             color: user ? AppColors.chatBlue : AppColors.chatTeal,
             borderRadius: BorderRadiusDirectional.only(
               topStart: Radius.circular(user ? 14 : 4),
               topEnd: Radius.circular(user ? 4 : 14),
-              bottomStart: const Radius.circular(14),
-              bottomEnd: const Radius.circular(14),
+              bottomStart: Radius.circular(14),
+              bottomEnd: Radius.circular(14),
             ),
           ),
           child: Column(
@@ -281,16 +283,16 @@ class _Bubble extends StatelessWidget {
             children: [
               Text(
                 e.text,
-                style: const TextStyle(
+                style: TextStyle(
                   color: Colors.white,
                   fontSize: 14,
                   height: 1.55,
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 _fmt(context, e.at),
-                style: const TextStyle(color: Colors.white70, fontSize: 11),
+                style: TextStyle(color: Colors.white70, fontSize: 11),
               ),
             ],
           ),
@@ -310,7 +312,7 @@ class _TypingBubbleState extends State<_TypingBubble>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1000),
+    duration: Duration(milliseconds: 1000),
   );
 
   @override
@@ -333,8 +335,8 @@ class _TypingBubbleState extends State<_TypingBubble>
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.chatTeal,
         borderRadius: BorderRadius.circular(14),
@@ -346,7 +348,7 @@ class _TypingBubbleState extends State<_TypingBubble>
           children: [
             for (var i = 0; i < 3; i++)
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                margin: EdgeInsets.symmetric(horizontal: 2.5),
                 width: 8,
                 height: 8,
                 transform: Matrix4.translationValues(
@@ -386,19 +388,19 @@ class _DiagnosisView extends StatelessWidget {
     final s = d.severity;
     final (label, fg, bg, icon) = switch (s) {
       Severity.simple => (
-        'بسيط وآمن للإصلاح الذاتي',
+        context.l10n.severitySimple,
         AppColors.success,
         AppColors.okBg,
         Icons.check_circle_outline,
       ),
       Severity.complex => (
-        'معقد - يتطلب فنياً مختصاً',
+        context.l10n.severityComplex,
         AppColors.warn,
         AppColors.warnBg,
         Icons.warning_amber_rounded,
       ),
       Severity.danger => (
-        'خطر داهم - لا تتدخل يدوياً',
+        context.l10n.severityDanger,
         AppColors.danger,
         AppColors.dangerBg,
         Icons.report_gmailerrorred_rounded,
@@ -408,7 +410,7 @@ class _DiagnosisView extends StatelessWidget {
         ? AppColors.dangerBg
         : s == Severity.complex
         ? AppColors.warnBg
-        : const Color(0x22FFFFFF);
+        : Color(0x22FFFFFF);
     final noteFg = s == Severity.danger
         ? AppColors.danger
         : s == Severity.complex
@@ -416,22 +418,22 @@ class _DiagnosisView extends StatelessWidget {
         : Colors.white;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Center(
             child: Pill(
-              'تقييم الخطورة: $label',
+              context.l10n.severityLabel(label),
               icon: icon,
               fg: fg,
               bg: bg,
               fontSize: 12.5,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Container(
-            padding: const EdgeInsets.all(14),
+            padding: EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: AppColors.chatTeal,
               borderRadius: BorderRadius.circular(14),
@@ -444,7 +446,7 @@ class _DiagnosisView extends StatelessWidget {
                     Expanded(
                       child: Text(
                         d.heading,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
                           fontSize: 14,
@@ -460,13 +462,13 @@ class _DiagnosisView extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 for (var i = 0; i < d.steps.length; i++)
                   FadeSlideIn(
                     index: i + 1,
                     dy: 8,
                     child: Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
+                      padding: EdgeInsets.only(bottom: 10),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -474,24 +476,24 @@ class _DiagnosisView extends StatelessWidget {
                             width: 22,
                             height: 22,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: Colors.white,
                             ),
                             child: Text(
                               '${i + 1}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.chatTeal,
                                 fontWeight: FontWeight.w800,
                                 fontSize: 12,
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               d.steps[i],
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 13,
                                 height: 1.5,
@@ -504,7 +506,7 @@ class _DiagnosisView extends StatelessWidget {
                   ),
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(10),
+                  padding: EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: noteBg,
                     borderRadius: BorderRadius.circular(8),
@@ -519,7 +521,7 @@ class _DiagnosisView extends StatelessWidget {
                         size: 18,
                         color: s == Severity.simple ? AppColors.orange : noteFg,
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           d.note,
@@ -536,17 +538,17 @@ class _DiagnosisView extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Center(
             child: Text(
               s == Severity.simple
-                  ? 'ما هي النتيجة بعد تطبيق الخطوات؟'
-                  : 'الخطوة الموصى بها:',
-              style: const TextStyle(fontSize: 13, color: AppColors.hint),
+                  ? context.l10n.assistantResultQuestion
+                  : context.l10n.recommendedStep,
+              style: TextStyle(fontSize: 13, color: AppColors.hint),
             ),
           ),
-          const SizedBox(height: 8),
-          _actions(s),
+          SizedBox(height: 8),
+          _actions(context, s),
         ],
       ),
     );
@@ -569,12 +571,12 @@ class _DiagnosisView extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
         ),
         style: FilledButton.styleFrom(
           foregroundColor: fg,
           backgroundColor: bg ?? Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: EdgeInsets.symmetric(horizontal: 8),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
             side: border == null ? BorderSide.none : BorderSide(color: border),
@@ -584,18 +586,18 @@ class _DiagnosisView extends StatelessWidget {
     ),
   );
 
-  Widget _actions(Severity s) {
+  Widget _actions(BuildContext context, Severity s) {
     final List<Widget> two = switch (s) {
       Severity.simple => [
         _btn(
-          'انحلت المشكلة',
+          context.l10n.actionResolved,
           Icons.check_rounded,
           onResolved,
           fg: Colors.white,
           bg: AppColors.okGreen,
         ),
         _btn(
-          'جهز تقريراً فنياً',
+          context.l10n.actionPrepareReport,
           Icons.description_outlined,
           onReport,
           fg: AppColors.navy,
@@ -604,14 +606,14 @@ class _DiagnosisView extends StatelessWidget {
       ],
       Severity.complex => [
         _btn(
-          'طلب فني الآن',
+          context.l10n.actionRequestTechNow,
           Icons.call_rounded,
           onTech,
           fg: Colors.white,
-          bg: const Color(0xFF4F46E5),
+          bg: Color(0xFF4F46E5),
         ),
         _btn(
-          'جهز تقريراً شاملاً',
+          context.l10n.actionPrepareFullReport,
           Icons.description_outlined,
           onReport,
           fg: AppColors.navy,
@@ -620,7 +622,7 @@ class _DiagnosisView extends StatelessWidget {
       ],
       Severity.danger => [
         _btn(
-          'طلب فني طوارئ الآن',
+          context.l10n.actionEmergencyTech,
           Icons.call_rounded,
           onTech,
           fg: Colors.white,
@@ -629,9 +631,9 @@ class _DiagnosisView extends StatelessWidget {
         // TODO: launch the local civil-defence number (url_launcher tel:).
         Builder(
           builder: (c) => _btn(
-            'طوارئ الدفاع المدني',
+            context.l10n.actionCivilDefense,
             Icons.local_fire_department_outlined,
-            () => showMsg(c, 'قريباً: الاتصال بالدفاع المدني'),
+            () => showMsg(c, context.l10n.comingSoonCivilDefense),
             fg: AppColors.danger,
             border: AppColors.danger,
           ),
@@ -641,7 +643,7 @@ class _DiagnosisView extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: two[0]),
-        const SizedBox(width: 8),
+        SizedBox(width: 8),
         Expanded(child: two[1]),
       ],
     );
@@ -660,41 +662,37 @@ class _InputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+    padding: EdgeInsetsDirectional.fromSTEB(12, 8, 12, 10),
     color: Colors.white,
     child: Row(
       children: [
         Expanded(
           child: Container(
             height: 46,
-            padding: const EdgeInsetsDirectional.only(start: 12, end: 6),
+            padding: EdgeInsetsDirectional.only(start: 12, end: 6),
             decoration: BoxDecoration(
               color: AppColors.field,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.photo_camera_outlined,
                   size: 20,
                   color: AppColors.hint,
                 ),
-                const SizedBox(width: 10),
-                const Icon(
-                  Icons.mic_none_rounded,
-                  size: 21,
-                  color: AppColors.hint,
-                ),
-                const SizedBox(width: 6),
+                SizedBox(width: 10),
+                Icon(Icons.mic_none_rounded, size: 21, color: AppColors.hint),
+                SizedBox(width: 6),
                 Expanded(
                   child: TextField(
                     controller: controller,
                     enabled: enabled,
                     textInputAction: TextInputAction.send,
                     onSubmitted: (_) => onSend(),
-                    style: const TextStyle(fontSize: 13.5),
-                    decoration: const InputDecoration(
-                      hintText: 'اكتب العطل أو صوّره...',
+                    style: TextStyle(fontSize: 13.5),
+                    decoration: InputDecoration(
+                      hintText: context.l10n.assistantInputHint,
                       hintStyle: TextStyle(color: AppColors.hint, fontSize: 13),
                       border: InputBorder.none,
                       isDense: true,
@@ -705,15 +703,15 @@ class _InputBar extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: 8),
         PressScale(
           child: Material(
             color: AppColors.navy,
-            shape: const CircleBorder(),
+            shape: CircleBorder(),
             child: InkWell(
-              customBorder: const CircleBorder(),
+              customBorder: CircleBorder(),
               onTap: enabled ? onSend : null,
-              child: const SizedBox(
+              child: SizedBox(
                 width: 46,
                 height: 46,
                 child: Icon(Icons.send_rounded, color: Colors.white, size: 20),
@@ -738,46 +736,46 @@ class _HistoryDrawer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+            padding: EdgeInsetsDirectional.fromSTEB(12, 8, 12, 4),
             child: Row(
               children: [
-                const Icon(Icons.auto_awesome, color: AppColors.chatBlue),
-                const SizedBox(width: 8),
-                const Text(
-                  'المساعد الذكي',
+                Icon(Icons.auto_awesome, color: AppColors.chatBlue),
+                SizedBox(width: 8),
+                Text(
+                  context.l10n.assistantTitle,
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
                 ),
-                const Spacer(),
+                Spacer(),
                 IconButton(
-                  icon: const Icon(Icons.search_rounded),
+                  icon: Icon(Icons.search_rounded),
                   onPressed: () =>
-                      showMsg(context, 'قريباً: البحث في المحادثات'),
+                      showMsg(context, context.l10n.comingSoonSearchChats),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close_rounded),
+                  icon: Icon(Icons.close_rounded),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            padding: EdgeInsetsDirectional.fromSTEB(16, 8, 16, 12),
             child: PrimaryButton(
-              'محادثة جديدة',
+              context.l10n.newChat,
               icon: Icons.edit_outlined,
               onPressed: onNewChat,
             ),
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               children: [
-                for (final g in kHistory) ...[
+                for (final g in SampleData(context.l10n).history) ...[
                   Padding(
-                    padding: const EdgeInsets.only(top: 10, bottom: 8),
+                    padding: EdgeInsets.only(top: 10, bottom: 8),
                     child: Text(
                       g.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -785,10 +783,11 @@ class _HistoryDrawer extends StatelessWidget {
                   ),
                   for (final item in g.items)
                     Pressable(
-                      onTap: () => showMsg(context, 'قريباً: فتح المحادثة'),
+                      onTap: () =>
+                          showMsg(context, context.l10n.comingSoonOpenChat),
                       child: Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(
+                        margin: EdgeInsets.only(bottom: 8),
+                        padding: EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 12,
                         ),
@@ -798,21 +797,21 @@ class _HistoryDrawer extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.chat_bubble_outline_rounded,
                               size: 16,
                               color: AppColors.navy,
                             ),
-                            const SizedBox(width: 8),
+                            SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                item[0],
-                                style: const TextStyle(fontSize: 13.5),
+                                item.title,
+                                style: TextStyle(fontSize: 13.5),
                               ),
                             ),
                             Text(
-                              item[1],
-                              style: const TextStyle(
+                              item.time,
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 color: AppColors.hint,
                               ),

@@ -1,0 +1,997 @@
+{
+  "@@locale": "en",
+  "appTitle": "YalaFix",
+  "@appTitle": {
+    "description": "App."
+  },
+  "defaultUserName": "Layla",
+  "@defaultUserName": {
+    "description": "App."
+  },
+  "greeting": "Hello {name}",
+  "@greeting": {
+    "description": "App.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "next": "Next",
+  "@next": {
+    "description": "App."
+  },
+  "skip": "Skip",
+  "@skip": {
+    "description": "App."
+  },
+  "startNow": "Get started",
+  "@startNow": {
+    "description": "App."
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "App."
+  },
+  "viewDetails": "View details",
+  "@viewDetails": {
+    "description": "App."
+  },
+  "viewAll": "View all",
+  "@viewAll": {
+    "description": "App."
+  },
+  "comingSoonTab": "{title} - coming soon",
+  "@comingSoonTab": {
+    "description": "App.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Search...",
+  "@searchHint": {
+    "description": "App."
+  },
+  "languageTitle": "Language",
+  "@languageTitle": {
+    "description": "Language."
+  },
+  "languageSystem": "System language",
+  "@languageSystem": {
+    "description": "Language."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Language."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Language."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Navigation."
+  },
+  "navRequests": "My requests",
+  "@navRequests": {
+    "description": "Navigation."
+  },
+  "navMessages": "Messages",
+  "@navMessages": {
+    "description": "Navigation."
+  },
+  "navAccount": "Account",
+  "@navAccount": {
+    "description": "Navigation."
+  },
+  "onb1Title": "Diagnose faults with AI",
+  "@onb1Title": {
+    "description": "Onboarding."
+  },
+  "onb1Body": "Describe the problem in text or a photo - it may be solved in minutes without a technician visit",
+  "@onb1Body": {
+    "description": "Onboarding."
+  },
+  "onb2Title": "Verified technicians, clear costs upfront",
+  "@onb2Title": {
+    "description": "Onboarding."
+  },
+  "onb2Body": "Your report reaches the right technician together with an estimated price",
+  "@onb2Body": {
+    "description": "Onboarding."
+  },
+  "onb3Title": "30-day warranty after repair",
+  "@onb3Title": {
+    "description": "Onboarding."
+  },
+  "onb3Body": "Pay in cash after the job is done, with a digital warranty inside the app",
+  "@onb3Body": {
+    "description": "Onboarding."
+  },
+  "loginWithEmail": "Log in with email",
+  "@loginWithEmail": {
+    "description": "Welcome and auth."
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Welcome and auth."
+  },
+  "createNewAccount": "Create a new account",
+  "@createNewAccount": {
+    "description": "Welcome and auth."
+  },
+  "termsNotice": "By continuing you agree to the Terms and Privacy Policy",
+  "@termsNotice": {
+    "description": "Welcome and auth."
+  },
+  "login": "Log in",
+  "@login": {
+    "description": "Welcome and auth."
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Welcome and auth."
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Welcome and auth."
+  },
+  "confirmPassword": "Confirm password",
+  "@confirmPassword": {
+    "description": "Welcome and auth."
+  },
+  "confirmPasswordHint": "Re-enter your password",
+  "@confirmPasswordHint": {
+    "description": "Welcome and auth."
+  },
+  "forgotPassword": "Forgot password?",
+  "@forgotPassword": {
+    "description": "Welcome and auth."
+  },
+  "noAccount": "I don't have an account",
+  "@noAccount": {
+    "description": "Welcome and auth."
+  },
+  "haveAccount": "I already have an account",
+  "@haveAccount": {
+    "description": "Welcome and auth."
+  },
+  "createAccount": "Create account",
+  "@createAccount": {
+    "description": "Welcome and auth."
+  },
+  "createMyAccount": "Create my account",
+  "@createMyAccount": {
+    "description": "Welcome and auth."
+  },
+  "permissionsIntro": "For a better experience, the app needs a few permissions",
+  "@permissionsIntro": {
+    "description": "Welcome and auth."
+  },
+  "errEmailCheck": "Check your email address",
+  "@errEmailCheck": {
+    "description": "Welcome and auth."
+  },
+  "errPasswordCheck": "Check your password",
+  "@errPasswordCheck": {
+    "description": "Welcome and auth."
+  },
+  "errPasswordWeak": "Use at least 8 characters, including letters and numbers",
+  "@errPasswordWeak": {
+    "description": "Welcome and auth."
+  },
+  "errPasswordMismatch": "The passwords do not match",
+  "@errPasswordMismatch": {
+    "description": "Welcome and auth."
+  },
+  "errTooManyAttempts": "Too many attempts. Try again in {seconds}s",
+  "@errTooManyAttempts": {
+    "description": "Welcome and auth.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "forgotTitle": "Forgot your password?",
+  "@forgotTitle": {
+    "description": "Forgot password."
+  },
+  "otpTitle": "Enter the code",
+  "@otpTitle": {
+    "description": "Forgot password."
+  },
+  "newPasswordTitle": "New password",
+  "@newPasswordTitle": {
+    "description": "Forgot password."
+  },
+  "enterEmail": "Enter your email",
+  "@enterEmail": {
+    "description": "Forgot password."
+  },
+  "errOtpLength": "Enter the 6-digit code",
+  "@errOtpLength": {
+    "description": "Forgot password."
+  },
+  "passwordChanged": "Password changed - log in now",
+  "@passwordChanged": {
+    "description": "Forgot password."
+  },
+  "fullName": "Full name",
+  "@fullName": {
+    "description": "Sign up."
+  },
+  "fullNameHint": "Your name",
+  "@fullNameHint": {
+    "description": "Sign up."
+  },
+  "agreeTerms": "I agree to the Terms and Privacy Policy",
+  "@agreeTerms": {
+    "description": "Sign up."
+  },
+  "errNameRequired": "Enter your full name",
+  "@errNameRequired": {
+    "description": "Sign up."
+  },
+  "errGovernorateRequired": "Enter the governorate",
+  "@errGovernorateRequired": {
+    "description": "Sign up."
+  },
+  "errCityRequired": "Enter the city",
+  "@errCityRequired": {
+    "description": "Sign up."
+  },
+  "errDistrictRequired": "Enter the district or area",
+  "@errDistrictRequired": {
+    "description": "Sign up."
+  },
+  "errUseLocationFirst": "Tap \"Use my current location\" first",
+  "@errUseLocationFirst": {
+    "description": "Sign up."
+  },
+  "errLocationPermission": "Please allow access to your location",
+  "@errLocationPermission": {
+    "description": "Sign up."
+  },
+  "errLocationFailed": "Could not determine your location",
+  "@errLocationFailed": {
+    "description": "Sign up."
+  },
+  "location": "Location",
+  "@location": {
+    "description": "Sign up."
+  },
+  "useCurrentLocation": "Use my current location",
+  "@useCurrentLocation": {
+    "description": "Sign up."
+  },
+  "locationPrivacyNote": "Your exact location is not shown to the technician before the order is accepted - only an approximate one",
+  "@locationPrivacyNote": {
+    "description": "Sign up."
+  },
+  "governorate": "Governorate",
+  "@governorate": {
+    "description": "Sign up."
+  },
+  "governorateHint": "Your governorate",
+  "@governorateHint": {
+    "description": "Sign up."
+  },
+  "city": "City",
+  "@city": {
+    "description": "Sign up."
+  },
+  "cityHint": "Your city",
+  "@cityHint": {
+    "description": "Sign up."
+  },
+  "district": "District or area",
+  "@district": {
+    "description": "Sign up."
+  },
+  "districtHint": "District / area name",
+  "@districtHint": {
+    "description": "Sign up."
+  },
+  "extraDetails": "Additional details (optional)",
+  "@extraDetails": {
+    "description": "Sign up."
+  },
+  "extraDetailsHint": "Street name / building / floor",
+  "@extraDetailsHint": {
+    "description": "Sign up."
+  },
+  "addressSavedNote": "This location will be saved as your \"main address\"; you can change it when you place a maintenance request",
+  "@addressSavedNote": {
+    "description": "Sign up."
+  },
+  "confirmLocation": "Confirm location",
+  "@confirmLocation": {
+    "description": "Sign up."
+  },
+  "homeProblemTitle": "What's the problem?",
+  "@homeProblemTitle": {
+    "description": "Home."
+  },
+  "homeProblemBody": "Let your smart assistant diagnose the fault and suggest simple first fixes",
+  "@homeProblemBody": {
+    "description": "Home."
+  },
+  "startNewDiagnosis": "Start a new diagnosis",
+  "@startNewDiagnosis": {
+    "description": "Home."
+  },
+  "ongoingRequests": "Ongoing requests",
+  "@ongoingRequests": {
+    "description": "Home."
+  },
+  "noRequests": "You have no maintenance requests",
+  "@noRequests": {
+    "description": "Home."
+  },
+  "activeWarranty": "Active warranty",
+  "@activeWarranty": {
+    "description": "Home."
+  },
+  "statusDone": "Completed",
+  "@statusDone": {
+    "description": "Home."
+  },
+  "statusInProgress": "In progress",
+  "@statusInProgress": {
+    "description": "Home."
+  },
+  "comingSoonRequestDetails": "Coming soon: request details",
+  "@comingSoonRequestDetails": {
+    "description": "Home."
+  },
+  "sampleRequestMicrowave": "Request #1239 - microwave fault",
+  "@sampleRequestMicrowave": {
+    "description": "Home."
+  },
+  "sampleRequestHeater": "Request #4567 - water heater broken",
+  "@sampleRequestHeater": {
+    "description": "Home."
+  },
+  "sampleWarrantyItem": "DELL laptop",
+  "@sampleWarrantyItem": {
+    "description": "Home."
+  },
+  "conversationsTitle": "Conversations",
+  "@conversationsTitle": {
+    "description": "Messages and notifications."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Messages and notifications."
+  },
+  "markAllRead": "Mark all as read",
+  "@markAllRead": {
+    "description": "Messages and notifications."
+  },
+  "noNotifications": "No notifications",
+  "@noNotifications": {
+    "description": "Messages and notifications."
+  },
+  "sampleNotification": "Your request #4567 was accepted - the technician will arrive soon",
+  "@sampleNotification": {
+    "description": "Messages and notifications."
+  },
+  "assistantTitle": "Smart assistant",
+  "@assistantTitle": {
+    "description": "AI assistant."
+  },
+  "assistantReady": "Ready to diagnose the fault",
+  "@assistantReady": {
+    "description": "AI assistant."
+  },
+  "assistantWelcome": "Hi {name}, I'm your smart assistant. Tell me what is happening, or send a photo or a voice note, and I'll identify the fault right away!",
+  "@assistantWelcome": {
+    "description": "AI assistant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantResolved": "Glad the problem is solved! If another fault appears, I'm here to help.",
+  "@assistantResolved": {
+    "description": "AI assistant."
+  },
+  "assistantInputHint": "Describe or photograph the fault...",
+  "@assistantInputHint": {
+    "description": "AI assistant."
+  },
+  "severityLabel": "Severity: {label}",
+  "@severityLabel": {
+    "description": "AI assistant.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "severitySimple": "simple and safe to fix yourself",
+  "@severitySimple": {
+    "description": "AI assistant."
+  },
+  "severityComplex": "complex - needs a specialist technician",
+  "@severityComplex": {
+    "description": "AI assistant."
+  },
+  "severityDanger": "imminent danger - do not intervene",
+  "@severityDanger": {
+    "description": "AI assistant."
+  },
+  "assistantResultQuestion": "What was the result after applying the steps?",
+  "@assistantResultQuestion": {
+    "description": "AI assistant."
+  },
+  "recommendedStep": "Recommended next step:",
+  "@recommendedStep": {
+    "description": "AI assistant."
+  },
+  "actionResolved": "Problem solved",
+  "@actionResolved": {
+    "description": "AI assistant."
+  },
+  "actionPrepareReport": "Prepare a technical report",
+  "@actionPrepareReport": {
+    "description": "AI assistant."
+  },
+  "actionPrepareFullReport": "Prepare a full report",
+  "@actionPrepareFullReport": {
+    "description": "AI assistant."
+  },
+  "actionRequestTechNow": "Request a technician now",
+  "@actionRequestTechNow": {
+    "description": "AI assistant."
+  },
+  "actionEmergencyTech": "Request an emergency technician",
+  "@actionEmergencyTech": {
+    "description": "AI assistant."
+  },
+  "actionCivilDefense": "Civil defence emergency",
+  "@actionCivilDefense": {
+    "description": "AI assistant."
+  },
+  "comingSoonCivilDefense": "Coming soon: calling civil defence",
+  "@comingSoonCivilDefense": {
+    "description": "AI assistant."
+  },
+  "newChat": "New chat",
+  "@newChat": {
+    "description": "AI assistant."
+  },
+  "comingSoonSearchChats": "Coming soon: search chats",
+  "@comingSoonSearchChats": {
+    "description": "AI assistant."
+  },
+  "comingSoonOpenChat": "Coming soon: open chat",
+  "@comingSoonOpenChat": {
+    "description": "AI assistant."
+  },
+  "historyToday": "Today",
+  "@historyToday": {
+    "description": "AI assistant."
+  },
+  "historyYesterday": "Yesterday",
+  "@historyYesterday": {
+    "description": "AI assistant."
+  },
+  "historyLastWeek": "Last week",
+  "@historyLastWeek": {
+    "description": "AI assistant."
+  },
+  "historyFaucetRepair": "Faucet repair",
+  "@historyFaucetRepair": {
+    "description": "AI assistant."
+  },
+  "dangerKeywords": "spark|fire|gas|smoke|shock|short circuit|burning smell",
+  "@dangerKeywords": {
+    "description": "AI assistant."
+  },
+  "complexKeywords": "leak|pipe|air conditioner|a/c|heater|fridge|refrigerator|blocked",
+  "@complexKeywords": {
+    "description": "AI assistant."
+  },
+  "dangerHeading": "Urgent safety instructions (do not try to fix this yourself):",
+  "@dangerHeading": {
+    "description": "AI assistant."
+  },
+  "dangerStep1": "Move away from the breaker panel immediately and avoid touching the breakers.",
+  "@dangerStep1": {
+    "description": "AI assistant."
+  },
+  "dangerStep2": "Switch off the main breaker only if you have a safe meter breaker; otherwise call the nearest qualified person.",
+  "@dangerStep2": {
+    "description": "AI assistant."
+  },
+  "dangerStep3": "Never use water: do not pour water or use an extinguisher that is not rated for electrical fires.",
+  "@dangerStep3": {
+    "description": "AI assistant."
+  },
+  "dangerNote": "Critical warning: never touch the panel or the wires - wait for the emergency technician or civil defence.",
+  "@dangerNote": {
+    "description": "AI assistant."
+  },
+  "safetyHeadingColon": "Safety recommendations and precautions:",
+  "@safetyHeadingColon": {
+    "description": "AI assistant."
+  },
+  "safetyStep1": "Close the main valve immediately to stop water flowing inside the walls.",
+  "@safetyStep1": {
+    "description": "AI assistant."
+  },
+  "safetyStep2": "Avoid switching on power or touching breakers and sockets near the wet area.",
+  "@safetyStep2": {
+    "description": "AI assistant."
+  },
+  "safetyStep3": "Take a clear photo of the leak to attach to the report for the specialist technician.",
+  "@safetyStep3": {
+    "description": "AI assistant."
+  },
+  "safetyNoteFull": "Caution: breaking tiles or dismantling internal pipes without proper equipment may worsen the damage and cause an electrical short.",
+  "@safetyNoteFull": {
+    "description": "AI assistant."
+  },
+  "simpleHeading": "Try the following steps:",
+  "@simpleHeading": {
+    "description": "AI assistant."
+  },
+  "simpleStep1": "Close the small valve under the faucet to stop the water temporarily.",
+  "@simpleStep1": {
+    "description": "AI assistant."
+  },
+  "simpleStep2": "Carefully remove the handle and inspect the rubber washer.",
+  "@simpleStep2": {
+    "description": "AI assistant."
+  },
+  "simpleStep3": "Replace it with the same size if worn, then refit the handle and open the valve to test.",
+  "@simpleStep3": {
+    "description": "AI assistant."
+  },
+  "simpleNote": "You will need an adjustable wrench and a regular screwdriver.",
+  "@simpleNote": {
+    "description": "AI assistant."
+  },
+  "reportDetailsTitle": "Technical report details",
+  "@reportDetailsTitle": {
+    "description": "Technical report."
+  },
+  "requestTechnician": "Request a technician",
+  "@requestTechnician": {
+    "description": "Technical report."
+  },
+  "reportLeakTitle": "Water leak inspection report",
+  "@reportLeakTitle": {
+    "description": "Technical report."
+  },
+  "reportDescriptionLabel": "Report description",
+  "@reportDescriptionLabel": {
+    "description": "Technical report."
+  },
+  "reportDescriptionText": "The faucet keeps dripping, with a strong leak visible from inside the wall.",
+  "@reportDescriptionText": {
+    "description": "Technical report."
+  },
+  "reportDiagnosisTitle": "Preliminary technical diagnosis",
+  "@reportDiagnosisTitle": {
+    "description": "Technical report."
+  },
+  "reportDiagnosisPoint1": "Possible crack or corrosion in the internal pipe fitting feeding the faucet behind the wall.",
+  "@reportDiagnosisPoint1": {
+    "description": "Technical report."
+  },
+  "reportDiagnosisPoint2": "Continued leakage under pressure saturates the wall with moisture and stains appear gradually.",
+  "@reportDiagnosisPoint2": {
+    "description": "Technical report."
+  },
+  "safetyTitle": "Safety recommendations and precautions",
+  "@safetyTitle": {
+    "description": "Technical report."
+  },
+  "reportSafetyNote": "Caution: breaking tiles or dismantling internal pipes without proper equipment may worsen the damage.",
+  "@reportSafetyNote": {
+    "description": "Technical report."
+  },
+  "requirementsTitle": "Work requirements and specialty",
+  "@requirementsTitle": {
+    "description": "Technical report."
+  },
+  "requiredSpecialty": "Required specialty",
+  "@requiredSpecialty": {
+    "description": "Technical report."
+  },
+  "specialtyLeakPlumber": "Leak-detection plumber",
+  "@specialtyLeakPlumber": {
+    "description": "Technical report."
+  },
+  "estimatedDuration": "Estimated duration",
+  "@estimatedDuration": {
+    "description": "Technical report."
+  },
+  "durationRange": "45 - 60 minutes",
+  "@durationRange": {
+    "description": "Technical report."
+  },
+  "expectedEquipment": "Expected equipment",
+  "@expectedEquipment": {
+    "description": "Technical report."
+  },
+  "equipmentList": "Thermal detector, precision tile cutter, replacement copper fittings.",
+  "@equipmentList": {
+    "description": "Technical report."
+  },
+  "reportSentTitle": "Report sent successfully",
+  "@reportSentTitle": {
+    "description": "Technical report."
+  },
+  "reportSentBody": "The report reached the specialist technician - you can now continue with them directly in the chat.",
+  "@reportSentBody": {
+    "description": "Technical report."
+  },
+  "goToChat": "Go to the chat",
+  "@goToChat": {
+    "description": "Technical report."
+  },
+  "reportSentSummary": "Report {id} • {eta}",
+  "@reportSentSummary": {
+    "description": "Technical report.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "eta": {
+        "type": "String"
+      }
+    }
+  },
+  "sentLabel": "Sent",
+  "@sentLabel": {
+    "description": "Technical report."
+  },
+  "suggestedTechsTitle": "Nearest suggested technicians",
+  "@suggestedTechsTitle": {
+    "description": "Technical report."
+  },
+  "suggestedTechsSubtitle": "The AI picked these based on plumbing specialty and proximity.",
+  "@suggestedTechsSubtitle": {
+    "description": "Technical report."
+  },
+  "reportAttachedAuto": "The technical report will be attached automatically",
+  "@reportAttachedAuto": {
+    "description": "Technical report."
+  },
+  "sendReportTo": "Send the report to {name}",
+  "@sendReportTo": {
+    "description": "Technical report.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bestMatch": "Best match",
+  "@bestMatch": {
+    "description": "Technical report."
+  },
+  "reportFileTitle": "Fault technical report",
+  "@reportFileTitle": {
+    "description": "Technical report."
+  },
+  "techniciansTitle": "Available technicians",
+  "@techniciansTitle": {
+    "description": "Technicians."
+  },
+  "techSearchHint": "Search by fault type",
+  "@techSearchHint": {
+    "description": "Technicians."
+  },
+  "noMatchingTechs": "No matching technicians",
+  "@noMatchingTechs": {
+    "description": "Technicians."
+  },
+  "availableNow": "Available now",
+  "@availableNow": {
+    "description": "Technicians."
+  },
+  "categoryAll": "All",
+  "@categoryAll": {
+    "description": "Technicians."
+  },
+  "categoryAc": "A/C",
+  "@categoryAc": {
+    "description": "Technicians."
+  },
+  "categoryPlumbing": "Plumbing",
+  "@categoryPlumbing": {
+    "description": "Technicians."
+  },
+  "categoryElectrical": "Electrical",
+  "@categoryElectrical": {
+    "description": "Technicians."
+  },
+  "categoryElectronics": "Electronics",
+  "@categoryElectronics": {
+    "description": "Technicians."
+  },
+  "yearsOfExperience": "Years of experience",
+  "@yearsOfExperience": {
+    "description": "Technicians."
+  },
+  "awayFromYou": "Away from you",
+  "@awayFromYou": {
+    "description": "Technicians."
+  },
+  "aboutAndSpecialties": "About and specialties",
+  "@aboutAndSpecialties": {
+    "description": "Technicians."
+  },
+  "servicesAndPrices": "Services and estimated prices",
+  "@servicesAndPrices": {
+    "description": "Technicians."
+  },
+  "customerReviews": "Customer reviews",
+  "@customerReviews": {
+    "description": "Technicians."
+  },
+  "comingSoonAllReviews": "Coming soon: all reviews",
+  "@comingSoonAllReviews": {
+    "description": "Technicians."
+  },
+  "orderTechNow": "Order the technician now",
+  "@orderTechNow": {
+    "description": "Technicians."
+  },
+  "inspectionFee": "Inspection fee",
+  "@inspectionFee": {
+    "description": "Technicians."
+  },
+  "price": "SAR {amount}",
+  "@price": {
+    "description": "Technicians.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "description": "Technicians.",
+    "placeholders": {
+      "km": {
+        "type": "num"
+      }
+    }
+  },
+  "distanceAndEta": "{km} km  •  {minutes} min",
+  "@distanceAndEta": {
+    "description": "Technicians.",
+    "placeholders": {
+      "km": {
+        "type": "num"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "etaWithinMinutes": "{count, plural, one{Within 1 minute} other{Within {count} minutes}}",
+  "@etaWithinMinutes": {
+    "description": "Technicians.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsParen": "({count, plural, one{1 review} other{{count} reviews}})",
+  "@reviewsParen": {
+    "description": "Technicians.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingWithReviews": "{rating} ({count, plural, one{1 review} other{{count} reviews}})",
+  "@ratingWithReviews": {
+    "description": "Technicians.",
+    "placeholders": {
+      "rating": {
+        "type": "num"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderConfirmedTitle": "Your order is confirmed",
+  "@orderConfirmedTitle": {
+    "description": "Technicians."
+  },
+  "orderConfirmedBody": "The technician will contact you within the expected time, and we will keep you updated.",
+  "@orderConfirmedBody": {
+    "description": "Technicians."
+  },
+  "assignedTechnician": "Assigned technician",
+  "@assignedTechnician": {
+    "description": "Technicians."
+  },
+  "orderNumber": "Order number",
+  "@orderNumber": {
+    "description": "Technicians."
+  },
+  "expectedArrival": "Expected arrival",
+  "@expectedArrival": {
+    "description": "Technicians."
+  },
+  "trackOrder": "Track order status",
+  "@trackOrder": {
+    "description": "Technicians."
+  },
+  "comingSoonTrackOrder": "Coming soon: order tracking",
+  "@comingSoonTrackOrder": {
+    "description": "Technicians."
+  },
+  "onlineNow": "Online now",
+  "@onlineNow": {
+    "description": "Technician chat."
+  },
+  "offline": "Offline",
+  "@offline": {
+    "description": "Technician chat."
+  },
+  "comingSoonCallTech": "Coming soon: call the technician",
+  "@comingSoonCallTech": {
+    "description": "Technician chat."
+  },
+  "chatInputHint": "Write a message to the technician...",
+  "@chatInputHint": {
+    "description": "Technician chat."
+  },
+  "sampleReviewerName": "Sara Al-Shehri",
+  "@sampleReviewerName": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleReviewText": "On time, and fixed the fault quickly and professionally.",
+  "@sampleReviewText": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechKhaledName": "Khaled Al-Otaibi",
+  "@sampleTechKhaledName": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechKhaledSpecialty": "Certified A/C and refrigeration technician",
+  "@sampleTechKhaledSpecialty": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechKhaledBio": "Specialised in servicing central and split A/C units, leak detection and refrigerant refills, with a 90-day service warranty.",
+  "@sampleTechKhaledBio": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechAhmedName": "Ahmed Al-Mansour",
+  "@sampleTechAhmedName": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechAhmedSpecialty": "Certified leak-detection plumber",
+  "@sampleTechAhmedSpecialty": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechAhmedBio": "Extensive experience detecting water leaks with thermal devices and repairing internal pipes without breaking walls.",
+  "@sampleTechAhmedBio": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechSaeedName": "Saeed Al-Haddad",
+  "@sampleTechSaeedName": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechSaeedSpecialty": "Home electrician",
+  "@sampleTechSaeedSpecialty": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTechSaeedBio": "Electrical panel maintenance, lighting wiring and fixing electrical faults with full safety procedures.",
+  "@sampleTechSaeedBio": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagSplit": "Split",
+  "@tagSplit": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagCentral": "Central",
+  "@tagCentral": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagLeakDetection": "Leak detection",
+  "@tagLeakDetection": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagPipework": "Pipework",
+  "@tagPipework": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagHeaters": "Water heaters",
+  "@tagHeaters": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagPanels": "Panels",
+  "@tagPanels": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagLighting": "Lighting",
+  "@tagLighting": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "tagBreakers": "Breakers",
+  "@tagBreakers": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceInspectDiagnose": "Fault inspection and diagnosis",
+  "@serviceInspectDiagnose": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceCleaningMaintenance": "Cleaning and routine maintenance",
+  "@serviceCleaningMaintenance": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceRefrigerantRefill": "Refrigerant refill and repair",
+  "@serviceRefrigerantRefill": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceLeakInspect": "Leak inspection and detection",
+  "@serviceLeakInspect": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "servicePipeRepair": "Internal pipe repair",
+  "@servicePipeRepair": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceHeaterInstall": "Water heater installation and service",
+  "@serviceHeaterInstall": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceElectricalInspect": "Electrical fault inspection",
+  "@serviceElectricalInspect": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceBreakerReplace": "Breaker and panel replacement",
+  "@serviceBreakerReplace": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "serviceWiringPoint": "New electrical point wiring",
+  "@serviceWiringPoint": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleChatMsg1": "Hello, I received the technical report and reviewed the leak details. I have the thermal detector and replacement fittings ready and I'm on my way.",
+  "@sampleChatMsg1": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleChatMsg2": "Thank you - I closed the main valve as recommended and I'm waiting for you.",
+  "@sampleChatMsg2": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleChatMsg3": "Excellent, I'll call you as soon as I reach the gate.",
+  "@sampleChatMsg3": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTime1145": "11:45 AM",
+  "@sampleTime1145": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleTime1146": "11:46 AM",
+  "@sampleTime1146": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleYesterday": "Yesterday",
+  "@sampleYesterday": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  },
+  "sampleDateNov14": "Nov 14",
+  "@sampleDateNov14": {
+    "description": "Sample content (mock data, to be replaced by the backend)."
+  }
+}

@@ -6,7 +6,7 @@
 
 **An AI-assisted home-maintenance app: diagnose a fault, get a technical report, and book a verified technician.**
 
-Flutter · Dart · Arabic-first (RTL) · Material 3
+Flutter · Dart · Arabic + English (RTL/LTR, automatic) · Material 3
 
 *Graduation project - Informatics Engineering*
 
@@ -52,7 +52,7 @@ YalaFix turns that into one guided flow:
 This repository is the **client UI**, currently a working prototype with **mock data**.
 
 - Done: all screens and navigation above, shared design tokens, reusable widgets and animations.
-- Not yet connected: the diagnosis service, authentication, orders, real-time chat and notifications. Every integration point is marked with a `// TODO` and the mock data lives in [`lib/data.dart`](lib/data.dart).
+- Not yet connected: the diagnosis service, authentication, orders, real-time chat and notifications. Every integration point is marked with a `// TODO` and the mock data lives in [`lib/data/sample_data.dart`](lib/data/sample_data.dart).
 - Not yet designed: the "My requests" and "Account" tabs (placeholders).
 - Planned backend: Django REST API described with OpenAPI.
 
@@ -70,12 +70,30 @@ lib/
   theme.dart           colour tokens + ThemeData
   widgets.dart         shared widgets (buttons, fields, cards, avatar)
   animations.dart      entrance/press/route/dialog animations (reduce-motion aware)
-  data.dart            mock models and sample data
+  core/                locale controller, security helpers (validators, sanitizer, secure store, limiter)
+  data/                models + sample (mock) repository
+  l10n/                ARB files + generated AppLocalizations
   screens/             one file per screen or flow
 assets/images/         logo and onboarding illustrations
 assets/fonts/          Tajawal (SIL OFL)
 docs/screenshots/      UI design previews used in this README
 ```
+
+## Internationalization
+- The app follows the device language automatically (Arabic and English shipped; any other language falls back to English) and the user can override it in **Account → Language**; the choice is saved and restored before the first frame.
+- Direction (RTL/LTR) follows the locale; all geometry is directional (`EdgeInsetsDirectional`, `PositionedDirectional`, mirrored back icons).
+- Every user-facing string lives in `lib/l10n/app_en.arb` (template) and `app_ar.arb`, with ICU plurals (Arabic has all six CLDR forms). Read text only through `context.l10n.someKey`.
+- **Add a language:** copy `app_en.arb` to `app_xx.arb`, translate every value, add the language to the picker (`lib/screens/language_sheet.dart`), then run `flutter gen-l10n`. Tests fail if a key or placeholder is missing.
+- `lib/l10n/generated/` is committed. After editing an ARB file run `flutter gen-l10n` and commit the result.
+
+## Security
+- Secrets and tokens only go through `SecureStore` (Keychain / Android Keystore) - `lib/core/security/secure_store.dart`; never SharedPreferences or logs.
+- Password policy (8+ characters, letters and digits, no common passwords, not the e-mail name), e-mail normalisation, chat/name sanitising (control and bidi-override characters stripped), and a client-side attempt limiter for code entry. These are UX guards: **the backend must enforce the same rules and the real rate limit.**
+- Android: backup disabled, cleartext HTTP blocked, system CAs only, R8 shrinking on release. iOS: no ATS exceptions, privacy manifest included.
+- No analytics, ads or crash-reporting SDK; fonts are bundled (no runtime downloads).
+
+## Tests
+`flutter test` runs: widget tests (language selection, RTL/LTR, runtime switch, forgot-password flow), ARB parity and generated-code sync, locale controller, validators, sanitizer, attempt limiter, secure session store, plural forms, and **policy gates** that fail the build on hard-coded Arabic text, physical left/right geometry, `print`, or runtime font downloads.
 
 ## Getting started
 

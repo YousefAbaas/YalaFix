@@ -3,7 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
-import '../data.dart';
+import '../data/data.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'report_screen.dart' show ResultDialog;
@@ -18,43 +19,43 @@ class TechnicianProfileScreen extends StatelessWidget {
     await showAppDialog<void>(
       context,
       (c) => ResultDialog(
-        title: 'تم تأكيد طلبك بنجاح',
-        subtitle: 'سيتواصل الفني خلال الوقت المتوقع، وسنذكرك بتحديثات الطلب.',
+        title: context.l10n.orderConfirmedTitle,
+        subtitle: context.l10n.orderConfirmedBody,
         body: Container(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: AppColors.field,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             children: [
-              _row('الفني المعين', tech.name),
-              _row('رقم الطلب', orderNo),
-              _row('الوصول المتوقع', 'خلال 25 دقيقة'),
+              _row(context.l10n.assignedTechnician, tech.name),
+              _row(context.l10n.orderNumber, orderNo),
+              _row(
+                context.l10n.expectedArrival,
+                context.l10n.etaWithinMinutes(25),
+              ),
             ],
           ),
         ),
-        primaryLabel: 'حسناً',
+        primaryLabel: context.l10n.ok,
         onPrimary: () => Navigator.of(c).pop(),
-        secondaryLabel: 'تتبع حالة الطلب',
+        secondaryLabel: context.l10n.trackOrder,
         onSecondary: () {
           Navigator.of(c).pop();
-          showMsg(context, 'قريباً: تتبع حالة الطلب');
+          showMsg(context, context.l10n.comingSoonTrackOrder);
         },
       ),
     );
   }
 
   static Widget _row(String k, String v) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
+    padding: EdgeInsets.symmetric(vertical: 4),
     child: Row(
       children: [
-        Text(k, style: const TextStyle(fontSize: 12.5, color: AppColors.hint)),
-        const Spacer(),
-        Text(
-          v,
-          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
-        ),
+        Text(k, style: TextStyle(fontSize: 12.5, color: AppColors.hint)),
+        Spacer(),
+        Text(v, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
       ],
     ),
   );
@@ -68,28 +69,22 @@ class TechnicianProfileScreen extends StatelessWidget {
             if (icon != null) Icon(icon, size: 15, color: AppColors.orange),
             Text(
               top,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
             ),
           ],
         ),
-        const SizedBox(height: 2),
-        Text(
-          bottom,
-          style: const TextStyle(fontSize: 11, color: AppColors.hint),
-        ),
+        SizedBox(height: 2),
+        Text(bottom, style: TextStyle(fontSize: 11, color: AppColors.hint)),
       ],
     ),
   );
 
   Widget _heading(String t, {Widget? trailing}) => Padding(
-    padding: const EdgeInsets.only(bottom: 10),
+    padding: EdgeInsets.only(bottom: 10),
     child: Row(
       children: [
-        Text(
-          t,
-          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
-        ),
-        const Spacer(),
+        Text(t, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+        Spacer(),
         if (trailing != null) trailing,
       ],
     ),
@@ -101,51 +96,51 @@ class TechnicianProfileScreen extends StatelessWidget {
       InfoCard(
         child: Column(
           children: [
-            Hero(tag: 'tech-${tech.id}', child: const TechAvatar(size: 76)),
-            const SizedBox(height: 8),
+            Hero(tag: 'tech-${tech.id}', child: TechAvatar(size: 76)),
+            SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   tech.name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 17,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
                 ),
-                const SizedBox(width: 4),
-                const Icon(
+                SizedBox(width: 4),
+                Icon(
                   Icons.verified_rounded,
                   size: 18,
                   color: AppColors.primary,
                 ),
               ],
             ),
-            const SizedBox(height: 2),
+            SizedBox(height: 2),
             Text(
               tech.specialty,
-              style: const TextStyle(fontSize: 12.5, color: AppColors.hint),
+              style: TextStyle(fontSize: 12.5, color: AppColors.hint),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             if (tech.availableNow)
-              const Pill(
-                'متاح الآن',
+              Pill(
+                context.l10n.availableNow,
                 icon: Icons.check_circle_outline,
                 fg: AppColors.success,
                 bg: AppColors.okBg,
               ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             Row(
               children: [
                 _stat(
                   '${tech.rating}',
-                  '(${tech.reviews} تقييم)',
+                  context.l10n.reviewsParen(tech.reviews),
                   icon: Icons.star_rounded,
                 ),
                 Container(width: 1, height: 28, color: AppColors.line),
-                _stat('${tech.years}', 'سنوات الخبرة'),
+                _stat('${tech.years}', context.l10n.yearsOfExperience),
                 Container(width: 1, height: 28, color: AppColors.line),
-                _stat('${tech.km} كم', 'بعد عنك'),
+                _stat(
+                  context.l10n.distanceKm(tech.km),
+                  context.l10n.awayFromYou,
+                ),
               ],
             ),
           ],
@@ -155,9 +150,9 @@ class TechnicianProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _heading('نبذة والتخصصات'),
-            Text(tech.bio, style: const TextStyle(fontSize: 12.5, height: 1.6)),
-            const SizedBox(height: 10),
+            _heading(context.l10n.aboutAndSpecialties),
+            Text(tech.bio, style: TextStyle(fontSize: 12.5, height: 1.6)),
+            SizedBox(height: 10),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -178,14 +173,11 @@ class TechnicianProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _heading('الخدمات والأسعار التقديرية'),
+            _heading(context.l10n.servicesAndPrices),
             for (final s in tech.services)
               Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 12,
-                ),
+                margin: EdgeInsets.only(bottom: 8),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.line),
                   borderRadius: BorderRadius.circular(8),
@@ -193,14 +185,11 @@ class TechnicianProfileScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        s.title,
-                        style: const TextStyle(fontSize: 13),
-                      ),
+                      child: Text(s.title, style: TextStyle(fontSize: 13)),
                     ),
                     Text(
-                      s.price,
-                      style: const TextStyle(
+                      context.l10n.price(s.priceSar),
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 13,
                       ),
@@ -215,15 +204,16 @@ class TechnicianProfileScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _heading(
-            'آراء العملاء',
+            context.l10n.customerReviews,
             trailing: TextButton(
-              onPressed: () => showMsg(context, 'قريباً: كل التقييمات'),
-              child: const Text('عرض الكل', style: TextStyle(fontSize: 12)),
+              onPressed: () =>
+                  showMsg(context, context.l10n.comingSoonAllReviews),
+              child: Text(context.l10n.viewAll, style: TextStyle(fontSize: 12)),
             ),
           ),
           for (final r in tech.reviewList)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: EdgeInsets.only(bottom: 8),
               child: InfoCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,27 +222,24 @@ class TechnicianProfileScreen extends StatelessWidget {
                       children: [
                         Text(
                           r.author,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
                           ),
                         ),
-                        const Spacer(),
-                        const Icon(
+                        Spacer(),
+                        Icon(
                           Icons.star_rounded,
                           size: 15,
                           color: AppColors.orange,
                         ),
-                        Text(
-                          ' ${r.rating}',
-                          style: const TextStyle(fontSize: 12),
-                        ),
+                        Text(' ${r.rating}', style: TextStyle(fontSize: 12)),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4),
                     Text(
                       r.text,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.hint,
                         height: 1.5,
@@ -267,23 +254,23 @@ class TechnicianProfileScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FB),
+      backgroundColor: Color(0xFFF4F6FB),
       body: SafeArea(
         child: Column(
           children: [
-            const Align(
+            Align(
               alignment: AlignmentDirectional.centerStart,
               child: AppTopBar('', showBack: true),
             ),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                padding: EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
                 children: [
                   for (var i = 0; i < sections.length; i++)
                     FadeSlideIn(
                       index: i,
                       child: Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
+                        padding: EdgeInsets.only(bottom: 12),
                         child: sections[i],
                       ),
                     ),
@@ -291,8 +278,8 @@ class TechnicianProfileScreen extends StatelessWidget {
               ),
             ),
             Container(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-              decoration: const BoxDecoration(
+              padding: EdgeInsetsDirectional.fromSTEB(16, 10, 16, 12),
+              decoration: BoxDecoration(
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
@@ -307,20 +294,20 @@ class TechnicianProfileScreen extends StatelessWidget {
                   Expanded(
                     flex: 3,
                     child: PrimaryButton(
-                      'اطلب الفني الآن',
+                      context.l10n.orderTechNow,
                       onPressed: () => _order(context),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
-                        'رسوم المعاينة',
+                        context.l10n.inspectionFee,
                         style: TextStyle(fontSize: 11, color: AppColors.hint),
                       ),
                       Text(
-                        '75 ر.س',
+                        context.l10n.price(75),
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,

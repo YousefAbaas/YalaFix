@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../widgets.dart';
 import '../animations.dart';
+import '../l10n/l10n.dart';
+import '../widgets.dart';
 import 'main_shell.dart';
 
 class PermissionsScreen extends StatelessWidget {
@@ -25,12 +26,12 @@ class PermissionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
-      title: 'إنشاء حساب',
-      body: const Text(
-        'لضمان تجربة أفضل، يحتاج التطبيق إلى بعض الأذونات',
-        style: TextStyle(fontSize: 14),
+      title: context.l10n.createAccount,
+      body: Text(context.l10n.permissionsIntro, style: TextStyle(fontSize: 14)),
+      bottom: PrimaryButton(
+        context.l10n.createMyAccount,
+        onPressed: () => _finish(context),
       ),
-      bottom: PrimaryButton('إنشاء حسابي', onPressed: () => _finish(context)),
     );
   }
 }

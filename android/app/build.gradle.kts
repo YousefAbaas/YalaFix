@@ -34,7 +34,7 @@ android {
         applicationId = "com.yalafix.yalafix"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 23 // flutter_secure_storage requires API 23+
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -53,6 +53,12 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             // Local `flutter run --release` still works without a key (debug-signed);
             // the bundleRelease guard above blocks that for store uploads.
             signingConfig = if (hasReleaseKey) signingConfigs.getByName("release")

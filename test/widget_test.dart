@@ -1,28 +1,79 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:yalafix/data.dart';
-import 'package:yalafix/main.dart';
-import 'package:yalafix/widgets.dart';
+
+import 'helpers/pump_app.dart';
 
 void main() {
-  testWidgets('onboarding skips to the welcome screen', (tester) async {
-    await tester.pumpWidget(const YalaFixApp());
+  testWidgets('English device: onboarding is English and LTR', (tester) async {
+    await pumpApp(tester);
+    expect(find.text('Diagnose faults with AI'), findsOneWidget);
+    expect(directionOf(tester), TextDirection.ltr);
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create a new account'), findsOneWidget);
+    expect(find.text('Log in with email'), findsOneWidget);
+  });
+
+  testWidgets('saved Arabic choice wins over an English device and is RTL', (
+    tester,
+  ) async {
+    await pumpApp(tester, savedLanguage: 'ar');
+    expect(find.text('شخّص العطل بالذكاء الاصطناعي'), findsOneWidget);
+    expect(directionOf(tester), TextDirection.rtl);
+  });
+
+  testWidgets('unsupported device language falls back to English', (
+    tester,
+  ) async {
+    await pumpApp(tester, device: const [Locale('de', 'DE')]);
+    expect(find.text('Diagnose faults with AI'), findsOneWidget);
+  });
+
+  testWidgets('Arabic device language is followed automatically', (
+    tester,
+  ) async {
+    await pumpApp(tester, device: const [Locale('ar', 'SY')]);
+    expect(find.text('شخّص العطل بالذكاء الاصطناعي'), findsOneWidget);
+    expect(directionOf(tester), TextDirection.rtl);
+  });
+
+  testWidgets('switching language at runtime updates text and direction', (
+    tester,
+  ) async {
+    final controller = await pumpApp(tester);
+    expect(directionOf(tester), TextDirection.ltr);
+
+    await controller.setLocale(const Locale('ar'));
     await tester.pumpAndSettle();
     expect(find.text('شخّص العطل بالذكاء الاصطناعي'), findsOneWidget);
+    expect(directionOf(tester), TextDirection.rtl);
 
-    await tester.tap(find.text('تخطي'));
+    await controller.setLocale(null); // back to the device language
     await tester.pumpAndSettle();
-    expect(find.text('إنشاء حساب جديد'), findsOneWidget);
-    expect(find.text('تسجيل الدخول بالبريد الإلكتروني'), findsOneWidget);
+    expect(find.text('Diagnose faults with AI'), findsOneWidget);
   });
 
-  test('mock diagnosis classifies severity by keywords', () {
-    expect(mockDiagnose('الحنفية عم تنقّط').severity, Severity.simple);
-    expect(mockDiagnose('في تسريب مياه من الجدار').severity, Severity.complex);
-    expect(mockDiagnose('فيه شرار من القاطع').severity, Severity.danger);
-  });
+  testWidgets('forgot-password flow validates each step', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Log in with email'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pumpAndSettle();
 
-  test('email validation', () {
-    expect(isValidEmail('me@mail.com'), isTrue);
-    expect(isValidEmail('not-an-email'), isFalse);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Check your email address'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, 'me@mail.com');
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter the code'), findsWidgets);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter the 6-digit code'), findsOneWidget);
   });
 }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
-import '../data.dart';
+import '../data/data.dart';
+import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'tech_chat_screen.dart';
@@ -13,30 +14,29 @@ class MessagesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unread = kConversations.where((c) => c.unread).length;
+    final conversations = SampleData(context.l10n).conversations;
+    final unread = conversations.where((c) => c.unread).length;
     return Container(
-      color: const Color(0xFFF1F2F8),
+      color: Color(0xFFF1F2F8),
       child: SafeArea(
         child: Column(
           children: [
-            AppTopBar('المحادثات', badge: unread, showBack: showBack),
+            AppTopBar(
+              context.l10n.conversationsTitle,
+              badge: unread,
+              showBack: showBack,
+            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+              padding: EdgeInsetsDirectional.fromSTEB(16, 4, 16, 10),
               child: TextField(
                 decoration: InputDecoration(
-                  hintText: 'بحث...',
-                  hintStyle: const TextStyle(
-                    color: AppColors.hint,
-                    fontSize: 13,
-                  ),
-                  suffixIcon: const Icon(
-                    Icons.search_rounded,
-                    color: AppColors.hint,
-                  ),
+                  hintText: context.l10n.searchHint,
+                  hintStyle: TextStyle(color: AppColors.hint, fontSize: 13),
+                  suffixIcon: Icon(Icons.search_rounded, color: AppColors.hint),
                   filled: true,
-                  fillColor: const Color(0xFFE9ECF3),
+                  fillColor: Color(0xFFE9ECF3),
                   isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(
+                  contentPadding: EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 13,
                   ),
@@ -49,10 +49,10 @@ class MessagesScreen extends StatelessWidget {
             ),
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                itemCount: kConversations.length,
+                padding: EdgeInsetsDirectional.fromSTEB(12, 0, 12, 12),
+                itemCount: conversations.length,
                 itemBuilder: (_, i) {
-                  final c = kConversations[i];
+                  final c = conversations[i];
                   return FadeSlideIn(
                     index: i,
                     dy: 10,
@@ -61,38 +61,38 @@ class MessagesScreen extends StatelessWidget {
                           Navigator.of(context)
                               .push(appRoute(TechChatScreen(tech: c.tech))),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
+                        padding: EdgeInsets.symmetric(
                           vertical: 8,
                           horizontal: 4,
                         ),
                         child: Row(
                           children: [
                             TechAvatar(size: 52, online: c.tech.availableNow),
-                            const SizedBox(width: 12),
+                            SizedBox(width: 12),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     c.tech.name,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.w800,
                                       fontSize: 14.5,
                                     ),
                                   ),
-                                  const SizedBox(height: 3),
+                                  SizedBox(height: 3),
                                   Row(
                                     children: [
                                       if (c.unread) ...[
                                         Container(
                                           width: 8,
                                           height: 8,
-                                          decoration: const BoxDecoration(
+                                          decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             color: AppColors.primary,
                                           ),
                                         ),
-                                        const SizedBox(width: 6),
+                                        SizedBox(width: 6),
                                       ],
                                       Expanded(
                                         child: Text(
@@ -115,10 +115,10 @@ class MessagesScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            SizedBox(width: 8),
                             Text(
                               c.time,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 color: AppColors.hint,
                               ),
@@ -146,8 +146,8 @@ class NotificationsScreen extends StatefulWidget {
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
   // TODO: load from the notifications endpoint.
-  final _items = <(String, bool)>[
-    ('تم قبول طلبك #4567 وسيصلك الفني قريباً', false),
+  late final _items = <(String, bool)>[
+    (context.l10n.sampleNotification, false),
   ];
 
   int get _unread => _items.where((e) => !e.$2).length;
@@ -155,14 +155,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF1F2F8),
+      backgroundColor: Color(0xFFF1F2F8),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppTopBar('الإشعارات', badge: _unread),
+            AppTopBar(context.l10n.notificationsTitle, badge: _unread),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              padding: EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
               child: PressScale(
                 child: FilledButton.icon(
                   onPressed: _unread == 0
@@ -172,9 +172,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             _items[i] = (_items[i].$1, true);
                           }
                         }),
-                  icon: const Icon(Icons.done_rounded, size: 16),
-                  label: const Text(
-                    'قراءة الكل',
+                  icon: Icon(Icons.done_rounded, size: 16),
+                  label: Text(
+                    context.l10n.markAllRead,
                     style: TextStyle(fontSize: 12.5),
                   ),
                   style: FilledButton.styleFrom(
@@ -189,22 +189,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
             Expanded(
               child: _items.isEmpty
-                  ? const Center(
+                  ? Center(
                       child: Text(
-                        'لا توجد إشعارات',
+                        context.l10n.noNotifications,
                         style: TextStyle(color: AppColors.hint, fontSize: 15),
                       ),
                     )
                   : ListView(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: EdgeInsets.symmetric(horizontal: 16),
                       children: [
                         for (var i = 0; i < _items.length; i++)
                           FadeSlideIn(
                             index: i,
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-                              padding: const EdgeInsets.all(14),
-                              margin: const EdgeInsets.only(bottom: 8),
+                              duration: Duration(milliseconds: 300),
+                              padding: EdgeInsets.all(14),
+                              margin: EdgeInsets.only(bottom: 8),
                               decoration: BoxDecoration(
                                 color: _items[i].$2
                                     ? Colors.transparent
@@ -220,7 +220,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                         ? AppColors.hint
                                         : AppColors.primary,
                                   ),
-                                  const SizedBox(width: 10),
+                                  SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
                                       _items[i].$1,

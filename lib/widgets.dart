@@ -289,9 +289,6 @@ class AuthScaffold extends StatelessWidget {
 void showMsg(BuildContext context, String text) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
-bool isValidEmail(String v) =>
-    RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$').hasMatch(v.trim());
-
 /// Technician photo. Drop assets/images/technician.png to use a real picture.
 class TechAvatar extends StatelessWidget {
   final double size;
@@ -427,15 +424,12 @@ class AppTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+    padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 8, 4),
     child: Row(
       children: [
         if (showBack)
           IconButton(
-            icon: const Icon(
-              Icons.arrow_forward_rounded,
-              color: AppColors.navy,
-            ),
+            icon: Icon(Icons.adaptive.arrow_back, color: AppColors.navy),
             onPressed: () => Navigator.of(context).maybePop(),
           )
         else
