@@ -803,4 +803,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logout => 'تسجيل الخروج';
+
+  @override
+  String get errEmailNotVerified => 'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول';
+
+  @override
+  String get errAccountLocked => 'هذا الحساب مقفل حالياً. حاول مرة أخرى لاحقاً';
 }
