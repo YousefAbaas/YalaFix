@@ -88,7 +88,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               SizedBox(width: 8),
                               Text('قراءة الكل',
                                   style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: Colors.white)),
                             ],
@@ -145,7 +145,7 @@ class _NotificationTile extends StatelessWidget {
               children: [
                 Text(n.title,
                     style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                         color: AppColors.ink)),
                 const SizedBox(height: 4),
@@ -186,7 +186,7 @@ class _EmptyState extends StatelessWidget {
             ),
             SizedBox(height: 14),
             Text('لا توجد إشعارات حالياً',
-                style: TextStyle(fontSize: 15, color: AppColors.slate500)),
+                style: TextStyle(fontSize: 14, color: AppColors.slate500)),
           ],
         ),
       ),

@@ -39,33 +39,42 @@ class _LoginScreenState extends State<LoginScreen> {
     return AuthScaffold(
       title: 'تسجيل الدخول',
       body: Column(children: [
-        AppField(
-            label: 'البريد الإلكتروني',
-            hint: 'me@mail.com',
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            error: _emailErr),
-        AppField(
-            label: 'كلمة المرور',
-            hint: 'كلمة المرور',
-            controller: _pass,
-            obscure: true,
-            error: _passErr),
-        const SizedBox(height: 10),
-        PrimaryButton('تسجيل الدخول', onPressed: _submit),
-        const SizedBox(height: 14),
+        // Figma: fields sit 12pt further in than the buttons.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(children: [
+            AppField(
+                label: 'البريد الإلكتروني',
+                hint: 'me@mail.com',
+                controller: _email,
+                keyboardType: TextInputType.emailAddress,
+                fillColor: AppColors.blue100,
+                error: _emailErr),
+            AppField(
+                label: 'كلمة المرور',
+                hint: 'كلمة المرور',
+                controller: _pass,
+                obscure: true,
+                fillColor: AppColors.blue100,
+                error: _passErr),
+          ]),
+        ),
+        const SizedBox(height: 20),
+        // Figma places the link above the login button.
         TextButton(
           onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                   builder: (_) => const ForgotPasswordFlow())),
           child: const Text('هل نسيت كلمة المرور؟',
               style: TextStyle(
-                  color: AppColors.navy,
+                  color: Color(0xC41E3C7E), // blue/700 @ 77%
                   fontWeight: FontWeight.w700,
-                  fontSize: 15,
+                  fontSize: 16,
+                  height: 26 / 16,
                   decoration: TextDecoration.underline,
-                  decorationColor: AppColors.navy)),
+                  decorationColor: Color(0xC41E3C7E))),
         ),
+        PrimaryButton('تسجيل الدخول', onPressed: _submit),
       ]),
       bottom: Column(children: [
         SecondaryButton(

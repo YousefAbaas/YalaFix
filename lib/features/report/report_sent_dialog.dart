@@ -52,7 +52,7 @@ class _ReportSentDialog extends StatelessWidget {
               child: Text('تم إرسال التقرير بنجاح',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink)),
             ),
@@ -82,12 +82,12 @@ class _ReportSentDialog extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(8)),
                     ),
                     icon: const Icon(Icons.chat_outlined, size: 18),
                     label: const Text('انتقل للمحادثة',
                         style:
-                            TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                            TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
@@ -127,7 +127,7 @@ class _TechnicianSummary extends StatelessWidget {
                       Expanded(
                         child: Text(technician.name,
                             style: const TextStyle(
-                                fontSize: 17,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.ink)),
                       ),
@@ -138,7 +138,7 @@ class _TechnicianSummary extends StatelessWidget {
                   Text(
                       'التقرير #$reportId • الوصول خلال ${technician.etaMinutes} دقيقة',
                       style: const TextStyle(
-                          fontSize: 12.5, color: AppColors.slate600)),
+                          fontSize: 12, color: AppColors.slate600)),
                 ],
               ),
             ),
@@ -161,7 +161,7 @@ class _SentBadge extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
           child: Text('تم الإرسال',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF166534))),
+              style: TextStyle(fontSize: 12, color: Color(0xFF166534))),
         ),
       );
 }

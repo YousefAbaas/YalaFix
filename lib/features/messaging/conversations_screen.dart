@@ -189,7 +189,7 @@ class CountBadge extends StatelessWidget {
                 child: Center(
                   child: Text('$count',
                       style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: Colors.white)),
                 ),
@@ -209,10 +209,10 @@ class _SearchField extends StatelessWidget {
     return TextField(
       controller: controller,
       onChanged: onChanged,
-      style: const TextStyle(fontSize: 15),
+      style: const TextStyle(fontSize: 14),
       decoration: InputDecoration(
         hintText: 'بحث...',
-        hintStyle: const TextStyle(fontSize: 15, color: AppColors.slate500),
+        hintStyle: const TextStyle(fontSize: 14, color: AppColors.slate500),
         prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.ink),
         filled: true,
         fillColor: AppColors.slate100,
@@ -278,7 +278,7 @@ class _ConversationTile extends StatelessWidget {
                 children: [
                   Text(c.name,
                       style: const TextStyle(
-                          fontSize: 17,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink)),
                   const SizedBox(height: 2),
@@ -287,7 +287,7 @@ class _ConversationTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 14,
                         fontWeight: c.unread ? FontWeight.w800 : FontWeight.w500,
                         color: c.unread ? AppColors.ink : AppColors.slate600),
                     child: Text(c.lastMessage),
@@ -302,7 +302,7 @@ class _ConversationTile extends StatelessWidget {
                 AnimatedDefaultTextStyle(
                   duration: Motion.base,
                   style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: c.unread ? AppColors.primary : AppColors.slate500),
                   child: Text(c.time),
@@ -333,6 +333,6 @@ class _NoResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Center(
         child: Text('لا توجد محادثات مطابقة',
-            style: TextStyle(fontSize: 15, color: AppColors.slate500)),
+            style: TextStyle(fontSize: 14, color: AppColors.slate500)),
       );
 }

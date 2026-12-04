@@ -3,8 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'motion/page_transitions.dart';
 
 class AppColors {
-  static const primary = Color(0xFF234A9C);
-  static const navy = Color(0xFF1B2F6B);
+  // Design tokens read from Figma variables (action/primary, blue/*).
+  static const primary = Color(0xFF254A9B); // action/primary (blue/600)
+  static const primaryHover = Color(0xFF1E3C7E); // action/primary-hover (blue/700)
+  static const navy = Color(0xFF183065); // blue/800 (titles)
+  static const blue100 = Color(0xFFDFE5F1); // input fill on login
+  static const actionSubtle = Color(0xFFF1F3F8); // action/primary-subtle
   static const field = Color(0xFFF1F2F8);
   static const teal = Color(0xFF14B8A6);
   static const orange = Color(0xFFF39C12);
@@ -52,7 +56,7 @@ ThemeData buildTheme() {
     scaffoldBackgroundColor: Colors.white,
   );
   return base.copyWith(
-    textTheme: GoogleFonts.tajawalTextTheme(base.textTheme),
+    textTheme: GoogleFonts.almaraiTextTheme(base.textTheme),
     pageTransitionsTheme: appPageTransitionsTheme,
   );
 }

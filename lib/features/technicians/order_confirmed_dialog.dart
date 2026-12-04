@@ -55,7 +55,7 @@ class _OrderConfirmedDialog extends StatelessWidget {
               child: Text('تم تأكيد طلبك بنجاح',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink)),
             ),
@@ -89,7 +89,7 @@ class _OrderConfirmedDialog extends StatelessWidget {
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
+                              borderRadius: BorderRadius.circular(8)),
                         ),
                         child: const Text('حسناً',
                             style: TextStyle(
@@ -107,7 +107,7 @@ class _OrderConfirmedDialog extends StatelessWidget {
                           foregroundColor: AppColors.navy,
                           side: const BorderSide(color: Color(0xFFD9DDE8)),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
+                              borderRadius: BorderRadius.circular(8)),
                         ),
                         child: const Text('تتبع حالة الطلب',
                             style: TextStyle(
@@ -159,21 +159,21 @@ class _Summary extends StatelessWidget {
                 'الفني المعيّن',
                 Text(name,
                     style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 14,
                         fontWeight: FontWeight.w800,
                         color: AppColors.ink))),
             row(
                 'رقم الطلب',
                 Text('#$orderId',
                     style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.navy))),
             row(
                 'الوصول المتوقع',
                 Text('خلال $etaMinutes دقيقة',
                     style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: Color(0xFF15803D)))),
           ],

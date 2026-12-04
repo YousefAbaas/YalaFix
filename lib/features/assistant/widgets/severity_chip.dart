@@ -4,7 +4,8 @@ import '../../../motion/motion.dart';
 import '../assistant_models.dart';
 import 'severity_style.dart';
 
-/// "تقييم الخطورة: <pill>" row shown above the advice card.
+/// "تقييم الخطورة: <pill>" row above the advice card.
+/// Figma: 13x7 padding, 8pt gaps, 12pt bold text, 20pt icon disc.
 class SeverityChip extends StatelessWidget {
   final Advice advice;
   const SeverityChip(this.advice, {super.key});
@@ -17,11 +18,11 @@ class SeverityChip extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: st.chipBg,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(9999),
           border: Border.all(color: st.chipBorder),
         ),
         child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 14, 6),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -38,9 +39,9 @@ class SeverityChip extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: Icon(st.chipIcon, size: 13, color: Colors.white),
+                    width: 20,
+                    height: 20,
+                    child: Icon(st.chipIcon, size: 14, color: Colors.white),
                   ),
                 ),
               ),
@@ -48,8 +49,10 @@ class SeverityChip extends StatelessWidget {
               Text(
                 'تقييم الخطورة:',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 12,
+                  height: 16 / 12,
                   fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
                   color: st.chipLabel,
                 ),
               ),
@@ -61,14 +64,13 @@ class SeverityChip extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     child: Text(
                       advice.assessment,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 12,
+                        height: 16 / 12,
                         fontWeight: FontWeight.w700,
                         color: st.pillText,
                       ),

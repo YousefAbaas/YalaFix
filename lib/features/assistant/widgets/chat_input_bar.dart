@@ -20,20 +20,23 @@ class ChatInputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: Colors.white,
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Color(0xE6FFFFFF), // white @ 90%
+        border: Border(top: BorderSide(color: Color(0xE6E2E8F0))),
+      ),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+          padding: const EdgeInsets.fromLTRB(14, 15, 14, 14),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: AppColors.slate100,
-              borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: const Color(0xFFDBE1E8)),
+              borderRadius: BorderRadius.circular(9999),
+              border: Border.all(color: const Color(0xE6E2E8F0)),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
               child: Row(
                 children: [
                   const SizedBox(width: 8),
@@ -58,10 +61,7 @@ class ChatInputBar extends StatelessWidget {
                       ),
                       decoration: InputDecoration(
                         hintText: hint,
-                        hintStyle: const TextStyle(
-                          fontSize: 14,
-                          color: AppColors.slate400,
-                        ),
+                        hintStyle: const TextStyle(fontSize: 12, color: AppColors.slate400),
                         border: InputBorder.none,
                         isCollapsed: true,
                         contentPadding: const EdgeInsets.symmetric(
@@ -118,6 +118,6 @@ class _IconAction extends StatelessWidget {
     visualDensity: VisualDensity.compact,
     padding: const EdgeInsets.all(6),
     constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-    icon: Icon(icon, size: 22, color: AppColors.slate500),
+    icon: Icon(icon, size: 20, color: AppColors.slate500),
   );
 }

@@ -54,9 +54,9 @@ class SeverityStyle {
 
   static const _moderate = SeverityStyle(
     chipBg: AppColors.amberBg,
-    chipBorder: Color(0xFFFDE68A),
-    pillBg: AppColors.amberPill,
-    pillText: AppColors.sandText,
+    chipBorder: Color(0xCCFCD34D),
+    pillBg: Color(0xCCFEF3C7),
+    pillText: Color(0xFFB45309),
     chipIconBg: AppColors.amber,
     chipLabel: Color(0xFF78350F),
     chipIcon: Icons.warning_amber_rounded,
@@ -64,10 +64,10 @@ class SeverityStyle {
     cardIconFg: Color(0xFFD97706),
     cardIcon: Icons.warning_amber_rounded,
     badgeBg: AppColors.amberBg,
-    badgeBorder: Color(0xFFFDE68A),
+    badgeBorder: Color(0xCCFDE68A),
     badgeText: Color(0xFFB45309),
-    warnBg: Color(0xFFCFE2D7),
-    warnBorder: Color(0xFFEAF1F2),
+    warnBg: Color(0xCCFFFBEB),
+    warnBorder: Color(0xCCF1F5F9),
     warnText: AppColors.sandText,
     warnIcon: Color(0xFFD97706),
   );

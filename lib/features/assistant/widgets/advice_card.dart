@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../motion/fade_slide_in.dart';
 import '../../../theme.dart';
@@ -8,6 +9,7 @@ import 'severity_style.dart';
 const _arabicIndic = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
 /// Teal card with the assistant's title, numbered steps and a warning/footnote.
+/// Figma: 17pt padding, 14pt gaps, 16pt radius with a 2pt top-end corner.
 class AdviceCard extends StatelessWidget {
   final Advice advice;
   const AdviceCard(this.advice, {super.key});
@@ -18,42 +20,29 @@ class AdviceCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.assistantTeal,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.tealBorder),
+        borderRadius: const BorderRadiusDirectional.only(
+          topStart: Radius.circular(16),
+          topEnd: Radius.circular(2),
+          bottomStart: Radius.circular(16),
+          bottomEnd: Radius.circular(16),
+        ),
+        border: Border.all(color: const Color(0xCCE2E8F0)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x14000000),
-            blurRadius: 12,
-            offset: Offset(0, 4),
+            color: Color(0x0D000000),
+            blurRadius: 30,
+            spreadRadius: -4,
+            offset: Offset(0, 8),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        padding: const EdgeInsets.all(17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                _IconBox(
-                  bg: st.cardIconBg,
-                  fg: st.cardIconFg,
-                  icon: st.cardIcon,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    advice.title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const _Rule(),
+            _Header(title: advice.title, style: st),
+            const SizedBox(height: 14),
             for (var i = 0; i < advice.steps.length; i++) ...[
               FadeSlideIn(
                 delay: Duration(milliseconds: 280 + 110 * i),
@@ -68,25 +57,19 @@ class AdviceCard extends StatelessWidget {
               _WarningBox(text: advice.warning!, style: st),
             ],
             if (advice.footnote != null) ...[
-              const SizedBox(height: 12),
-              const _Rule(vertical: 0),
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
+              const _Rule(),
+              const SizedBox(height: 11),
               Row(
                 children: [
-                  const Icon(
-                    Icons.info_rounded,
-                    size: 16,
-                    color: AppColors.amber,
-                  ),
+                  const Icon(Icons.info_rounded,
+                      size: 16, color: AppColors.amber),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       advice.footnote!,
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 13.5,
-                        height: 1.5,
-                      ),
+                          color: Colors.white, fontSize: 12, height: 19.5 / 12),
                     ),
                   ),
                 ],
@@ -99,34 +82,56 @@ class AdviceCard extends StatelessWidget {
   }
 }
 
-class _IconBox extends StatelessWidget {
-  final Color bg, fg;
-  final IconData icon;
-  const _IconBox({required this.bg, required this.fg, required this.icon});
+class _Header extends StatelessWidget {
+  final String title;
+  final SeverityStyle style;
+  const _Header({required this.title, required this.style});
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: bg,
-      borderRadius: BorderRadius.circular(10),
-    ),
-    child: SizedBox(
-      width: 28,
-      height: 28,
-      child: Icon(icon, size: 18, color: fg),
-    ),
-  );
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: style.cardIconBg,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: SizedBox(
+                width: 28,
+                height: 28,
+                child: Icon(style.cardIcon, size: 16, color: style.cardIconFg),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  height: 20 / 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 11),
+        const _Rule(),
+      ],
+    );
+  }
 }
 
 class _Rule extends StatelessWidget {
-  final double vertical;
-  const _Rule({this.vertical = 12});
+  const _Rule();
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(vertical: vertical),
-    child: Container(height: 1, color: AppColors.slate100),
-  );
+  Widget build(BuildContext context) =>
+      Container(height: 1, color: AppColors.slate100);
 }
 
 class _StepRow extends StatelessWidget {
@@ -144,22 +149,26 @@ class _StepRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: style.badgeBg,
-            shape: BoxShape.circle,
-            border: Border.all(color: style.badgeBorder),
-          ),
-          child: SizedBox(
-            width: 24,
-            height: 24,
-            child: Center(
-              child: Text(
-                _arabicIndic[index % _arabicIndic.length],
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: style.badgeText,
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: style.badgeBg,
+              shape: BoxShape.circle,
+              border: Border.all(color: style.badgeBorder),
+            ),
+            child: SizedBox(
+              width: 24,
+              height: 24,
+              child: Center(
+                child: Text(
+                  _arabicIndic[index % _arabicIndic.length],
+                  style: GoogleFonts.cairo(
+                    fontSize: 12,
+                    height: 16 / 12,
+                    fontWeight: FontWeight.w700,
+                    color: style.badgeText,
+                  ),
                 ),
               ),
             ),
@@ -171,13 +180,13 @@ class _StepRow extends StatelessWidget {
             TextSpan(
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 14,
-                height: 1.6,
+                fontSize: 12,
+                height: 19.5 / 12,
               ),
               children: [
                 TextSpan(
                   text: step.lead,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 TextSpan(text: ' ${step.body}'),
               ],
@@ -203,26 +212,22 @@ class _WarningBox extends StatelessWidget {
         border: Border.all(color: style.warnBorder),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.all(11),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Icon(
-                Icons.warning_rounded,
-                size: 15,
-                color: style.warnIcon,
-              ),
+              padding: const EdgeInsets.only(top: 2),
+              child: Icon(Icons.warning_rounded, size: 16, color: style.warnIcon),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 text,
                 style: TextStyle(
-                  fontSize: 13,
-                  height: 1.55,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  height: 17.88 / 11,
+                  fontWeight: FontWeight.w700,
                   color: style.warnText,
                 ),
               ),

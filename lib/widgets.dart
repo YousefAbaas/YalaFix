@@ -25,11 +25,11 @@ class BrandWatermark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width * 0.86;
+    final width = MediaQuery.sizeOf(context).width * 0.985;
     return IgnorePointer(
       child: ExcludeSemantics(
         child: Align(
-          alignment: const Alignment(0, 0.16),
+          alignment: const Alignment(0, 0.06),
           child: TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0, end: 0.08),
             duration: Motion.reduced(context) ? Duration.zero : Motion.slow * 2,
@@ -83,7 +83,7 @@ class PrimaryButton extends StatelessWidget {
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.primary,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(8)),
             ),
             // Cross-fades when the label changes (e.g. "التالي" -> "ابدأ الآن").
             child: AnimatedSwitcher(
@@ -91,7 +91,7 @@ class PrimaryButton extends StatelessWidget {
               child: Text(label,
                   key: ValueKey(label),
                   style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w600)),
+                      fontSize: 16, fontWeight: FontWeight.w700, height: 26 / 16)),
             ),
           ),
         ),
@@ -109,21 +109,21 @@ class SecondaryButton extends StatelessWidget {
         enabled: onPressed != null,
         child: SizedBox(
           width: double.infinity,
-          height: 46,
+          height: 50,
           child: OutlinedButton(
             onPressed: onPressed,
             style: OutlinedButton.styleFrom(
-              backgroundColor: AppColors.field,
-              foregroundColor: AppColors.navy,
+              backgroundColor: AppColors.actionSubtle,
+              foregroundColor: AppColors.primaryHover,
               side: const BorderSide(color: AppColors.primary),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(8)),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              if (icon != null) ...[icon!, const SizedBox(width: 8)],
+              if (icon != null) ...[icon!, const SizedBox(width: 10)],
               Text(label,
                   style: const TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w600)),
+                      fontSize: 16, fontWeight: FontWeight.w700, height: 26 / 16)),
             ]),
           ),
         ),
@@ -139,6 +139,7 @@ class AppField extends StatefulWidget {
   final bool obscure;
   final String? error;
   final TextInputType? keyboardType;
+  final Color fillColor;
   const AppField({
     super.key,
     required this.label,
@@ -147,6 +148,7 @@ class AppField extends StatefulWidget {
     this.obscure = false,
     this.error,
     this.keyboardType,
+    this.fillColor = AppColors.field,
   });
 
   @override
@@ -160,7 +162,7 @@ class _AppFieldState extends State<AppField> {
   Widget build(BuildContext context) {
     final error = widget.error;
     OutlineInputBorder border(BorderSide side) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: side,
         );
     final idle = border(error == null
@@ -177,8 +179,9 @@ class _AppFieldState extends State<AppField> {
             style: const TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w700,
-                fontSize: 15)),
-        const SizedBox(height: 8),
+                fontSize: 14,
+                height: 24 / 14)),
+        const SizedBox(height: 4),
         Shake(
           trigger: error,
           child: TextField(
@@ -188,12 +191,15 @@ class _AppFieldState extends State<AppField> {
             style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: const TextStyle(color: AppColors.hint, fontSize: 13),
+              hintStyle: const TextStyle(
+                  color: AppColors.slate500,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700),
               filled: true,
-              fillColor: error == null ? AppColors.field : AppColors.errorBg,
+              fillColor: error == null ? widget.fillColor : AppColors.errorBg,
               isDense: true,
               contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               border: idle,
               enabledBorder: idle,
               focusedBorder: focused,
@@ -307,16 +313,22 @@ class AuthScaffold extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(children: [
-                const SizedBox(height: 24),
-                const FadeSlideIn(dy: 0.2, child: AppLogo()),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
+                const FadeSlideIn(
+                  dy: 0.2,
+                  // Figma: 133pt logo slot holding a 131x109 logo.
+                  child: SizedBox(
+                      height: 133, child: Center(child: AppLogo(height: 109))),
+                ),
+                const SizedBox(height: 16),
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 80),
                   child: Text(title,
                       style: const TextStyle(
                           color: AppColors.navy,
                           fontWeight: FontWeight.w700,
-                          fontSize: 26)),
+                          fontSize: 24,
+                          height: 38 / 24)),
                 ),
                 const SizedBox(height: 28),
                 Expanded(

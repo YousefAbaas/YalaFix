@@ -111,7 +111,7 @@ class _HeaderCard extends StatelessWidget {
               const SizedBox(height: 2),
               Text('${t.title} معتمد',
                   style: const TextStyle(
-                      fontSize: 15, color: AppColors.slate600)),
+                      fontSize: 14, color: AppColors.slate600)),
               const SizedBox(height: 8),
               AvailabilityBadge(t.availability),
               const Padding(
@@ -173,7 +173,7 @@ class _Stat extends StatelessWidget {
           value,
           const SizedBox(height: 2),
           Text(label,
-              style: const TextStyle(fontSize: 13, color: AppColors.slate600)),
+              style: const TextStyle(fontSize: 12, color: AppColors.slate600)),
         ],
       );
 }
@@ -226,7 +226,7 @@ class _SeeAll extends StatelessWidget {
             children: [
               Text('عرض الكل',
                   style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primary)),
               SizedBox(width: 2),
@@ -254,7 +254,7 @@ class _About extends StatelessWidget {
             children: [
               Text(t.bio,
                   style: const TextStyle(
-                      fontSize: 15, height: 1.65, color: AppColors.slate600)),
+                      fontSize: 14, height: 1.65, color: AppColors.slate600)),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
@@ -271,7 +271,7 @@ class _About extends StatelessWidget {
                             horizontal: 14, vertical: 6),
                         child: Text(s,
                             style: const TextStyle(
-                                fontSize: 13, color: AppColors.navy)),
+                                fontSize: 12, color: AppColors.navy)),
                       ),
                     ),
                 ],
@@ -309,14 +309,14 @@ class _Services extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(services[i].description,
                               style: const TextStyle(
-                                  fontSize: 13, color: AppColors.slate600)),
+                                  fontSize: 12, color: AppColors.slate600)),
                         ],
                       ),
                     ),
                     const SizedBox(width: 10),
                     Text('${services[i].price} ر.س',
                         style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: AppColors.navy)),
                   ],
@@ -350,7 +350,7 @@ class _Reviews extends StatelessWidget {
                           Expanded(
                             child: Text(r.author,
                                 style: const TextStyle(
-                                    fontSize: 17,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.ink)),
                           ),
@@ -420,11 +420,11 @@ class _OrderBar extends StatelessWidget {
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
+                            borderRadius: BorderRadius.circular(8)),
                       ),
                       child: const Text('اطلب الفني الآن',
                           style: TextStyle(
-                              fontSize: 17, fontWeight: FontWeight.w600)),
+                              fontSize: 16, fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ),

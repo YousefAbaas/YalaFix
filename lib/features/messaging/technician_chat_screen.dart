@@ -169,7 +169,7 @@ class _Bubble extends StatelessWidget {
                       ? _FileContent(title: m.fileTitle!, info: m.fileInfo!)
                       : Text(m.text!,
                           style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 14,
                               height: 1.6,
                               color: m.mine ? Colors.white : AppColors.ink)),
                 ),
@@ -217,7 +217,7 @@ class _FileContent extends StatelessWidget {
             children: [
               Text(title,
                   style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: Colors.white)),
               Text(info,

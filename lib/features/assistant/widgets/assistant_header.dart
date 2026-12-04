@@ -31,8 +31,11 @@ class AssistantHeader extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border.fromBorderSide(BorderSide(color: AppColors.tealBorder)),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        border: Border.fromBorderSide(BorderSide(color: Color(0x750E7C86))),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(5),
+          bottom: Radius.circular(17),
+        ),
       ),
       child: SafeArea(
         bottom: false,
@@ -76,7 +79,7 @@ class _Titles extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-              fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink),
+              fontSize: 16, height: 1.5, fontWeight: FontWeight.w700, color: Colors.black),
         ),
         const SizedBox(height: 3),
         Row(
@@ -85,7 +88,7 @@ class _Titles extends StatelessWidget {
             const _PresenceDot(),
             const SizedBox(width: 8),
             Text(status,
-                style: const TextStyle(fontSize: 14, color: AppColors.ink)),
+                style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black)),
           ],
         ),
       ],

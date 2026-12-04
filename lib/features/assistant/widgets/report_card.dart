@@ -4,6 +4,7 @@ import '../../../theme.dart';
 import '../assistant_models.dart';
 
 /// White card announcing the generated technical report.
+/// Figma: 20pt radius, #ECEEEE border, 17pt padding, 16pt gap.
 class ReportCard extends StatelessWidget {
   final ReportItem report;
   final VoidCallback onOpen;
@@ -14,23 +15,22 @@ class ReportCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFECEEEE)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x0F000000),
-            blurRadius: 8,
-            offset: Offset(0, 2),
+            color: Color(0x0D000000),
+            blurRadius: 1,
+            offset: Offset(0, 1),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(17),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const DecoratedBox(
                   decoration: BoxDecoration(
@@ -42,7 +42,7 @@ class ReportCard extends StatelessWidget {
                     height: 48,
                     child: Icon(
                       Icons.picture_as_pdf_outlined,
-                      size: 24,
+                      size: 20,
                       color: Color(0xFF0B4F57),
                     ),
                   ),
@@ -58,9 +58,10 @@ class ReportCard extends StatelessWidget {
                             child: Text(
                               report.title,
                               style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.ink,
+                                fontSize: 16,
+                                height: 24 / 16,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF191C1C),
                               ),
                             ),
                           ),
@@ -68,15 +69,13 @@ class ReportCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 4),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: Text(
-                          '${report.fileName} • ${report.fileSize}',
-                          textDirection: TextDirection.ltr,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: AppColors.slate600,
-                          ),
+                      Text(
+                        '${report.fileName} • ${report.fileSize}',
+                        textDirection: TextDirection.ltr,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          height: 16 / 12,
+                          color: Color(0xFF3F4849),
                         ),
                       ),
                     ],
@@ -84,7 +83,7 @@ class ReportCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             SizedBox(
               height: 44,
               child: FilledButton(
@@ -92,12 +91,12 @@ class ReportCard extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                 ),
                 child: const Text(
                   'عرض التفاصيل',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 14, height: 20 / 14),
                 ),
               ),
             ),
@@ -113,16 +112,16 @@ class _ReadyBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
-      color: Color(0xFFDCFCE7),
-      borderRadius: BorderRadius.all(Radius.circular(12)),
-    ),
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      child: Text(
-        'جاهز',
-        style: TextStyle(fontSize: 12, color: Color(0xFF166534)),
-      ),
-    ),
-  );
+        decoration: BoxDecoration(
+          color: Color(0xFFDCFCE7),
+          borderRadius: BorderRadius.all(Radius.circular(9999)),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: Text(
+            'جاهز',
+            style: TextStyle(fontSize: 11, height: 16 / 11, color: Color(0xFF14532D)),
+          ),
+        ),
+      );
 }

@@ -46,7 +46,7 @@ class _NearestTechniciansSheetState extends State<NearestTechniciansSheet> {
                         Text(
                           'أقرب الفنيين المقترحين',
                           style: TextStyle(
-                            fontSize: 19,
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: AppColors.ink,
                           ),
@@ -55,7 +55,7 @@ class _NearestTechniciansSheetState extends State<NearestTechniciansSheet> {
                         Text(
                           'اختيار الذكاء الاصطناعي بناءً على تخصص سباكة التسريبات وقرب الموقع',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 12,
                             height: 1.5,
                             color: AppColors.slate600,
                           ),
@@ -114,14 +114,14 @@ class _NearestTechniciansSheetState extends State<NearestTechniciansSheet> {
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
                   icon: const Icon(Icons.send_outlined, size: 20),
                   label: Text(
                     'إرسال التقرير الى ${selected.name}',
                     style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -157,7 +157,7 @@ class _AttachNotice extends StatelessWidget {
           Text(
             'سيتم إرفاق التقرير الفني تلقائياً',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppColors.primary,
             ),
@@ -218,7 +218,7 @@ class _TechnicianTile extends StatelessWidget {
                                   child: Text(
                                     t.name,
                                     style: const TextStyle(
-                                      fontSize: 17,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                       color: AppColors.ink,
                                     ),
@@ -230,7 +230,7 @@ class _TechnicianTile extends StatelessWidget {
                             Text(
                               t.specialty,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 12,
                                 color: AppColors.slate600,
                               ),
                             ),
@@ -263,7 +263,7 @@ class _TechnicianTile extends StatelessWidget {
                         Text(
                           'عرض تفاصيل الملف الشخصي',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
                           ),
@@ -287,7 +287,7 @@ class _Meta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const style = TextStyle(fontSize: 13, color: AppColors.slate600);
+    const style = TextStyle(fontSize: 12, color: AppColors.slate600);
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 14,
@@ -331,7 +331,7 @@ class _BestBadge extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
       child: Text(
         'الأنسب',
-        style: TextStyle(fontSize: 13, color: Color(0xFF166534)),
+        style: TextStyle(fontSize: 12, color: Color(0xFF166534)),
       ),
     ),
   );

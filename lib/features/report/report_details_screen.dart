@@ -44,7 +44,7 @@ class ReportDetailsScreen extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
                   child: const Text(
@@ -136,7 +136,7 @@ class _SectionTitle extends StatelessWidget {
         child: Text(
           text,
           style: const TextStyle(
-            fontSize: 17,
+            fontSize: 16,
             fontWeight: FontWeight.w800,
             color: AppColors.ink,
           ),
@@ -171,7 +171,7 @@ class _SandNotice extends StatelessWidget {
             child: Text(
               text,
               style: const TextStyle(
-                fontSize: 13.5,
+                fontSize: 14,
                 height: 1.5,
                 color: AppColors.sandText,
               ),
@@ -213,7 +213,7 @@ class _SummaryCard extends StatelessWidget {
                 child: Text(
                   'تقرير فحص تسريب مياه',
                   style: TextStyle(
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
                   ),
@@ -233,7 +233,7 @@ class _SummaryCard extends StatelessWidget {
           const Text(
             'وصف البلاغ',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.primary,
             ),
@@ -242,7 +242,7 @@ class _SummaryCard extends StatelessWidget {
           const Text(
             'تنقيط مستمر من الحنفية مع وجود تسريب قوي ظاهر من داخل الجدار.',
             style: TextStyle(
-              fontSize: 15,
+              fontSize: 14,
               height: 1.6,
               color: AppColors.slate600,
             ),
@@ -294,7 +294,7 @@ class _DiagnosisCard extends StatelessWidget {
                     child: Text(
                       p,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 14,
                         height: 1.6,
                         color: AppColors.slate600,
                       ),
@@ -364,7 +364,7 @@ class _SafetyCard extends StatelessWidget {
                         Text(
                           _steps[i].$1,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: AppColors.ink,
                           ),
@@ -414,7 +414,7 @@ class _RequirementsCard extends StatelessWidget {
           Text(
             'المعدات المتوقعة',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.slate600,
             ),
@@ -450,7 +450,7 @@ class _KeyValue extends StatelessWidget {
       Text(
         label,
         style: const TextStyle(
-          fontSize: 13,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           color: AppColors.slate600,
         ),
