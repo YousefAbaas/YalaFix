@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/account/account_screen.dart';
 import '../features/messaging/app_bottom_nav.dart';
 import '../features/messaging/conversations_screen.dart';
 import '../features/orders/orders_screen.dart';
@@ -24,7 +25,7 @@ class _MainShellState extends State<MainShell> {
         0 => HomeScreen(userName: widget.userName),
         2 => ConversationsScreen(onBack: () => setState(() => _index = 0)),
         1 => const OrdersScreen(),
-        _ => const _TabPlaceholder('حسابي'),
+        _ => const AccountScreen(),
       };
 
   @override
@@ -55,18 +56,4 @@ class _MainShellState extends State<MainShell> {
       ),
     );
   }
-}
-
-/// Stand-in for tabs that have no design yet.
-class _TabPlaceholder extends StatelessWidget {
-  final String title;
-  const _TabPlaceholder(this.title);
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-        child: Center(
-          child: Text('$title — قريباً',
-              style: const TextStyle(fontSize: 16, color: AppColors.hint)),
-        ),
-      );
 }

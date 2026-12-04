@@ -16,7 +16,7 @@ const kMainDestinations = [
   NavDestination('الرئيسية', Icons.home_outlined),
   NavDestination('طلباتي', Icons.receipt_long_outlined),
   NavDestination('الرسائل', Icons.mail_outline_rounded),
-  NavDestination('حسابي', Icons.person_outline_rounded),
+  NavDestination('حسابي', Icons.account_circle_outlined),
 ];
 
 /// Bottom bar from the Figma "bar" component: #DFE5F1 sheet with 16pt top
