@@ -823,6 +823,9 @@ abstract class AppLocalizations {
   /// Orders tab.
   String get sampleOrderGasLeak;
 
+  /// Shown when the phone dialer cannot open for the civil defence emergency number.
+  String civilDefenseDialFailed(String number);
+
   /// App
   String get homeSubtitle;
 

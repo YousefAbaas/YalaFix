@@ -910,4 +910,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewWarrantyDocument => 'عرض وثيقة الضمان';
+
+  @override
+  String civilDefenseDialFailed(String number) {
+    return 'تعذّر إجراء الاتصال. يرجى الاتصال بالرقم ${number} يدوياً';
+  }
 }

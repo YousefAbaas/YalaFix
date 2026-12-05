@@ -1165,5 +1165,14 @@
   "viewWarrantyDocument": "View warranty document",
   "@viewWarrantyDocument": {
     "description": "App."
+  },
+  "civilDefenseDialFailed": "Unable to place the call. Please dial {number} yourself",
+  "@civilDefenseDialFailed": {
+    "description": "Shown when the phone dialer cannot open for the civil defence emergency number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

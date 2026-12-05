@@ -300,5 +300,6 @@
   "viewWarrantyDocument": "عرض وثيقة الضمان",
   "@viewWarrantyDocument": {
     "description": "App."
-  }
+  },
+  "civilDefenseDialFailed": "تعذّر إجراء الاتصال. يرجى الاتصال بالرقم {number} يدوياً"
 }

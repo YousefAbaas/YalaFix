@@ -30,6 +30,16 @@ flutter build ipa       --release --obfuscate --split-debug-info=symbols/1.0.0+1
 Archive `symbols/<version>+<N>/` with the artifact (off-machine): it is the only way to read that release's crash traces.
 Sample data is off in release; for demos use `--dart-define=DEMO_DATA=true`.
 
+### Build-time settings (`--dart-define`)
+| Name | Default | Purpose |
+|---|---|---|
+| `API_BASE_URL` | `https://yalafix.147-45-79-108.sslip.io` | Backend address. Set your production HTTPS domain for store builds. |
+| `EMERGENCY_NUMBER` | `113` | Number dialled by the "civil defence" button on dangerous diagnoses (Syria fire brigade). Change it for another country. |
+| `DEMO_DATA` | `false` | Shows sample requests on the home screen. Keep off in store builds. |
+
+Add them to both build commands above, e.g. `--dart-define=API_BASE_URL=https://api.example.com`.
+The dialer opens the phone app with the number ready; the user still presses call.
+
 ## Expected permissions (assert against the *merged* manifest)
 | Platform | Permissions |
 |---|---|
