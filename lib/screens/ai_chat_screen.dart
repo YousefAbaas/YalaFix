@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../animations.dart';
 import '../core/security/text_sanitizer.dart';
 import '../data/data.dart';
+import '../core/emergency/dialer.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -628,12 +629,18 @@ class _DiagnosisView extends StatelessWidget {
           fg: Colors.white,
           bg: AppColors.danger,
         ),
-        // TODO: launch the local civil-defence number (url_launcher tel:).
         Builder(
           builder: (c) => _btn(
             context.l10n.actionCivilDefense,
             Icons.local_fire_department_outlined,
-            () => showMsg(c, context.l10n.comingSoonCivilDefense),
+            () async {
+              final l = context.l10n;
+              final placed = await dial(civilDefenseNumber);
+              // If the dialer cannot open, show the number so the user can call.
+              if (!placed && c.mounted) {
+                showMsg(c, l.civilDefenseDialFailed(civilDefenseNumber));
+              }
+            },
             fg: AppColors.danger,
             border: AppColors.danger,
           ),
