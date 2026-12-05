@@ -1125,5 +1125,45 @@
   "sampleOrderGasLeak": "Gas leak",
   "@sampleOrderGasLeak": {
     "description": "Orders tab."
+  },
+  "homeSubtitle": "How are your home appliances today?",
+  "@homeSubtitle": {
+    "description": "App."
+  },
+  "requestInstantTechnician": "Request an instant technician",
+  "@requestInstantTechnician": {
+    "description": "App."
+  },
+  "viewMore": "View more",
+  "@viewMore": {
+    "description": "App."
+  },
+  "latestOngoingRequests": "Latest ongoing requests",
+  "@latestOngoingRequests": {
+    "description": "App."
+  },
+  "latestActiveWarranty": "Latest active warranty",
+  "@latestActiveWarranty": {
+    "description": "App."
+  },
+  "warrantyValid": "Valid",
+  "@warrantyValid": {
+    "description": "App."
+  },
+  "sampleWarrantyRemaining": "(1 month and 21 days left)",
+  "@sampleWarrantyRemaining": {
+    "description": "App."
+  },
+  "warrantyValidUntil": "Valid until: ",
+  "@warrantyValidUntil": {
+    "description": "App."
+  },
+  "requestMaintenance": "Request maintenance",
+  "@requestMaintenance": {
+    "description": "App."
+  },
+  "viewWarrantyDocument": "View warranty document",
+  "@viewWarrantyDocument": {
+    "description": "App."
   }
 }

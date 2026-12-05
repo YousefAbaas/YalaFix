@@ -39,7 +39,7 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) => PressScale(
     child: SizedBox(
       width: double.infinity,
-      height: 48,
+      height: 50,
       child: FilledButton(
         onPressed: loading ? null : onPressed,
         style: FilledButton.styleFrom(
@@ -71,7 +71,8 @@ class PrimaryButton extends StatelessWidget {
                       label,
                       style: const TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                        height: 26 / 16,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -92,22 +93,26 @@ class SecondaryButton extends StatelessWidget {
   Widget build(BuildContext context) => PressScale(
     child: SizedBox(
       width: double.infinity,
-      height: 46,
+      height: 50,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.field,
-          foregroundColor: AppColors.navy,
+          backgroundColor: AppColors.actionSubtle,
+          foregroundColor: AppColors.primaryHover,
           side: const BorderSide(color: AppColors.primary),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[icon!, const SizedBox(width: 8)],
+            if (icon != null) ...[icon!, const SizedBox(width: 10)],
             Text(
               label,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                fontSize: 16,
+                height: 26 / 16,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),
@@ -122,6 +127,7 @@ class AppField extends StatefulWidget {
   final bool obscure;
   final String? error;
   final TextInputType? keyboardType;
+  final Color fillColor;
   const AppField({
     super.key,
     required this.label,
@@ -130,6 +136,7 @@ class AppField extends StatefulWidget {
     this.obscure = false,
     this.error,
     this.keyboardType,
+    this.fillColor = AppColors.field,
   });
 
   @override
@@ -158,10 +165,11 @@ class _AppFieldState extends State<AppField> {
             style: const TextStyle(
               color: AppColors.primary,
               fontWeight: FontWeight.w700,
-              fontSize: 15,
+              fontSize: 14,
+              height: 24 / 14,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           TextField(
             controller: widget.controller,
             obscureText: _hidden,
@@ -169,13 +177,17 @@ class _AppFieldState extends State<AppField> {
             style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: const TextStyle(color: AppColors.hint, fontSize: 13),
+              hintStyle: const TextStyle(
+                color: AppColors.slate500,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
               filled: true,
-              fillColor: error == null ? AppColors.field : AppColors.errorBg,
+              fillColor: error == null ? widget.fillColor : AppColors.errorBg,
               isDense: true,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 14,
+                horizontal: 10,
+                vertical: 10,
               ),
               border: border,
               enabledBorder: border,
@@ -188,7 +200,7 @@ class _AppFieldState extends State<AppField> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
                         size: 20,
-                        color: AppColors.hint,
+                        color: AppColors.ink,
                       ),
                       onPressed: () => setState(() => _hidden = !_hidden),
                     )
@@ -259,28 +271,85 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          children: [
-            const SizedBox(height: 24),
-            const AppLogo(),
-            const SizedBox(height: 10),
-            Text(
-              title,
-              style: const TextStyle(
-                color: AppColors.navy,
-                fontWeight: FontWeight.w700,
-                fontSize: 16,
-              ),
+    body: Stack(
+      children: [
+        const Positioned.fill(child: BrandWatermark()),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              children: [
+                const SizedBox(height: 8),
+                // Figma: a 133pt slot holding the 109pt-high logo.
+                const SizedBox(
+                  height: 133,
+                  child: Center(child: AppLogo(height: 109)),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: AppColors.navy,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 24,
+                    height: 38 / 24,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                Expanded(child: SingleChildScrollView(child: body)),
+                bottom,
+                const SizedBox(height: 16),
+              ],
             ),
-            const SizedBox(height: 28),
-            Expanded(child: SingleChildScrollView(child: body)),
-            bottom,
-            const SizedBox(height: 16),
-          ],
+          ),
         ),
+      ],
+    ),
+  );
+}
+
+/// Faint full-logo watermark behind auth screens (Figma: 384x339, 8% opacity).
+class BrandWatermark extends StatelessWidget {
+  const BrandWatermark({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width * 0.985;
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: Align(
+          alignment: const Alignment(0, 0.06),
+          child: Opacity(
+            opacity: 0.08,
+            child: Image.asset(
+              'assets/images/logo_watermark.png',
+              width: width,
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Multicolour Google "G" (falls back to a blue letter if the asset is absent).
+class GoogleGlyph extends StatelessWidget {
+  final double size;
+  const GoogleGlyph({super.key, this.size = 22});
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/images/google_g.png',
+    width: size,
+    height: size,
+    errorBuilder: (_, __, ___) => Text(
+      'G',
+      style: TextStyle(
+        color: const Color(0xFF4285F4),
+        fontWeight: FontWeight.w900,
+        fontSize: size - 4,
       ),
     ),
   );
