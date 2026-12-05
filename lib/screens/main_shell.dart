@@ -6,6 +6,7 @@ import '../theme.dart';
 import 'account_screen.dart';
 import 'home_screen.dart';
 import 'messages_screen.dart';
+import 'orders_screen.dart';
 
 /// Bottom-navigation host: home / my requests / messages / account.
 class MainShell extends StatefulWidget {
@@ -36,8 +37,7 @@ class _MainShellState extends State<MainShell> {
   Widget _tab() => switch (_i) {
     0 => HomeScreen(userName: widget.userName),
     2 => MessagesScreen(showBack: false),
-    // TODO: "My requests" and "Account" are not in the Figma file yet.
-    1 => _ComingSoon(context.l10n.navRequests),
+    1 => OrdersScreen(),
     _ => AccountScreen(),
   };
 
@@ -122,19 +122,4 @@ class _MainShellState extends State<MainShell> {
       ),
     );
   }
-}
-
-class _ComingSoon extends StatelessWidget {
-  final String title;
-  const _ComingSoon(this.title);
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Center(
-      child: Text(
-        context.l10n.comingSoonTab(title),
-        style: TextStyle(color: AppColors.hint, fontSize: 16),
-      ),
-    ),
-  );
 }

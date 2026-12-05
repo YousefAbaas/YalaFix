@@ -19,6 +19,18 @@ class SampleData implements TechnicianRepository {
     ReviewItem(l.sampleReviewerName, 5.0, l.sampleReviewText),
   ];
 
+  /// Mock requests (the rows of the Figma "Requests" frame).
+  late final List<OrderSummary> orders = [
+    OrderSummary('1239', l.sampleOrderMicrowave, _orderDate, OrderStatus.done),
+    OrderSummary('4567', l.sampleOrderWaterHeater, _orderDate, OrderStatus.inProgress),
+    OrderSummary('4578', l.sampleOrderPhone, _orderDate, OrderStatus.awaitingApproval),
+    OrderSummary('5678', l.sampleOrderTv, _orderDate, OrderStatus.cancelled),
+    OrderSummary('0987', l.sampleOrderHairDryer, _orderDate, OrderStatus.diagnosing),
+    OrderSummary('1240', l.sampleOrderGasLeak, _orderDate, OrderStatus.dispute),
+  ];
+
+  static final _orderDate = DateTime(2026, 5, 30);
+
   @override
   late final List<Technician> technicians = [
     Technician(
