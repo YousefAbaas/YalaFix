@@ -260,5 +260,6 @@
   "sampleOrderPhone": "تبديل شاشة الهاتف",
   "sampleOrderTv": "التلفاز لا يعمل",
   "sampleOrderHairDryer": "السيشوار يصدر صوتاً",
-  "sampleOrderGasLeak": "تسرب غاز"
+  "sampleOrderGasLeak": "تسرب غاز",
+  "accountSignedInAs": "تم تسجيل الدخول بحساب"
 }

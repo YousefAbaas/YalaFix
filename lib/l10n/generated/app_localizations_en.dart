@@ -880,4 +880,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleOrderGasLeak => 'Gas leak';
+
+  @override
+  String get accountSignedInAs => 'Signed in as';
 }

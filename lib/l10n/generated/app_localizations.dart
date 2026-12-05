@@ -822,6 +822,9 @@ abstract class AppLocalizations {
 
   /// Orders tab.
   String get sampleOrderGasLeak;
+
+  /// Label above the signed-in email on the Account tab.
+  String get accountSignedInAs;
 }
 
 class _AppLocalizationsDelegate
