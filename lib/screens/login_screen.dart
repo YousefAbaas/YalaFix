@@ -76,19 +76,29 @@ class _LoginScreenState extends State<LoginScreen> {
       title: context.l10n.login,
       body: Column(
         children: [
-          AppField(
-            label: context.l10n.email,
-            hint: 'me@mail.com',
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            error: _emailErr,
-          ),
-          AppField(
-            label: context.l10n.password,
-            hint: context.l10n.password,
-            controller: _pass,
-            obscure: true,
-            error: _passErr,
+          // Figma: the fields sit 12pt further in than the buttons.
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              children: [
+                AppField(
+                  label: context.l10n.email,
+                  hint: 'me@mail.com',
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  fillColor: AppColors.blue100,
+                  error: _emailErr,
+                ),
+                AppField(
+                  label: context.l10n.password,
+                  hint: context.l10n.password,
+                  controller: _pass,
+                  obscure: true,
+                  fillColor: AppColors.blue100,
+                  error: _passErr,
+                ),
+              ],
+            ),
           ),
           if (_formErr != null)
             Semantics(
@@ -101,30 +111,43 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
-          SizedBox(height: 16),
+          SizedBox(height: 20),
+          // Figma places the link above the login button.
           TextButton(
             onPressed: () => Navigator.of(context).push(appRoute(ForgotFlow())),
             child: Text(
               context.l10n.forgotPassword,
               style: TextStyle(
-                color: AppColors.navy,
+                color: Color(0xC41E3C7E), // blue/700 @ 77%
                 fontWeight: FontWeight.w700,
-                fontSize: 15,
+                fontSize: 16,
+                height: 26 / 16,
+                decoration: TextDecoration.underline,
+                decorationColor: Color(0xC41E3C7E),
               ),
             ),
           ),
-        ],
-      ),
-      bottom: Column(
-        children: [
           PrimaryButton(
             context.l10n.login,
             onPressed: _submit,
             loading: _loading,
           ),
+        ],
+      ),
+      bottom: Column(
+        children: [
+          SecondaryButton(
+            context.l10n.continueWithGoogle,
+            icon: GoogleGlyph(),
+            // TODO: Google Sign-In (google_sign_in package + Firebase)
+            onPressed: () => showMsg(
+              context,
+              context.l10n.comingSoonTab(context.l10n.continueWithGoogle),
+            ),
+          ),
           SizedBox(height: 8),
           SecondaryButton(
-            context.l10n.noAccount,
+            context.l10n.createAccount,
             onPressed: () =>
                 Navigator.of(context).pushReplacement(appRoute(SignupFlow())),
           ),

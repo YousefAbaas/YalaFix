@@ -59,7 +59,7 @@ This repository is the **client UI**, currently a working prototype with **mock 
 ## Tech stack
 
 - **Flutter / Dart 3** (Material 3, `flutter_localizations`, Arabic locale)
-- `geolocator`, `permission_handler`; the Tajawal font is bundled (no runtime downloads)
+- `geolocator`, `permission_handler`; the Almarai font is bundled (no runtime downloads)
 - Plain `StatefulWidget` + `Navigator` for now; state management and an HTTP client will arrive with the backend integration
 
 ## Project structure
@@ -75,7 +75,7 @@ lib/
   l10n/                ARB files + generated AppLocalizations
   screens/             one file per screen or flow
 assets/images/         logo and onboarding illustrations
-assets/fonts/          Tajawal (SIL OFL)
+assets/fonts/          Almarai (SIL OFL)
 docs/screenshots/      UI design previews used in this README
 ```
 

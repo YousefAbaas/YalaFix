@@ -118,7 +118,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmPasswordHint => 'أدخل كلمة المرور مجدداً';
 
   @override
-  String get forgotPassword => 'نسيت كلمة المرور';
+  String get forgotPassword => 'هل نسيت كلمة المرور؟';
 
   @override
   String get noAccount => 'ليس لدي حساب';
