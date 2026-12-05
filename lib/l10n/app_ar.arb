@@ -301,5 +301,6 @@
   "@viewWarrantyDocument": {
     "description": "App."
   },
-  "civilDefenseDialFailed": "تعذّر إجراء الاتصال. يرجى الاتصال بالرقم {number} يدوياً"
+  "civilDefenseDialFailed": "تعذّر إجراء الاتصال. يرجى الاتصال بالرقم {number} يدوياً",
+  "accountSignedInAs": "تم تسجيل الدخول بحساب"
 }

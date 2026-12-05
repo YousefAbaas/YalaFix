@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
+import '../core/auth/auth_api.dart';
 import '../core/auth/auth_scope.dart';
 import '../core/l10n/locale_controller.dart';
 import '../l10n/l10n.dart';
@@ -11,8 +12,8 @@ import '../widgets.dart';
 import 'language_sheet.dart';
 import 'welcome_screen.dart';
 
-/// Account tab: language setting and sign-out; profile and security
-/// settings arrive with the backend.
+/// Account tab: signed-in email, language setting and sign-out; profile and
+/// security settings arrive with the backend.
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
 
@@ -31,6 +32,7 @@ class AccountScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          const _SignedInCard(),
           FadeSlideIn(
             index: 1,
             child: Pressable(
@@ -105,4 +107,85 @@ Future<void> _signOut(BuildContext context) async {
   unawaited(
     navigator.pushAndRemoveUntil(appRoute(const WelcomeScreen()), (_) => false),
   );
+}
+
+/// Shows who is signed in, read from the saved session; hidden without one.
+class _SignedInCard extends StatefulWidget {
+  const _SignedInCard();
+
+  @override
+  State<_SignedInCard> createState() => _SignedInCardState();
+}
+
+class _SignedInCardState extends State<_SignedInCard> {
+  Future<AuthUser?>? _user;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _user ??= AuthScope.of(context).restoreSession();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<AuthUser?>(
+      future: _user,
+      builder: (context, snapshot) {
+        final email = snapshot.data?.email;
+        if (email == null || email.isEmpty) return const SizedBox.shrink();
+        final l = context.l10n;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: FadeSlideIn(
+            index: 1,
+            child: InfoCard(
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    backgroundColor: AppColors.navBg,
+                    child: Text(
+                      email.substring(0, 1).toUpperCase(),
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.accountSignedInAs,
+                          style: const TextStyle(
+                            color: AppColors.hint,
+                            fontSize: 13,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        // Emails are always left-to-right, even in Arabic.
+                        Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            email,
+                            textAlign: TextAlign.start,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

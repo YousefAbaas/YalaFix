@@ -826,6 +826,9 @@ abstract class AppLocalizations {
   /// Shown when the phone dialer cannot open for the civil defence emergency number.
   String civilDefenseDialFailed(String number);
 
+  /// Label above the signed-in email on the Account tab.
+  String get accountSignedInAs;
+
   /// App
   String get homeSubtitle;
 
