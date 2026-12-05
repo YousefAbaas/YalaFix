@@ -1025,5 +1025,105 @@
   "errAccountLocked": "This account is locked. Please try again later",
   "@errAccountLocked": {
     "description": "Sign-in errors and sign-out."
+  },
+  "ordersTitle": "Ongoing requests",
+  "@ordersTitle": {
+    "description": "Orders tab."
+  },
+  "ordersSearchHint": "Search by order number or device...",
+  "@ordersSearchHint": {
+    "description": "Orders tab."
+  },
+  "ordersEmpty": "You have no maintenance requests",
+  "@ordersEmpty": {
+    "description": "Orders tab."
+  },
+  "orderViewDetails": "View details",
+  "@orderViewDetails": {
+    "description": "Orders tab."
+  },
+  "orderDetailsSoon": "Order details are coming soon",
+  "@orderDetailsSoon": {
+    "description": "Orders tab."
+  },
+  "orderFilterAll": "All",
+  "@orderFilterAll": {
+    "description": "Orders tab."
+  },
+  "orderFilterInProgress": "In progress",
+  "@orderFilterInProgress": {
+    "description": "Orders tab."
+  },
+  "orderFilterAwaiting": "Awaiting approval",
+  "@orderFilterAwaiting": {
+    "description": "Orders tab."
+  },
+  "orderFilterDone": "Completed",
+  "@orderFilterDone": {
+    "description": "Orders tab."
+  },
+  "orderFilterCancelled": "Cancelled",
+  "@orderFilterCancelled": {
+    "description": "Orders tab."
+  },
+  "orderStatusInProgress": "In progress",
+  "@orderStatusInProgress": {
+    "description": "Orders tab."
+  },
+  "orderStatusDone": "Completed",
+  "@orderStatusDone": {
+    "description": "Orders tab."
+  },
+  "orderStatusAwaiting": "Awaiting your approval",
+  "@orderStatusAwaiting": {
+    "description": "Orders tab."
+  },
+  "orderStatusCancelled": "Cancelled",
+  "@orderStatusCancelled": {
+    "description": "Orders tab."
+  },
+  "orderStatusDiagnosing": "Diagnosing",
+  "@orderStatusDiagnosing": {
+    "description": "Orders tab."
+  },
+  "orderStatusDispute": "Disputed",
+  "@orderStatusDispute": {
+    "description": "Orders tab."
+  },
+  "orderTitle": "Order #{number} - {device}",
+  "@orderTitle": {
+    "description": "Orders tab.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleOrderMicrowave": "Microwave fault",
+  "@sampleOrderMicrowave": {
+    "description": "Orders tab."
+  },
+  "sampleOrderWaterHeater": "Water heater not working",
+  "@sampleOrderWaterHeater": {
+    "description": "Orders tab."
+  },
+  "sampleOrderPhone": "Phone screen replacement",
+  "@sampleOrderPhone": {
+    "description": "Orders tab."
+  },
+  "sampleOrderTv": "TV does not turn on",
+  "@sampleOrderTv": {
+    "description": "Orders tab."
+  },
+  "sampleOrderHairDryer": "Hair dryer makes noise",
+  "@sampleOrderHairDryer": {
+    "description": "Orders tab."
+  },
+  "sampleOrderGasLeak": "Gas leak",
+  "@sampleOrderGasLeak": {
+    "description": "Orders tab."
   }
 }
