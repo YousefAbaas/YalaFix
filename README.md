@@ -44,23 +44,25 @@ YalaFix turns that into one guided flow:
 | AI assistant | Chat UI, typing indicator, history drawer, three diagnosis severities (simple / complex / danger) with matching actions |
 | Report & booking | Technical report with skeleton loading, AI-suggested technicians sheet, success dialogs, technician list with filters and search, technician profile, order confirmation |
 | Communication | Technician chat, conversations list, notifications |
-| Navigation | Bottom navigation shell (home, requests, messages, account) |
+| Session | Real customer login (JWT), saved session restored at launch, automatic token refresh, sign-out |
+| Requests & account | "My requests" list with search and status filters (mock data); Account tab with signed-in email, language and sign-out |
+| Navigation | Bottom navigation shell (home, requests, messages, account); system back returns to the first tab |
 | UX polish | Staggered entrance animations, press feedback, RTL-aware page transitions, animated dialogs; all of it respects the OS *reduce motion* setting |
 
 ## Project status
 
-This repository is the **client UI**, currently a working prototype with **mock data**.
+This repository is the **customer client**: a working prototype where **sign-in is real** and everything else still uses **mock data**.
 
+- Connected to the backend: `POST /api/v1/auth/login/` and `POST /api/v1/auth/token/refresh/` (the only endpoints in the current OpenAPI document). Only verified customer accounts can sign in; technician accounts use a separate app.
 - Done: all screens and navigation above, shared design tokens, reusable widgets and animations.
-- Not yet connected: the diagnosis service, authentication, orders, real-time chat and notifications. Every integration point is marked with a `// TODO` and the mock data lives in [`lib/data/sample_data.dart`](lib/data/sample_data.dart).
-- Not yet designed: the "My requests" and "Account" tabs (placeholders).
-- Planned backend: Django REST API described with OpenAPI.
+- Not yet connected: sign-up and e-mail verification, the diagnosis service, orders, warranties, real-time chat and notifications. Integration points are marked with `// TODO`, and the mock data lives in [`lib/data/sample_data.dart`](lib/data/sample_data.dart). The "order details" screen is not designed yet.
+- Backend: Django REST API described with OpenAPI.
 
 ## Tech stack
 
 - **Flutter / Dart 3** (Material 3, `flutter_localizations`, Arabic locale)
-- `geolocator`, `permission_handler`; the Tajawal font is bundled (no runtime downloads)
-- Plain `StatefulWidget` + `Navigator` for now; state management and an HTTP client will arrive with the backend integration
+- `http` for the REST client, `flutter_secure_storage` for tokens, `geolocator`, `permission_handler`; the Tajawal font is bundled (no runtime downloads)
+- Plain `StatefulWidget` + `Navigator`; the auth client reaches screens through an `InheritedWidget` (`AuthScope`), so tests can inject a fake backend
 
 ## Project structure
 
@@ -70,7 +72,7 @@ lib/
   theme.dart           colour tokens + ThemeData
   widgets.dart         shared widgets (buttons, fields, cards, avatar)
   animations.dart      entrance/press/route/dialog animations (reduce-motion aware)
-  core/                locale controller, security helpers (validators, sanitizer, secure store, limiter)
+  core/                auth (API client, scope), locale controller, security helpers (validators, sanitizer, secure store, limiter)
   data/                models + sample (mock) repository
   l10n/                ARB files + generated AppLocalizations
   screens/             one file per screen or flow
@@ -93,11 +95,11 @@ docs/screenshots/      UI design previews used in this README
 - No analytics, ads or crash-reporting SDK; fonts are bundled (no runtime downloads).
 
 ## Tests
-`flutter test` runs: widget tests (language selection, RTL/LTR, runtime switch, forgot-password flow), ARB parity and generated-code sync, locale controller, validators, sanitizer, attempt limiter, secure session store, plural forms, and **policy gates** that fail the build on hard-coded Arabic text, physical left/right geometry, `print`, or runtime font downloads.
+`flutter test` runs: auth client tests (login, token refresh-and-retry, sign-out, error codes), session-restore, requests and account widget tests, widget tests (language selection, RTL/LTR, runtime switch, forgot-password flow), ARB parity and generated-code sync, locale controller, validators, sanitizer, attempt limiter, secure session store, plural forms, and **policy gates** that fail the build on hard-coded Arabic text, physical left/right geometry, `print`, or runtime font downloads.
 
 ## Getting started
 
-Requirements: Flutter SDK with Dart `>=3.3`.
+Requirements: Flutter 3.38.4 or newer (Dart 3.11+), the toolchain recorded in `pubspec.lock`.
 
 ```bash
 git clone https://github.com/YousefAbaas/YalaFix.git
@@ -108,6 +110,8 @@ flutter run
 
 Permissions (location, camera, notifications) are already declared for Android and iOS.
 Sample requests on the home screen are hidden by default; show them with `flutter run --dart-define=DEMO_DATA=true`.
+
+Point the app at another backend with `flutter run --dart-define=API_BASE_URL=https://your-api.example.com`.
 
 Tests and static analysis: `flutter analyze` and `flutter test` (also run by CI).
 Release process, signing and store declarations: [docs/RELEASING.md](docs/RELEASING.md).
