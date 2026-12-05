@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../features/assistant/assistant_screen.dart';
 import '../features/messaging/notifications_screen.dart';
 import '../features/orders/order_card.dart';
+import '../features/orders/order_details_screen.dart';
 import '../features/orders/order_models.dart';
 import '../features/technicians/technicians_list_screen.dart';
 import '../motion/fade_slide_in.dart';
@@ -60,7 +61,8 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 25),
           child: OrderCard(
             order: _order,
-            onDetails: () => showMsg(context, 'قريباً: تفاصيل الطلب'),
+            onDetails: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => OrderDetailsScreen(order: _order))),
           ),
         )
       else

@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../motion/fade_slide_in.dart';
 import '../../motion/motion.dart';
 import '../../theme.dart';
-import '../../widgets.dart';
 import '../shared/search_top_bar.dart';
 import 'order_card.dart';
+import 'order_details_screen.dart';
 import 'order_models.dart';
 
 /// "طلبات جارية" tab: searchable, filterable list of the user's orders.
@@ -66,8 +66,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
                           padding: const EdgeInsets.only(bottom: 14),
                           child: OrderCard(
                             order: items[i],
-                            onDetails: () =>
-                                showMsg(context, 'قريباً: تفاصيل الطلب'),
+                            onDetails: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    OrderDetailsScreen(order: items[i]),
+                              ),
+                            ),
                           ),
                         ),
                       ),
