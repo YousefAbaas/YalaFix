@@ -70,3 +70,38 @@ class HistoryGroup {
   final List<HistoryItem> items;
   const HistoryGroup(this.title, this.items);
 }
+
+/// Lifecycle of a maintenance request.
+enum OrderStatus {
+  inProgress,
+  done,
+  awaitingApproval,
+  cancelled,
+  diagnosing,
+  dispute,
+}
+
+/// Filter chips of the requests list.
+enum OrderFilter {
+  all,
+  inProgress,
+  awaiting,
+  done,
+  cancelled;
+
+  bool matches(OrderStatus s) => switch (this) {
+    OrderFilter.all => true,
+    OrderFilter.inProgress =>
+      s == OrderStatus.inProgress || s == OrderStatus.diagnosing,
+    OrderFilter.awaiting => s == OrderStatus.awaitingApproval,
+    OrderFilter.done => s == OrderStatus.done,
+    OrderFilter.cancelled => s == OrderStatus.cancelled,
+  };
+}
+
+class OrderSummary {
+  final String number, device;
+  final DateTime date;
+  final OrderStatus status;
+  const OrderSummary(this.number, this.device, this.date, this.status);
+}

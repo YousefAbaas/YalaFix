@@ -809,4 +809,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errAccountLocked => 'هذا الحساب مقفل حالياً. حاول مرة أخرى لاحقاً';
+
+  @override
+  String get ordersTitle => 'طلبات جارية';
+
+  @override
+  String get ordersSearchHint => 'ابحث برقم الطلب أو اسم الجهاز...';
+
+  @override
+  String get ordersEmpty => 'ليس لديك طلبات صيانة';
+
+  @override
+  String get orderViewDetails => 'عرض التفاصيل';
+
+  @override
+  String get orderDetailsSoon => 'قريباً: تفاصيل الطلب';
+
+  @override
+  String get orderFilterAll => 'الكل';
+
+  @override
+  String get orderFilterInProgress => 'قيد التنفيذ';
+
+  @override
+  String get orderFilterAwaiting => 'بانتظار الموافقة';
+
+  @override
+  String get orderFilterDone => 'تم الإنجاز';
+
+  @override
+  String get orderFilterCancelled => 'ملغاة';
+
+  @override
+  String get orderStatusInProgress => 'قيد التنفيذ';
+
+  @override
+  String get orderStatusDone => 'تم الإنجاز';
+
+  @override
+  String get orderStatusAwaiting => 'بانتظار موافقتك';
+
+  @override
+  String get orderStatusCancelled => 'ملغى';
+
+  @override
+  String get orderStatusDiagnosing => 'جارٍ التشخيص';
+
+  @override
+  String get orderStatusDispute => 'اعتراض';
+
+  @override
+  String orderTitle(String number, String device) {
+    return 'طلب #${number} - ${device}';
+  }
+
+  @override
+  String get sampleOrderMicrowave => 'خلل في المايكرويف';
+
+  @override
+  String get sampleOrderWaterHeater => 'السخان معطل';
+
+  @override
+  String get sampleOrderPhone => 'تبديل شاشة الهاتف';
+
+  @override
+  String get sampleOrderTv => 'التلفاز لا يعمل';
+
+  @override
+  String get sampleOrderHairDryer => 'السيشوار يصدر صوتاً';
+
+  @override
+  String get sampleOrderGasLeak => 'تسرب غاز';
 }

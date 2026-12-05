@@ -753,6 +753,75 @@ abstract class AppLocalizations {
 
   /// Sign-in errors and sign-out.
   String get errAccountLocked;
+
+  /// Orders tab.
+  String get ordersTitle;
+
+  /// Orders tab.
+  String get ordersSearchHint;
+
+  /// Orders tab.
+  String get ordersEmpty;
+
+  /// Orders tab.
+  String get orderViewDetails;
+
+  /// Orders tab.
+  String get orderDetailsSoon;
+
+  /// Orders tab.
+  String get orderFilterAll;
+
+  /// Orders tab.
+  String get orderFilterInProgress;
+
+  /// Orders tab.
+  String get orderFilterAwaiting;
+
+  /// Orders tab.
+  String get orderFilterDone;
+
+  /// Orders tab.
+  String get orderFilterCancelled;
+
+  /// Orders tab.
+  String get orderStatusInProgress;
+
+  /// Orders tab.
+  String get orderStatusDone;
+
+  /// Orders tab.
+  String get orderStatusAwaiting;
+
+  /// Orders tab.
+  String get orderStatusCancelled;
+
+  /// Orders tab.
+  String get orderStatusDiagnosing;
+
+  /// Orders tab.
+  String get orderStatusDispute;
+
+  /// Orders tab.
+  String orderTitle(String number, String device);
+
+  /// Orders tab.
+  String get sampleOrderMicrowave;
+
+  /// Orders tab.
+  String get sampleOrderWaterHeater;
+
+  /// Orders tab.
+  String get sampleOrderPhone;
+
+  /// Orders tab.
+  String get sampleOrderTv;
+
+  /// Orders tab.
+  String get sampleOrderHairDryer;
+
+  /// Orders tab.
+  String get sampleOrderGasLeak;
 }
 
 class _AppLocalizationsDelegate

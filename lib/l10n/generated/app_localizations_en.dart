@@ -809,4 +809,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errAccountLocked => 'This account is locked. Please try again later';
+
+  @override
+  String get ordersTitle => 'Ongoing requests';
+
+  @override
+  String get ordersSearchHint => 'Search by order number or device...';
+
+  @override
+  String get ordersEmpty => 'You have no maintenance requests';
+
+  @override
+  String get orderViewDetails => 'View details';
+
+  @override
+  String get orderDetailsSoon => 'Order details are coming soon';
+
+  @override
+  String get orderFilterAll => 'All';
+
+  @override
+  String get orderFilterInProgress => 'In progress';
+
+  @override
+  String get orderFilterAwaiting => 'Awaiting approval';
+
+  @override
+  String get orderFilterDone => 'Completed';
+
+  @override
+  String get orderFilterCancelled => 'Cancelled';
+
+  @override
+  String get orderStatusInProgress => 'In progress';
+
+  @override
+  String get orderStatusDone => 'Completed';
+
+  @override
+  String get orderStatusAwaiting => 'Awaiting your approval';
+
+  @override
+  String get orderStatusCancelled => 'Cancelled';
+
+  @override
+  String get orderStatusDiagnosing => 'Diagnosing';
+
+  @override
+  String get orderStatusDispute => 'Disputed';
+
+  @override
+  String orderTitle(String number, String device) {
+    return 'Order #${number} - ${device}';
+  }
+
+  @override
+  String get sampleOrderMicrowave => 'Microwave fault';
+
+  @override
+  String get sampleOrderWaterHeater => 'Water heater not working';
+
+  @override
+  String get sampleOrderPhone => 'Phone screen replacement';
+
+  @override
+  String get sampleOrderTv => 'TV does not turn on';
+
+  @override
+  String get sampleOrderHairDryer => 'Hair dryer makes noise';
+
+  @override
+  String get sampleOrderGasLeak => 'Gas leak';
 }
