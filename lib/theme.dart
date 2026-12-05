@@ -9,7 +9,12 @@ class AppColors {
   static const actionSubtle = Color(0xFFF1F3F8); // action/primary-subtle
   static const backgroundSecondary = Color(0xFFF2F2F7); // Backgrounds/Secondary
   static const ink = Color(0xFF0F172A); // slate/900
+  static const slate100 = Color(0xFFF1F5F9);
+  static const slate200 = Color(0xFFE2E8F0);
+  static const slate300 = Color(0xFFCBD5E1);
+  static const slate400 = Color(0xFF94A3B8);
   static const slate500 = Color(0xFF64748B); // text/placeholder
+  static const slate600 = Color(0xFF475569);
   static const field = Color(0xFFF1F2F8);
   static const teal = Color(0xFF14B8A6);
   static const orange = Color(0xFFF39C12);

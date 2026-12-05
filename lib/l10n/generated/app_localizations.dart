@@ -822,6 +822,36 @@ abstract class AppLocalizations {
 
   /// Orders tab.
   String get sampleOrderGasLeak;
+
+  /// App
+  String get homeSubtitle;
+
+  /// App
+  String get requestInstantTechnician;
+
+  /// App
+  String get viewMore;
+
+  /// App
+  String get latestOngoingRequests;
+
+  /// App
+  String get latestActiveWarranty;
+
+  /// App
+  String get warrantyValid;
+
+  /// App
+  String get sampleWarrantyRemaining;
+
+  /// App
+  String get warrantyValidUntil;
+
+  /// App
+  String get requestMaintenance;
+
+  /// App
+  String get viewWarrantyDocument;
 }
 
 class _AppLocalizationsDelegate

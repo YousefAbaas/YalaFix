@@ -260,5 +260,45 @@
   "sampleOrderPhone": "تبديل شاشة الهاتف",
   "sampleOrderTv": "التلفاز لا يعمل",
   "sampleOrderHairDryer": "السيشوار يصدر صوتاً",
-  "sampleOrderGasLeak": "تسرب غاز"
+  "sampleOrderGasLeak": "تسرب غاز",
+  "homeSubtitle": "كيف حال أجهزتك المنزلية اليوم؟",
+  "@homeSubtitle": {
+    "description": "App."
+  },
+  "requestInstantTechnician": "طلب فني فوري",
+  "@requestInstantTechnician": {
+    "description": "App."
+  },
+  "viewMore": "عرض المزيد",
+  "@viewMore": {
+    "description": "App."
+  },
+  "latestOngoingRequests": "أحدث الطلبات الجارية",
+  "@latestOngoingRequests": {
+    "description": "App."
+  },
+  "latestActiveWarranty": "أحدث ضمان نشط",
+  "@latestActiveWarranty": {
+    "description": "App."
+  },
+  "warrantyValid": "ساري",
+  "@warrantyValid": {
+    "description": "App."
+  },
+  "sampleWarrantyRemaining": "(متبقي شهر و 21 يوم)",
+  "@sampleWarrantyRemaining": {
+    "description": "App."
+  },
+  "warrantyValidUntil": "صالح حتى: ",
+  "@warrantyValidUntil": {
+    "description": "App."
+  },
+  "requestMaintenance": "طلب صيانة",
+  "@requestMaintenance": {
+    "description": "App."
+  },
+  "viewWarrantyDocument": "عرض وثيقة الضمان",
+  "@viewWarrantyDocument": {
+    "description": "App."
+  }
 }

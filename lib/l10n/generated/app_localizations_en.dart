@@ -880,4 +880,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sampleOrderGasLeak => 'Gas leak';
+
+  @override
+  String get homeSubtitle => 'How are your home appliances today?';
+
+  @override
+  String get requestInstantTechnician => 'Request an instant technician';
+
+  @override
+  String get viewMore => 'View more';
+
+  @override
+  String get latestOngoingRequests => 'Latest ongoing requests';
+
+  @override
+  String get latestActiveWarranty => 'Latest active warranty';
+
+  @override
+  String get warrantyValid => 'Valid';
+
+  @override
+  String get sampleWarrantyRemaining => '(1 month and 21 days left)';
+
+  @override
+  String get warrantyValidUntil => 'Valid until: ';
+
+  @override
+  String get requestMaintenance => 'Request maintenance';
+
+  @override
+  String get viewWarrantyDocument => 'View warranty document';
 }
