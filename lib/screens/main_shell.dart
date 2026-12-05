@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
@@ -24,7 +26,7 @@ class _MainShellState extends State<MainShell> {
     Icons.home_rounded,
     Icons.assignment_outlined,
     Icons.mail_outline_rounded,
-    Icons.person_outline_rounded,
+    Icons.account_circle_outlined,
   ];
 
   List<String> _labels(AppLocalizations l) => [
@@ -63,59 +65,73 @@ class _MainShellState extends State<MainShell> {
         switchInCurve: Curves.easeOut,
         child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          margin: EdgeInsetsDirectional.fromSTEB(10, 0, 10, 8),
-          padding: EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppColors.navBg,
-            borderRadius: BorderRadius.circular(30),
+      // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four fixed
+      // 84x40 pills (77pt tall). The selected pill is solid and shows its icon.
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.blue100,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        ),
+        child: Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            14,
+            18,
+            14,
+            math.max(18, MediaQuery.paddingOf(context).bottom),
           ),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              for (var i = 0; i < _icons.length; i++)
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 3),
-                    child: Pressable(
-                      onTap: () => setState(() => _i = i),
-                      child: AnimatedContainer(
-                        duration: Duration(milliseconds: 260),
-                        curve: Curves.easeOutCubic,
-                        height: 42,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: _i == i ? AppColors.primary : Colors.white,
-                          borderRadius: BorderRadius.circular(22),
+              for (var i = 0; i < _icons.length; i++) ...[
+                if (i > 0) SizedBox(width: 8),
+                Semantics(
+                  button: true,
+                  selected: _i == i,
+                  label: labels[i],
+                  child: Pressable(
+                    onTap: () => setState(() => _i = i),
+                    child: AnimatedContainer(
+                      duration: Duration(milliseconds: 260),
+                      curve: Curves.easeOutCubic,
+                      width: 84,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: _i == i
+                            ? AppColors.primary
+                            : AppColors.actionSubtle,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: AnimatedSwitcher(
+                        duration: Duration(milliseconds: 200),
+                        transitionBuilder: (w, a) => FadeTransition(
+                          opacity: a,
+                          child: ScaleTransition(scale: a, child: w),
                         ),
-                        child: AnimatedSwitcher(
-                          duration: Duration(milliseconds: 200),
-                          transitionBuilder: (w, a) => FadeTransition(
-                            opacity: a,
-                            child: ScaleTransition(scale: a, child: w),
-                          ),
-                          child: _i == i
-                              ? Icon(
-                                  _icons[i],
-                                  key: ValueKey('i$i'),
-                                  color: Colors.white,
-                                  size: 22,
-                                )
-                              : Text(
-                                  labels[i],
-                                  key: ValueKey('t$i'),
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.navy,
-                                  ),
+                        child: _i == i
+                            ? Icon(
+                                _icons[i],
+                                key: ValueKey('i$i'),
+                                color: Colors.white,
+                                size: 20,
+                              )
+                            : Text(
+                                labels[i],
+                                key: ValueKey('t$i'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  height: 24 / 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.navy,
                                 ),
-                        ),
+                              ),
                       ),
                     ),
                   ),
                 ),
+              ],
             ],
           ),
         ),

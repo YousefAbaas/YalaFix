@@ -880,4 +880,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sampleOrderGasLeak => 'تسرب غاز';
+
+  @override
+  String get homeSubtitle => 'كيف حال أجهزتك المنزلية اليوم؟';
+
+  @override
+  String get requestInstantTechnician => 'طلب فني فوري';
+
+  @override
+  String get viewMore => 'عرض المزيد';
+
+  @override
+  String get latestOngoingRequests => 'أحدث الطلبات الجارية';
+
+  @override
+  String get latestActiveWarranty => 'أحدث ضمان نشط';
+
+  @override
+  String get warrantyValid => 'ساري';
+
+  @override
+  String get sampleWarrantyRemaining => '(متبقي شهر و 21 يوم)';
+
+  @override
+  String get warrantyValidUntil => 'صالح حتى: ';
+
+  @override
+  String get requestMaintenance => 'طلب صيانة';
+
+  @override
+  String get viewWarrantyDocument => 'عرض وثيقة الضمان';
 }
