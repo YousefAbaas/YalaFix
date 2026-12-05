@@ -1125,5 +1125,9 @@
   "sampleOrderGasLeak": "Gas leak",
   "@sampleOrderGasLeak": {
     "description": "Orders tab."
+  },
+  "accountSignedInAs": "Signed in as",
+  "@accountSignedInAs": {
+    "description": "Label above the signed-in email on the Account tab."
   }
 }
