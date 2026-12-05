@@ -34,7 +34,7 @@
   "password": "كلمة المرور",
   "confirmPassword": "تأكيد كلمة المرور",
   "confirmPasswordHint": "أدخل كلمة المرور مجدداً",
-  "forgotPassword": "نسيت كلمة المرور",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
   "noAccount": "ليس لدي حساب",
   "haveAccount": "لدي حساب مسبقاً",
   "createAccount": "إنشاء حساب",
