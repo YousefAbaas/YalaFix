@@ -22,10 +22,11 @@ Future<AuthApi> _signedInApi() async {
 }
 
 void main() {
+  // The selected tab shows its icon; the others show their label.
   testWidgets('requests tab lists orders and filters them', (tester) async {
     await pumpApp(tester, auth: await _signedInApi());
 
-    await tester.tap(find.byIcon(Icons.assignment_outlined));
+    await tester.tap(find.text('My requests'));
     await tester.pumpAndSettle();
 
     expect(find.text('Ongoing requests'), findsOneWidget);
@@ -46,7 +47,7 @@ void main() {
 
   testWidgets('search narrows the list and shows the empty state', (tester) async {
     await pumpApp(tester, auth: await _signedInApi());
-    await tester.tap(find.byIcon(Icons.assignment_outlined));
+    await tester.tap(find.text('My requests'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField), 'microwave');
