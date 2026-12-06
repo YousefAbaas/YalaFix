@@ -915,4 +915,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String civilDefenseDialFailed(String number) {
     return 'Unable to place the call. Please dial ${number} yourself';
   }
+
+  @override
+  String get accountSignedInAs => 'Signed in as';
 }

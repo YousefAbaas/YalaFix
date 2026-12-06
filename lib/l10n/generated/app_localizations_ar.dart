@@ -915,4 +915,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String civilDefenseDialFailed(String number) {
     return 'تعذّر إجراء الاتصال. يرجى الاتصال بالرقم ${number} يدوياً';
   }
+
+  @override
+  String get accountSignedInAs => 'تم تسجيل الدخول بحساب';
 }
