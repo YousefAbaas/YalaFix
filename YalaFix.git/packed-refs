@@ -1,0 +1,19 @@
+# pack-refs with: peeled fully-peeled sorted 
+01f26efbc6d7dcba5271c9e1b38215d6b4ae82df refs/heads/claude/jwt-login-on-master
+e67fea73d24737f28d2e157e92c5dca92710f5c1 refs/heads/claude/login-error-codes
+7ecc4ae2149e9262c29eab84833e96d73034c05f refs/heads/claude/orders-tab
+9a48de29e92950b49637baadaf6a3c6944e23370 refs/heads/claude/platform-permissions-fix
+cb7004e638fa827fdd32dc194a74522e01287ece refs/heads/feat/figma-core-navigation
+9a86d17f0fb7b27e8187485b67ba69de9e4fe888 refs/heads/feature/screens-and-animations
+58d3f8b44e5aa53589c516f830ac1ecf32a59029 refs/heads/figma-ui-update
+004bd1fc75c1d445d59c8a842f27863da733379c refs/heads/master
+cb7004e638fa827fdd32dc194a74522e01287ece refs/pull/1/head
+4839edd3bcd5c7620ba09a34641ab5da425b2d14 refs/pull/1/merge
+9a48de29e92950b49637baadaf6a3c6944e23370 refs/pull/2/head
+350871658ddbb0a49e57e237f474d2ab4c3fe5db refs/pull/2/merge
+58d3f8b44e5aa53589c516f830ac1ecf32a59029 refs/pull/3/head
+d4fd3148748cd93c05554b38af66cc5400f8955e refs/pull/3/merge
+01f26efbc6d7dcba5271c9e1b38215d6b4ae82df refs/pull/4/head
+e67fea73d24737f28d2e157e92c5dca92710f5c1 refs/pull/5/head
+7ecc4ae2149e9262c29eab84833e96d73034c05f refs/pull/6/head
+91a0dd3e5e3c238481ffbfbd2b0c071ac9de8ff0 refs/pull/6/merge

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// True when the OS asks to reduce motion – every animation below honours it.
 bool reduceMotion(BuildContext c) => MediaQuery.disableAnimationsOf(c);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/auth/auth_api.dart';
 import '../core/auth/auth_scope.dart';
@@ -30,7 +30,7 @@ class _SessionGateState extends State<SessionGate> {
         if (snapshot.connectionState != ConnectionState.done) {
           return const Scaffold(backgroundColor: Colors.white);
         }
-        return snapshot.data == null ? OnboardingScreen() : MainShell();
+        return snapshot.data == null ? const OnboardingScreen() : const MainShell();
       },
     );
   }

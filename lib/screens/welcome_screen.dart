@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../l10n/l10n.dart';
@@ -20,30 +20,30 @@ class WelcomeScreen extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(
                 children: [
-                  SizedBox(height: 60),
-                  FadeSlideIn(
+                  const SizedBox(height: 60),
+                  const FadeSlideIn(
                     dy: 24,
                     duration: Duration(milliseconds: 600),
                     child: AppLogo(height: 150),
                   ),
-                  SizedBox(height: 90),
+                  const SizedBox(height: 90),
                   FadeSlideIn(
                     index: 2,
                     child: PrimaryButton(
                       context.l10n.loginWithEmail,
                       onPressed: () =>
-                          Navigator.of(context).push(appRoute(LoginScreen())),
+                          Navigator.of(context).push(appRoute(const LoginScreen())),
                     ),
                   ),
-                  SizedBox(height: 14),
+                  const SizedBox(height: 14),
                   FadeSlideIn(
                     index: 3,
                     child: SecondaryButton(
                       context.l10n.continueWithGoogle,
-                      icon: Text(
+                      icon: const Text(
                         'G',
                         style: TextStyle(
                           color: Color(0xFF4285F4),
@@ -54,28 +54,28 @@ class WelcomeScreen extends StatelessWidget {
                       // TODO: Google Sign-In (google_sign_in package + Firebase)
                       onPressed: () => Navigator.of(
                         context,
-                      ).pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+                      ).pushAndRemoveUntil(appRoute(const MainShell()), (_) => false),
                     ),
                   ),
-                  SizedBox(height: 18),
+                  const SizedBox(height: 18),
                   TextButton(
                     onPressed: () =>
-                        Navigator.of(context).push(appRoute(SignupFlow())),
+                        Navigator.of(context).push(appRoute(const SignupFlow())),
                     child: Text(
                       context.l10n.createNewAccount,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.navy,
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                       ),
                     ),
                   ),
-                  Spacer(),
+                  const Spacer(),
                   Text(
                     context.l10n.termsNotice,
-                    style: TextStyle(fontSize: 13),
+                    style: const TextStyle(fontSize: 13),
                   ),
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),

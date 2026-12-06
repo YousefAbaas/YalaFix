@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../core/auth/auth_api.dart';
@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
       await auth.login(email: _email.text, password: _pass.text);
       if (!mounted) return;
       unawaited(
-        navigator.pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+        navigator.pushAndRemoveUntil(appRoute(const MainShell()), (_) => false),
       );
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -94,19 +94,19 @@ class _LoginScreenState extends State<LoginScreen> {
             Semantics(
               liveRegion: true,
               child: Padding(
-                padding: EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   _formErr!,
-                  style: TextStyle(color: AppColors.error, fontSize: 14),
+                  style: const TextStyle(color: AppColors.error, fontSize: 14),
                 ),
               ),
             ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           TextButton(
-            onPressed: () => Navigator.of(context).push(appRoute(ForgotFlow())),
+            onPressed: () => Navigator.of(context).push(appRoute(const ForgotFlow())),
             child: Text(
               context.l10n.forgotPassword,
-              style: TextStyle(
+              style: const TextStyle(
                 color: AppColors.navy,
                 fontWeight: FontWeight.w700,
                 fontSize: 15,
@@ -122,11 +122,11 @@ class _LoginScreenState extends State<LoginScreen> {
             onPressed: _submit,
             loading: _loading,
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           SecondaryButton(
             context.l10n.noAccount,
             onPressed: () =>
-                Navigator.of(context).pushReplacement(appRoute(SignupFlow())),
+                Navigator.of(context).pushReplacement(appRoute(const SignupFlow())),
           ),
         ],
       ),

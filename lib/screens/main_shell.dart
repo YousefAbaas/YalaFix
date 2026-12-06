@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../l10n/l10n.dart';
@@ -35,10 +35,10 @@ class _MainShellState extends State<MainShell> {
 
   Widget _tab() => switch (_i) {
     0 => HomeScreen(userName: widget.userName),
-    2 => MessagesScreen(showBack: false),
+    2 => const MessagesScreen(showBack: false),
     // TODO: "My requests" and "Account" are not in the Figma file yet.
     1 => _ComingSoon(context.l10n.navRequests),
-    _ => AccountScreen(),
+    _ => const AccountScreen(),
   };
 
   @override
@@ -59,14 +59,14 @@ class _MainShellState extends State<MainShell> {
       body: AnimatedSwitcher(
         duration: reduceMotion(context)
             ? Duration.zero
-            : Duration(milliseconds: 260),
+            : const Duration(milliseconds: 260),
         switchInCurve: Curves.easeOut,
         child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
       ),
       bottomNavigationBar: SafeArea(
         child: Container(
-          margin: EdgeInsetsDirectional.fromSTEB(10, 0, 10, 8),
-          padding: EdgeInsets.all(8),
+          margin: const EdgeInsetsDirectional.fromSTEB(10, 0, 10, 8),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: AppColors.navBg,
             borderRadius: BorderRadius.circular(30),
@@ -76,11 +76,11 @@ class _MainShellState extends State<MainShell> {
               for (var i = 0; i < _icons.length; i++)
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 3),
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: Pressable(
                       onTap: () => setState(() => _i = i),
                       child: AnimatedContainer(
-                        duration: Duration(milliseconds: 260),
+                        duration: const Duration(milliseconds: 260),
                         curve: Curves.easeOutCubic,
                         height: 42,
                         alignment: Alignment.center,
@@ -89,7 +89,7 @@ class _MainShellState extends State<MainShell> {
                           borderRadius: BorderRadius.circular(22),
                         ),
                         child: AnimatedSwitcher(
-                          duration: Duration(milliseconds: 200),
+                          duration: const Duration(milliseconds: 200),
                           transitionBuilder: (w, a) => FadeTransition(
                             opacity: a,
                             child: ScaleTransition(scale: a, child: w),
@@ -105,7 +105,7 @@ class _MainShellState extends State<MainShell> {
                                   labels[i],
                                   key: ValueKey('t$i'),
                                   maxLines: 1,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.navy,
@@ -133,7 +133,7 @@ class _ComingSoon extends StatelessWidget {
     child: Center(
       child: Text(
         context.l10n.comingSoonTab(title),
-        style: TextStyle(color: AppColors.hint, fontSize: 16),
+        style: const TextStyle(color: AppColors.hint, fontSize: 16),
       ),
     ),
   );

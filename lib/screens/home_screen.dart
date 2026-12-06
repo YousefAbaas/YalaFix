@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../l10n/l10n.dart';
@@ -43,14 +43,14 @@ class HomeScreen extends StatelessWidget {
           children: [
             Text(
               context.l10n.homeProblemTitle,
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(
               context.l10n.homeProblemBody,
-              style: TextStyle(fontSize: 16, height: 1.5),
+              style: const TextStyle(fontSize: 16, height: 1.5),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             SecondaryButton(
               context.l10n.startNewDiagnosis,
               onPressed: () =>
@@ -60,7 +60,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      SizedBox(height: 24),
+      const SizedBox(height: 24),
       _section(context.l10n.ongoingRequests),
       if (requests.isEmpty)
         _box(
@@ -69,7 +69,7 @@ class HomeScreen extends StatelessWidget {
             child: Center(
               child: Text(
                 context.l10n.noRequests,
-                style: TextStyle(color: AppColors.hint, fontSize: 16),
+                style: const TextStyle(color: AppColors.hint, fontSize: 16),
               ),
             ),
           ),
@@ -88,7 +88,7 @@ class HomeScreen extends StatelessWidget {
                       Expanded(
                         child: Text(
                           r.title,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: AppColors.navy,
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
@@ -98,16 +98,16 @@ class HomeScreen extends StatelessWidget {
                       _StatusChip(done: r.done),
                     ],
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   _footer(context, r.date),
                 ],
               ),
             ),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
         ],
       if (requests.isNotEmpty) ...[
-        SizedBox(height: 24),
+        const SizedBox(height: 24),
         _section(context.l10n.activeWarranty),
         _box(
           child: Column(
@@ -115,13 +115,13 @@ class HomeScreen extends StatelessWidget {
             children: [
               Text(
                 context.l10n.sampleWarrantyItem,
-                style: TextStyle(
+                style: const TextStyle(
                   color: AppColors.navy,
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                 ),
               ),
-              SizedBox(height: 18),
+              const SizedBox(height: 18),
               _footer(context, '30/5/2026'),
             ],
           ),
@@ -131,7 +131,7 @@ class HomeScreen extends StatelessWidget {
 
     return SafeArea(
       child: ListView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: [
           FadeSlideIn(
             child: Row(
@@ -139,22 +139,22 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.l10n.greeting(name),
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
                   ),
                 ),
                 IconButton(
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.notifications_none_rounded,
                     color: AppColors.navy,
                   ),
                   onPressed: () =>
                       Navigator.of(context)
-                          .push(appRoute(NotificationsScreen())),
+                          .push(appRoute(const NotificationsScreen())),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 14),
+          const SizedBox(height: 14),
           for (var i = 0; i < blocks.length; i++)
             FadeSlideIn(index: i + 1, child: blocks[i]),
         ],
@@ -163,8 +163,8 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _section(String t) => Padding(
-    padding: EdgeInsets.only(bottom: 12),
-    child: Text(t, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Text(t, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
   );
 
   Widget _box({
@@ -173,7 +173,7 @@ class HomeScreen extends StatelessWidget {
     Color fill = AppColors.field,
   }) => Container(
     width: double.infinity,
-    padding: EdgeInsets.all(12),
+    padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: fill,
       borderRadius: BorderRadius.circular(radius),
@@ -185,12 +185,12 @@ class HomeScreen extends StatelessWidget {
   Widget _footer(BuildContext context, String date) => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      Text(date, style: TextStyle(fontSize: 13)),
+      Text(date, style: const TextStyle(fontSize: 13)),
       Row(
         children: [
-          Icon(Icons.open_in_full, size: 16),
-          SizedBox(width: 6),
-          Text(context.l10n.viewDetails, style: TextStyle(fontSize: 12)),
+          const Icon(Icons.open_in_full, size: 16),
+          const SizedBox(width: 6),
+          Text(context.l10n.viewDetails, style: const TextStyle(fontSize: 12)),
         ],
       ),
     ],
@@ -205,7 +205,7 @@ class _StatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = done ? AppColors.success : AppColors.navy;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: done ? AppColors.successBg : AppColors.field,
         borderRadius: BorderRadius.circular(20),
@@ -219,7 +219,7 @@ class _StatusChip extends StatelessWidget {
             size: 16,
             color: color,
           ),
-          SizedBox(width: 6),
+          const SizedBox(width: 6),
           Text(
             done ? context.l10n.statusDone : context.l10n.statusInProgress,
             style: TextStyle(color: color, fontSize: 13),

@@ -47,7 +47,7 @@ void main() {
         contains(PasswordIssue.tooCommon),
       );
       expect(
-        PasswordPolicy.check('${'a1' * 70}'),
+        PasswordPolicy.check('a1' * 70),
         contains(PasswordIssue.tooLong),
       );
     });
