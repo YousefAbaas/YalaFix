@@ -46,7 +46,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     final l = context.l10n;
     final items = _visible(l);
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FB),
+      backgroundColor: AppColors.backgroundSecondary,
       body: SafeArea(
         child: Column(
           children: [
@@ -58,30 +58,44 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   hintText: l.ordersSearchHint,
-                  hintStyle: const TextStyle(color: AppColors.hint, fontSize: 13),
-                  prefixIcon: const Icon(Icons.search_rounded, color: AppColors.hint),
+                  hintStyle: const TextStyle(
+                    color: AppColors.slate400,
+                    fontSize: 14,
+                  ),
+                  prefixIcon: const Icon(
+                    Icons.search_rounded,
+                    size: 20,
+                    color: AppColors.slate500,
+                  ),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppColors.slate100,
                   isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 13),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 11),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.line),
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.line),
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1.2,
+                    ),
                   ),
                 ),
               ),
             ),
             SizedBox(
-              height: 38,
+              height: 32,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: OrderFilter.values.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, __) => const SizedBox(width: 4),
                 itemBuilder: (_, i) {
                   final f = OrderFilter.values[i];
                   final on = f == _filter;
@@ -94,20 +108,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOut,
                         alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(horizontal: on ? 16 : 14),
                         decoration: BoxDecoration(
-                          color: on ? AppColors.primary : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: on ? AppColors.primary : AppColors.line,
-                          ),
+                          color: on ? const Color(0xFF1E3A8A) : AppColors.slate100,
+                          borderRadius: BorderRadius.circular(9999),
                         ),
                         child: Text(
                           _filterLabel(l, f),
                           style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: on ? Colors.white : AppColors.navy,
+                            fontSize: 12,
+                            height: 16 / 12,
+                            fontWeight: FontWeight.w700,
+                            color: on ? Colors.white : AppColors.slate600,
                           ),
                         ),
                       ),
@@ -135,12 +147,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       )
                     : ListView.builder(
                         key: ValueKey('${_filter.name}|${_search.text.trim()}'),
-                        padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 16),
+                        padding: const EdgeInsetsDirectional.fromSTEB(25, 12, 25, 16),
                         itemCount: items.length,
                         itemBuilder: (_, i) => FadeSlideIn(
                           index: i,
                           child: Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
+                            padding: const EdgeInsets.only(bottom: 14),
                             child: _OrderCard(
                               order: items[i],
                               onDetails: () => showMsg(context, l.orderDetailsSoon),
@@ -166,17 +178,35 @@ class _StatusStyle {
 
 _StatusStyle _styleOf(OrderStatus s) => switch (s) {
   OrderStatus.inProgress => const _StatusStyle(
-    AppColors.navBg, AppColors.navy, Icons.build_outlined),
+    Color(0xFFE2E8F0),
+    Color(0xFF183065),
+    Icons.build_outlined,
+  ),
   OrderStatus.done => const _StatusStyle(
-    AppColors.successBg, AppColors.success, Icons.check_box_outlined),
+    Color(0xFFBBF7D0),
+    Color(0xFF08444A),
+    Icons.check_box_outlined,
+  ),
   OrderStatus.awaitingApproval => const _StatusStyle(
-    AppColors.warnBg, AppColors.warn, Icons.error_outline),
+    Color(0xFFEFD7B3),
+    Color(0xFF6C4204),
+    Icons.error_outline,
+  ),
   OrderStatus.cancelled => const _StatusStyle(
-    AppColors.dangerBg, AppColors.danger, Icons.cancel_outlined),
+    Color(0xFFFECACA),
+    Color(0xFFB91C1C),
+    Icons.cancel_outlined,
+  ),
   OrderStatus.diagnosing => const _StatusStyle(
-    Color(0xFFFAF2FE), Color(0xFF9031B8), Icons.chat_bubble_outline),
+    Color(0xFFFAF2FE),
+    Color(0xFF9031B8),
+    Icons.chat_bubble_outline,
+  ),
   OrderStatus.dispute => const _StatusStyle(
-    AppColors.dangerBg, AppColors.danger, Icons.warning_amber_rounded),
+    Color(0xFFFECACA),
+    Color(0xFFB91C1C),
+    Icons.warning_amber_rounded,
+  ),
 };
 
 String _statusLabel(AppLocalizations l, OrderStatus s) => switch (s) {
@@ -242,8 +272,8 @@ class _OrderCard extends StatelessWidget {
                               Text(
                                 _statusLabel(l, order.status),
                                 style: TextStyle(
-                                  fontSize: 13,
-                                  height: 24 / 13,
+                                  fontSize: 14,
+                                  height: 24 / 14,
                                   color: style.foreground,
                                 ),
                               ),
@@ -253,14 +283,15 @@ class _OrderCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       Text(
                         MaterialLocalizations.of(context).formatCompactDate(order.date),
                         style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.hint,
+                          fontSize: 14,
+                          height: 24 / 14,
+                          color: AppColors.slate400,
                         ),
                       ),
                       const Spacer(),
@@ -276,14 +307,15 @@ class _OrderCard extends StatelessWidget {
                                 l.orderViewDetails,
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.navy,
+                                  height: 20 / 12,
+                                  color: AppColors.ink,
                                 ),
                               ),
                               const SizedBox(width: 4),
                               const Icon(
                                 Icons.open_in_full,
-                                size: 16,
-                                color: AppColors.navy,
+                                size: 17,
+                                color: AppColors.ink,
                               ),
                             ],
                           ),
