@@ -7,7 +7,8 @@ Iterable<File> _libFiles() =>
         .listSync(recursive: true)
         .whereType<File>()
         .where((f) => f.path.endsWith('.dart'))
-        .where((f) => !f.path.startsWith('lib/l10n/'));
+        // Normalise path separators so this also works on Windows.
+        .where((f) => !f.path.replaceAll('\\', '/').startsWith('lib/l10n/'));
 
 void main() {
   test('no hard-coded Arabic text outside lib/l10n (use the ARB files)', () {
