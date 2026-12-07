@@ -302,5 +302,33 @@
     "description": "App."
   },
   "civilDefenseDialFailed": "تعذّر إجراء الاتصال. يرجى الاتصال بالرقم {number} يدوياً",
-  "accountSignedInAs": "تم تسجيل الدخول بحساب"
+  "accountSignedInAs": "تم تسجيل الدخول بحساب",
+  "counterCompleted": "طلبات مكتملة",
+  "@counterCompleted": {
+    "description": "App."
+  },
+  "counterOngoing": "طلبات جارية",
+  "@counterOngoing": {
+    "description": "App."
+  },
+  "counterWarranties": "ضمان نشط",
+  "@counterWarranties": {
+    "description": "App."
+  },
+  "editProfile": "تعديل",
+  "@editProfile": {
+    "description": "App."
+  },
+  "appearanceTitle": "المظهر",
+  "@appearanceTitle": {
+    "description": "App."
+  },
+  "supportAndHelp": "الدعم والمساعدة",
+  "@supportAndHelp": {
+    "description": "App."
+  },
+  "myCurrentLocation": "موقعي الحالي",
+  "@myCurrentLocation": {
+    "description": "App."
+  }
 }
