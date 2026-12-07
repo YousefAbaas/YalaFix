@@ -40,7 +40,7 @@ Rules the backend must enforce itself (the app only guards the UX): password at 
 | 13 | Notifications | `GET /notifications/` | `messages_screen.dart` |
 
 ## Decisions needed
-- **Google sign-in:** the buttons exist but are disabled. Either provide a token-exchange endpoint or drop the buttons.
+- **Google sign-in:** the buttons only show "coming soon" and never open the app. Either provide a token-exchange endpoint or drop the buttons.
 - **Push notifications:** not in the app today (no Firebase). If wanted, add a device-token endpoint and tell us which service.
 - **Pagination:** use one style everywhere (for example `?page=` and `next` links).
 - **Error codes:** please publish the list (for example `invalid_credentials`, `account_locked`, `code_expired`) so every one gets a translated message.

@@ -6,7 +6,6 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'language_sheet.dart';
 import 'login_screen.dart';
-import 'main_shell.dart';
 import 'signup_flow.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -51,10 +50,14 @@ class WelcomeScreen extends StatelessWidget {
                           fontSize: 18,
                         ),
                       ),
-                      // TODO: Google Sign-In (google_sign_in package + Firebase)
-                      onPressed: () => Navigator.of(
+                      // TODO: Google Sign-In (needs a backend token-exchange endpoint).
+                      // It must never open the app without a signed-in session.
+                      onPressed: () => showMsg(
                         context,
-                      ).pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+                        context.l10n.comingSoonTab(
+                          context.l10n.continueWithGoogle,
+                        ),
+                      ),
                     ),
                   ),
                   SizedBox(height: 18),
