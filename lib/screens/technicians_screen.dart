@@ -40,7 +40,7 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
   Widget build(BuildContext context) {
     final list = _visible(context.l10n);
     return Scaffold(
-      backgroundColor: Color(0xFFF4F6FB),
+      backgroundColor: AppColors.backgroundSecondary,
       body: SafeArea(
         child: Column(
           children: [
@@ -52,30 +52,41 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   hintText: context.l10n.techSearchHint,
-                  hintStyle: TextStyle(color: AppColors.hint, fontSize: 13),
-                  prefixIcon: Icon(Icons.search_rounded, color: AppColors.hint),
+                  hintStyle: TextStyle(color: AppColors.slate400, fontSize: 14),
+                  prefixIcon: Icon(
+                    Icons.search_rounded,
+                    size: 20,
+                    color: AppColors.slate500,
+                  ),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppColors.slate100,
                   isDense: true,
-                  contentPadding: EdgeInsets.symmetric(vertical: 13),
+                  contentPadding: EdgeInsets.symmetric(vertical: 11),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: AppColors.line),
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: AppColors.line),
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: AppColors.primary,
+                      width: 1.2,
+                    ),
                   ),
                 ),
               ),
             ),
             SizedBox(
-              height: 38,
+              height: 32,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 itemCount: TechCategory.values.length + 1,
-                separatorBuilder: (_, __) => SizedBox(width: 8),
+                separatorBuilder: (_, __) => SizedBox(width: 4),
                 itemBuilder: (_, i) {
                   final TechCategory? c = i == 0
                       ? null
@@ -87,13 +98,10 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                       duration: Duration(milliseconds: 220),
                       curve: Curves.easeOut,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      padding: EdgeInsets.symmetric(horizontal: on ? 16 : 14),
                       decoration: BoxDecoration(
-                        color: on ? AppColors.primary : Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: on ? AppColors.primary : AppColors.line,
-                        ),
+                        color: on ? Color(0xFF1E3A8A) : AppColors.slate100,
+                        borderRadius: BorderRadius.circular(9999),
                       ),
                       child: AnimatedDefaultTextStyle(
                         duration: Duration(milliseconds: 220),
@@ -101,9 +109,10 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                           fontFamily: DefaultTextStyle.of(context)
                               .style
                               .fontFamily,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: on ? Colors.white : AppColors.navy,
+                          fontSize: 12,
+                          height: 16 / 12,
+                          fontWeight: FontWeight.w700,
+                          color: on ? Colors.white : AppColors.slate600,
                         ),
                         child: Text(
                           c == null
@@ -132,7 +141,7 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                       )
                     : ListView.builder(
                         key: ValueKey('$_category|${_search.text.trim()}'),
-                        padding: EdgeInsetsDirectional.fromSTEB(16, 4, 16, 16),
+                        padding: EdgeInsetsDirectional.fromSTEB(19, 12, 19, 16),
                         itemCount: list.length,
                         itemBuilder: (_, i) => FadeSlideIn(
                           index: i,
@@ -148,6 +157,12 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
   }
 }
 
+// Figma colours for the technician card.
+const _cardBorder = Color(0xFFD5D7E4);
+const _stripBg = Color(0xFFF4F3FB);
+const _nameColor = Color(0xFF1A1B21);
+const _subColor = Color(0xFF434652);
+
 class _TechCard extends StatelessWidget {
   final Technician tech;
   const _TechCard({required this.tech});
@@ -156,99 +171,174 @@ class _TechCard extends StatelessWidget {
       Navigator.of(c).push(appRoute(TechnicianProfileScreen(tech: tech)));
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: 12),
-    child: Pressable(
-      onTap: () => _open(context),
-      child: InfoCard(
-        child: Column(
-          children: [
-            Row(
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12),
+      child: Pressable(
+        onTap: () => _open(context),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _cardBorder),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(17),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Hero(tag: 'tech-${tech.id}', child: TechAvatar(size: 50)),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Hero(tag: 'tech-${tech.id}', child: TechAvatar(size: 48)),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Flexible(
-                            child: Text(
-                              tech.name,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 15,
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  tech.name,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    height: 24 / 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: _nameColor,
+                                  ),
+                                ),
                               ),
-                            ),
+                              SizedBox(width: 4),
+                              Icon(
+                                Icons.verified_rounded,
+                                size: 16,
+                                color: AppColors.navy,
+                              ),
+                            ],
                           ),
-                          SizedBox(width: 4),
-                          Icon(
-                            Icons.verified_rounded,
-                            size: 16,
-                            color: AppColors.primary,
+                          Text(
+                            tech.specialty,
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 18 / 12,
+                              color: _subColor,
+                            ),
                           ),
                         ],
                       ),
-                      SizedBox(height: 2),
-                      Text(
-                        tech.specialty,
-                        style: TextStyle(fontSize: 12, color: AppColors.hint),
-                      ),
-                    ],
+                    ),
+                    _AvailabilityBadge(
+                      label: tech.availableNow
+                          ? l.availableNow
+                          : l.etaWithinMinutes(tech.etaMinutes),
+                      now: tech.availableNow,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 12),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: _stripBg,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.star_rounded,
+                          size: 16,
+                          color: AppColors.navy,
+                        ),
+                        SizedBox(width: 4),
+                        Text(
+                          l.ratingWithReviews(tech.rating, tech.reviews),
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 18 / 12,
+                            color: _nameColor,
+                          ),
+                        ),
+                        Spacer(),
+                        Icon(
+                          Icons.near_me_outlined,
+                          size: 16,
+                          color: _subColor,
+                        ),
+                        SizedBox(width: 4),
+                        Text(
+                          l.distanceKm(tech.km),
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 18 / 12,
+                            color: _subColor,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                tech.availableNow
-                    ? Pill(
-                        context.l10n.availableNow,
-                        icon: Icons.check_circle_outline,
-                        fg: AppColors.success,
-                        bg: AppColors.okBg,
-                        fontSize: 11.5,
-                      )
-                    : Pill(
-                        context.l10n.etaWithinMinutes(tech.etaMinutes),
-                        icon: Icons.schedule_rounded,
-                        fg: AppColors.navy,
-                        bg: AppColors.field,
-                        fontSize: 11.5,
+                SizedBox(height: 12),
+                Pressable(
+                  onTap: () => _open(context),
+                  child: Container(
+                    height: 44,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      l.viewDetails,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 20 / 14,
+                        color: Colors.white,
                       ),
+                    ),
+                  ),
+                ),
               ],
             ),
-            SizedBox(height: 10),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              decoration: BoxDecoration(
-                color: AppColors.field,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.star_rounded, size: 16, color: AppColors.orange),
-                  SizedBox(width: 4),
-                  Text(
-                    context.l10n.ratingWithReviews(tech.rating, tech.reviews),
-                    style: TextStyle(fontSize: 12),
-                  ),
-                  Spacer(),
-                  Icon(Icons.near_me_outlined, size: 14, color: AppColors.hint),
-                  SizedBox(width: 4),
-                  Text(
-                    context.l10n.distanceKm(tech.km),
-                    style: TextStyle(fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 10),
-            PrimaryButton(
-              context.l10n.viewDetails,
-              onPressed: () => _open(context),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Green "available now" / blue "within N minutes" pill (12pt regular).
+class _AvailabilityBadge extends StatelessWidget {
+  final String label;
+  final bool now;
+  const _AvailabilityBadge({required this.label, required this.now});
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = now ? Color(0xFF15803D) : AppColors.primary;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: now ? Color(0xFFBBF7D0) : AppColors.blue100,
+        borderRadius: BorderRadius.circular(9999),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(label, style: TextStyle(fontSize: 12, height: 16 / 12, color: fg)),
+            SizedBox(width: 4),
+            Icon(
+              now ? Icons.check_circle_outline : Icons.schedule_rounded,
+              size: 14,
+              color: fg,
             ),
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }

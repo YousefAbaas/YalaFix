@@ -910,4 +910,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewWarrantyDocument => 'View warranty document';
+
+  @override
+  String get counterCompleted => 'Completed requests';
+
+  @override
+  String get counterOngoing => 'Ongoing requests';
+
+  @override
+  String get counterWarranties => 'Active warranties';
+
+  @override
+  String get editProfile => 'Edit';
+
+  @override
+  String get appearanceTitle => 'Appearance';
+
+  @override
+  String get supportAndHelp => 'Support and help';
+
+  @override
+  String get myCurrentLocation => 'My current location';
 }

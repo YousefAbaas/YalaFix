@@ -852,6 +852,27 @@ abstract class AppLocalizations {
 
   /// App
   String get viewWarrantyDocument;
+
+  /// App
+  String get counterCompleted;
+
+  /// App
+  String get counterOngoing;
+
+  /// App
+  String get counterWarranties;
+
+  /// App
+  String get editProfile;
+
+  /// App
+  String get appearanceTitle;
+
+  /// App
+  String get supportAndHelp;
+
+  /// App
+  String get myCurrentLocation;
 }
 
 class _AppLocalizationsDelegate
