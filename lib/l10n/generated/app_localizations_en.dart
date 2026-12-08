@@ -939,4 +939,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myCurrentLocation => 'My current location';
+
+  @override
+  String get severityPrefix => 'Severity:';
 }

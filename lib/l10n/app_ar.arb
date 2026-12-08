@@ -330,5 +330,9 @@
   "myCurrentLocation": "موقعي الحالي",
   "@myCurrentLocation": {
     "description": "App."
+  },
+  "severityPrefix": "تقييم الخطورة:",
+  "@severityPrefix": {
+    "description": "App."
   }
 }

@@ -1206,5 +1206,9 @@
   "myCurrentLocation": "My current location",
   "@myCurrentLocation": {
     "description": "App."
+  },
+  "severityPrefix": "Severity:",
+  "@severityPrefix": {
+    "description": "App."
   }
 }

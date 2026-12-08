@@ -879,6 +879,9 @@ abstract class AppLocalizations {
 
   /// App
   String get myCurrentLocation;
+
+  /// App
+  String get severityPrefix;
 }
 
 class _AppLocalizationsDelegate

@@ -939,4 +939,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myCurrentLocation => 'موقعي الحالي';
+
+  @override
+  String get severityPrefix => 'تقييم الخطورة:';
 }
