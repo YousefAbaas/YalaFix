@@ -308,40 +308,43 @@ class _Counters extends StatelessWidget {
     final l = context.l10n;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: _CounterCard(
-              value: completed,
-              label: l.counterCompleted,
-              icon: Icons.check_circle_outline_rounded,
-              iconBg: Color(0xFFECFDF5),
-              iconFg: Color(0xFF059669),
-              height: 106,
+      // Equal-height cards that grow with the content (large text, Arabic).
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: _CounterCard(
+                value: completed,
+                label: l.counterCompleted,
+                icon: Icons.check_circle_outline_rounded,
+                iconBg: Color(0xFFECFDF5),
+                iconFg: Color(0xFF059669),
+                height: 106,
+              ),
             ),
-          ),
-          SizedBox(width: 10),
-          Expanded(
-            child: _CounterCard(
-              value: ongoing,
-              label: l.counterOngoing,
-              icon: Icons.schedule_rounded,
-              iconBg: Color(0xFFEFF6FF),
-              iconFg: Color(0xFF2563EB),
+            SizedBox(width: 10),
+            Expanded(
+              child: _CounterCard(
+                value: ongoing,
+                label: l.counterOngoing,
+                icon: Icons.schedule_rounded,
+                iconBg: Color(0xFFEFF6FF),
+                iconFg: Color(0xFF2563EB),
+              ),
             ),
-          ),
-          SizedBox(width: 10),
-          Expanded(
-            child: _CounterCard(
-              value: warranties,
-              label: l.counterWarranties,
-              icon: Icons.shield_outlined,
-              iconBg: Color(0xFFFFFBEB),
-              iconFg: Color(0xFFF59E0B),
+            SizedBox(width: 10),
+            Expanded(
+              child: _CounterCard(
+                value: warranties,
+                label: l.counterWarranties,
+                icon: Icons.shield_outlined,
+                iconBg: Color(0xFFFFFBEB),
+                iconFg: Color(0xFFF59E0B),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -364,7 +367,7 @@ class _CounterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: height,
+    constraints: BoxConstraints(minHeight: height),
     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     decoration: BoxDecoration(
       color: Colors.white,
