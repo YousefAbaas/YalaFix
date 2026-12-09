@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:yalafix/core/auth/auth_api.dart';
 import 'package:yalafix/core/security/secure_store.dart';
+import 'package:yalafix/screens/account_screen.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -21,6 +22,19 @@ Future<(AuthApi, SessionStore)> _signedIn() async {
   return (api, session);
 }
 
+/// The Figma profile layout is taller than the test surface, so the lazy list
+/// has not built the log-out button yet; scroll it into view first.
+Future<void> _scrollToLogOut(WidgetTester tester) => tester.scrollUntilVisible(
+  find.text('Log out'),
+  200,
+  scrollable: find
+      .descendant(
+        of: find.byType(AccountScreen),
+        matching: find.byType(Scrollable),
+      )
+      .first,
+);
+
 void main() {
   testWidgets('account tab shows the signed-in email', (tester) async {
     final (api, _) = await _signedIn();
@@ -30,6 +44,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('c@example.com'), findsOneWidget);
+    await _scrollToLogOut(tester);
     expect(find.text('Log out'), findsOneWidget);
   });
 
@@ -39,6 +54,7 @@ void main() {
     await tester.tap(find.text('Account'));
     await tester.pumpAndSettle();
 
+    await _scrollToLogOut(tester);
     await tester.tap(find.text('Log out'));
     await tester.pumpAndSettle();
 
