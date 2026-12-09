@@ -328,5 +328,7 @@
   "myCurrentLocation": "موقعي الحالي",
   "@myCurrentLocation": {
     "description": "App."
-  }
+  },
+  "civilDefenseDialFailed": "تعذّر إجراء الاتصال. يرجى الاتصال بالرقم {number} يدوياً",
+  "accountSignedInAs": "تم تسجيل الدخول بحساب"
 }

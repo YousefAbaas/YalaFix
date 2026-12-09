@@ -931,4 +931,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myCurrentLocation => 'My current location';
+
+  @override
+  String civilDefenseDialFailed(String number) {
+    return 'Unable to place the call. Please dial ${number} yourself';
+  }
+
+  @override
+  String get accountSignedInAs => 'Signed in as';
 }
