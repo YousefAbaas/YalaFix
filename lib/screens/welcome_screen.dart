@@ -43,9 +43,8 @@ class WelcomeScreen extends StatelessWidget {
                     child: SecondaryButton(
                       context.l10n.continueWithGoogle,
                       icon: GoogleGlyph(),
-                      // TODO: Google Sign-In (google_sign_in package + Firebase).
-                      // Until it exists this must NOT enter the app: signing in
-                      // without credentials would bypass authentication.
+                      // TODO: Google Sign-In (needs a backend token-exchange endpoint).
+                      // It must never open the app without a signed-in session.
                       onPressed: () => showMsg(
                         context,
                         context.l10n.comingSoonTab(
