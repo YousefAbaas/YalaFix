@@ -912,6 +912,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewWarrantyDocument => 'عرض وثيقة الضمان';
 
   @override
+  String get counterCompleted => 'طلبات مكتملة';
+
+  @override
+  String get counterOngoing => 'طلبات جارية';
+
+  @override
+  String get counterWarranties => 'ضمان نشط';
+
+  @override
+  String get editProfile => 'تعديل';
+
+  @override
+  String get appearanceTitle => 'المظهر';
+
+  @override
+  String get supportAndHelp => 'الدعم والمساعدة';
+
+  @override
+  String get myCurrentLocation => 'موقعي الحالي';
+
+  @override
   String civilDefenseDialFailed(String number) {
     return 'تعذّر إجراء الاتصال. يرجى الاتصال بالرقم ${number} يدوياً';
   }

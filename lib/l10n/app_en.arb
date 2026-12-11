@@ -1166,6 +1166,34 @@
   "@viewWarrantyDocument": {
     "description": "App."
   },
+  "counterCompleted": "Completed requests",
+  "@counterCompleted": {
+    "description": "App."
+  },
+  "counterOngoing": "Ongoing requests",
+  "@counterOngoing": {
+    "description": "App."
+  },
+  "counterWarranties": "Active warranties",
+  "@counterWarranties": {
+    "description": "App."
+  },
+  "editProfile": "Edit",
+  "@editProfile": {
+    "description": "App."
+  },
+  "appearanceTitle": "Appearance",
+  "@appearanceTitle": {
+    "description": "App."
+  },
+  "supportAndHelp": "Support and help",
+  "@supportAndHelp": {
+    "description": "App."
+  },
+  "myCurrentLocation": "My current location",
+  "@myCurrentLocation": {
+    "description": "App."
+  },
   "civilDefenseDialFailed": "Unable to place the call. Please dial {number} yourself",
   "@civilDefenseDialFailed": {
     "description": "Shown when the phone dialer cannot open for the civil defence emergency number.",
