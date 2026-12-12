@@ -13,9 +13,31 @@ http.Response _json(Object body, [int status = 200]) => http.Response(
 );
 
 Map<String, dynamic> _loginBody({String access = 'old', String role = 'CUSTOMER'}) => {
-  'access': access,
-  'refresh': 'refresh-1',
-  'user': {'id': 'u1', 'email': 'c@example.com', 'role': role},
+  'success': true,
+  'data': {
+    'access_token': access,
+    'token_type': 'Bearer',
+    'expires_in': 900,
+    'refresh_token': 'refresh-1',
+    'user': {
+      'id': 'u1',
+      'email': 'c@example.com',
+      'full_name': 'Test Customer',
+      'account_type': role,
+      'status': 'ACTIVE',
+      'is_email_verified': true,
+    },
+  },
+  'meta': {'request_id': 'r1'},
+};
+
+Map<String, dynamic> _refreshBody(String access, [String? refresh]) => {
+  'success': true,
+  'data': {
+    'access_token': access,
+    'token_type': 'Bearer',
+    if (refresh != null) 'refresh_token': refresh,
+  },
 };
 
 AuthApi _api(MockClientHandler handler, [SessionStore? session]) => AuthApi(
@@ -45,7 +67,7 @@ void main() {
 
     await api.login(email: ' c@example.com ', password: 'secret');
 
-    expect(seen.url.path, endsWith('/api/v1/auth/login/'));
+    expect(seen.url.path, endsWith('/api/v1/auth/login'));
     expect(jsonDecode(seen.body), {'email': 'c@example.com', 'password': 'secret'});
   });
 
@@ -100,10 +122,10 @@ void main() {
     final seenAuth = <String>[];
     final api = _api((request) async {
       final path = request.url.path;
-      if (path.endsWith('/auth/login/')) return _json(_loginBody());
-      if (path.endsWith('/auth/token/refresh/')) {
+      if (path.endsWith('/auth/login')) return _json(_loginBody());
+      if (path.endsWith('/auth/refresh')) {
         refreshCalls++;
-        return _json({'access': 'new'});
+        return _json(_refreshBody('new', 'refresh-2'));
       }
       seenAuth.add(request.headers['Authorization'] ?? '');
       return request.headers['Authorization'] == 'Bearer new'
@@ -123,10 +145,10 @@ void main() {
     var refreshCalls = 0;
     final api = _api((request) async {
       final path = request.url.path;
-      if (path.endsWith('/auth/login/')) return _json(_loginBody());
-      if (path.endsWith('/auth/token/refresh/')) {
+      if (path.endsWith('/auth/login')) return _json(_loginBody());
+      if (path.endsWith('/auth/refresh')) {
         refreshCalls++;
-        return _json({'access': 'new'});
+        return _json(_refreshBody('new', 'refresh-2'));
       }
       return request.headers['Authorization'] == 'Bearer new'
           ? _json({'ok': true})
@@ -144,11 +166,72 @@ void main() {
     expect(refreshCalls, 1);
   });
 
+  test('refresh sends refresh_token and stores the rotated one', () async {
+    final session = SessionStore(MemorySecureStore());
+    final bodies = <Map<String, dynamic>>[];
+    final api = _api((request) async {
+      final path = request.url.path;
+      if (path.endsWith('/auth/login')) return _json(_loginBody());
+      if (path.endsWith('/auth/refresh')) {
+        bodies.add(jsonDecode(request.body) as Map<String, dynamic>);
+        return _json(_refreshBody('new-${bodies.length}', 'refresh-${bodies.length + 1}'));
+      }
+      return request.headers['Authorization'] == 'Bearer new-2'
+          ? _json({'ok': true})
+          : _json({'detail': 'expired'}, 401);
+    }, session);
+    await api.login(email: 'c@example.com', password: 'secret');
+
+    final response = await api.authorizedSend('GET', '/api/v1/me/');
+    expect(response.statusCode, 401, reason: 'new-1 is still not accepted');
+    final second = await api.authorizedSend('GET', '/api/v1/me/');
+
+    expect(second.statusCode, 200);
+    expect(bodies, [
+      {'refresh_token': 'refresh-1'},
+      {'refresh_token': 'refresh-2'},
+    ]);
+    expect(await session.refreshToken, 'refresh-3');
+  });
+
+  test('logout revokes the session on the server and signs out', () async {
+    final session = SessionStore(MemorySecureStore());
+    http.Request? logoutRequest;
+    final api = _api((request) async {
+      if (request.url.path.endsWith('/auth/logout')) {
+        logoutRequest = request;
+        return _json({'success': true});
+      }
+      return _json(_loginBody());
+    }, session);
+    await api.login(email: 'c@example.com', password: 'secret');
+
+    await api.logout();
+
+    expect(jsonDecode(logoutRequest!.body), {'refresh_token': 'refresh-1'});
+    expect(await session.isSignedIn, isFalse);
+  });
+
+  test('logout still signs out when the server is unreachable', () async {
+    final session = SessionStore(MemorySecureStore());
+    final api = _api((request) async {
+      if (request.url.path.endsWith('/auth/logout')) {
+        throw http.ClientException('offline');
+      }
+      return _json(_loginBody());
+    }, session);
+    await api.login(email: 'c@example.com', password: 'secret');
+
+    await api.logout();
+
+    expect(await session.isSignedIn, isFalse);
+  });
+
   test('a rejected refresh token signs the user out', () async {
     final session = SessionStore(MemorySecureStore());
     final api = _api((request) async {
       final path = request.url.path;
-      if (path.endsWith('/auth/login/')) return _json(_loginBody());
+      if (path.endsWith('/auth/login')) return _json(_loginBody());
       return _json({'detail': 'invalid'}, 401);
     }, session);
     await api.login(email: 'c@example.com', password: 'secret');

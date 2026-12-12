@@ -41,7 +41,7 @@ class AuthUser {
   factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
     id: json['id']?.toString() ?? '',
     email: json['email']?.toString() ?? '',
-    role: json['role']?.toString() ?? '',
+    role: (json['account_type'] ?? json['role'])?.toString() ?? '',
   );
 
   final String id;
@@ -74,17 +74,18 @@ class AuthApi {
   }) async {
     final response = await _guard(
       () => _client.post(
-        ApiConfig.endpoint('/api/v1/auth/login/'),
+        ApiConfig.endpoint('/api/v1/auth/login'),
         headers: _jsonHeaders,
         body: jsonEncode({'email': email.trim(), 'password': password}),
       ),
     );
     if (response.statusCode != 200) throw _toException(response);
 
-    final body = _decode(response.body);
-    final access = body['access']?.toString() ?? '';
-    final refresh = body['refresh']?.toString() ?? '';
-    final userValue = body['user'];
+    final dataValue = _decode(response.body)['data'];
+    final data = dataValue is Map<String, dynamic> ? dataValue : const <String, dynamic>{};
+    final access = data['access_token']?.toString() ?? '';
+    final refresh = data['refresh_token']?.toString() ?? '';
+    final userValue = data['user'];
     if (access.isEmpty || refresh.isEmpty || userValue is! Map<String, dynamic>) {
       throw const ApiException(
         statusCode: 502,
@@ -156,7 +157,27 @@ class AuthApi {
     return _sendWithToken(method, path, fresh, body);
   }
 
-  Future<void> logout() => _session.signOut();
+  /// Revokes the refresh session on the server when reachable, and always
+  /// clears the local session so sign-out never waits on the network.
+  Future<void> logout() async {
+    final refresh = await _session.refreshToken;
+    if (refresh != null && refresh.isNotEmpty) {
+      try {
+        await _guard(
+          () => _client.post(
+            ApiConfig.endpoint('/api/v1/auth/logout'),
+            headers: _jsonHeaders,
+            body: jsonEncode({'refresh_token': refresh}),
+          ),
+        ).timeout(const Duration(seconds: 3));
+      } on ApiException {
+        // Offline or rejected: the local sign-out below still happens.
+      } on TimeoutException {
+        // Same: do not keep the user waiting.
+      }
+    }
+    await _session.signOut();
+  }
 
   Future<String> _refreshOnce() {
     final inFlight = _refreshing;
@@ -177,19 +198,21 @@ class AuthApi {
     }
     final response = await _guard(
       () => _client.post(
-        ApiConfig.endpoint('/api/v1/auth/token/refresh/'),
+        ApiConfig.endpoint('/api/v1/auth/refresh'),
         headers: _jsonHeaders,
-        body: jsonEncode({'refresh': refresh}),
+        body: jsonEncode({'refresh_token': refresh}),
       ),
     );
     if (response.statusCode != 200) {
       final error = _toException(response);
-      if (response.statusCode == 400 || response.statusCode == 401) {
+      if (const {400, 401, 403}.contains(response.statusCode)) {
         await _session.signOut();
       }
       throw error;
     }
-    final access = _decode(response.body)['access']?.toString() ?? '';
+    final dataValue = _decode(response.body)['data'];
+    final data = dataValue is Map<String, dynamic> ? dataValue : const <String, dynamic>{};
+    final access = data['access_token']?.toString() ?? '';
     if (access.isEmpty) {
       throw const ApiException(
         statusCode: 502,
@@ -197,7 +220,10 @@ class AuthApi {
         message: 'Incomplete refresh response.',
       );
     }
-    await _session.saveAccess(access);
+    // The server rotates refresh tokens: keep the new one or the next
+    // refresh would be rejected.
+    final rotated = data['refresh_token']?.toString() ?? '';
+    await _session.save(access: access, refresh: rotated.isEmpty ? refresh : rotated);
     return access;
   }
 

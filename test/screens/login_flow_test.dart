@@ -62,9 +62,19 @@ void main() {
   testWidgets('valid customer login opens the app', (tester) async {
     final api = _api(
       (_) async => _json({
-        'access': 'a',
-        'refresh': 'r',
-        'user': {'id': 'u1', 'email': 'c@example.com', 'role': 'CUSTOMER'},
+        'success': true,
+        'data': {
+          'access_token': 'a',
+          'refresh_token': 'r',
+          'user': {
+            'id': 'u1',
+            'email': 'c@example.com',
+            'full_name': 'Test Customer',
+            'account_type': 'CUSTOMER',
+            'status': 'ACTIVE',
+            'is_email_verified': true,
+          },
+        },
       }),
     );
     await _openLogin(tester, api);
