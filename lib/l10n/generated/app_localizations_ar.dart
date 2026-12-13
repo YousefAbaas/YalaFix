@@ -580,6 +580,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get deliveryServiceTitle => 'خدمة ديلفري لاستلام القطعة';
+
+  @override
+  String get deliveryServiceUnavailable => 'غير متوفرة';
+
+  @override
+  String get deliveryServiceUnavailableBody => 'لا تتوفر خدمة استلام القطعة؛ يتم الإصلاح في موقعك';
+
+  @override
+  String get serviceInspectDiagnoseNote => 'تخصم من التكلفة عند الموافقة على الإصلاح';
+
+  @override
+  String get serviceCleaningMaintenanceNote => 'غسيل الوحدة الداخلية والخارجية';
+
+  @override
+  String get serviceRefrigerantRefillNote => 'شامل فحص الضغط والتأكد من عدم التسريب';
+
+  @override
   String get inspectionFee => 'رسوم المعاينة';
 
   @override

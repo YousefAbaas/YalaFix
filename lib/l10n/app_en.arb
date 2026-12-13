@@ -1206,5 +1206,29 @@
   "accountSignedInAs": "Signed in as",
   "@accountSignedInAs": {
     "description": "Label above the signed-in email on the Account tab."
+  },
+  "deliveryServiceTitle": "Parts pickup delivery",
+  "@deliveryServiceTitle": {
+    "description": "Technicians."
+  },
+  "deliveryServiceUnavailable": "Unavailable",
+  "@deliveryServiceUnavailable": {
+    "description": "Technicians."
+  },
+  "deliveryServiceUnavailableBody": "Part pickup is not available; the repair is done at your location.",
+  "@deliveryServiceUnavailableBody": {
+    "description": "Technicians."
+  },
+  "serviceInspectDiagnoseNote": "Deducted from the cost when you approve the repair",
+  "@serviceInspectDiagnoseNote": {
+    "description": "Technicians."
+  },
+  "serviceCleaningMaintenanceNote": "Washing of the indoor and outdoor units",
+  "@serviceCleaningMaintenanceNote": {
+    "description": "Technicians."
+  },
+  "serviceRefrigerantRefillNote": "Includes a pressure check and confirmation that there is no leak",
+  "@serviceRefrigerantRefillNote": {
+    "description": "Technicians."
   }
 }

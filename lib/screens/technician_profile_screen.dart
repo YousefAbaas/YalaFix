@@ -146,6 +146,7 @@ class TechnicianProfileScreen extends StatelessWidget {
           ],
         ),
       ),
+      _DeliveryUnavailableCard(),
       InfoCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +186,28 @@ class TechnicianProfileScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(s.title, style: TextStyle(fontSize: 13)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            s.title,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          if (s.note != null) ...[
+                            SizedBox(height: 2),
+                            Text(
+                              s.note!,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.hint,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                     Text(
                       context.l10n.price(s.priceSar),
@@ -320,6 +342,70 @@ class TechnicianProfileScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Parts-pickup delivery is not offered: the repair is done at the customer's
+/// location. Shown as a muted card, as in the Figma profile design.
+class _DeliveryUnavailableCard extends StatelessWidget {
+  const _DeliveryUnavailableCard();
+
+  static const _muted = Color(0xFF5B6980);
+  static const _mutedBg = Color(0xFFF1F5F9);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Container(
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Color(0xFFE2E8F0)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: _mutedBg),
+            child: Icon(Icons.block_rounded, size: 18, color: _muted),
+          ),
+          SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l.deliveryServiceTitle,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                    Pill(
+                      l.deliveryServiceUnavailable,
+                      fg: _muted,
+                      bg: _mutedBg,
+                      fontSize: 11,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 4),
+                Text(
+                  l.deliveryServiceUnavailableBody,
+                  style: TextStyle(fontSize: 12, color: _muted),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

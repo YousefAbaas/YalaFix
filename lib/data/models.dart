@@ -8,7 +8,8 @@ enum TechCategory { ac, plumbing, electrical, electronics }
 class ServiceItem {
   final String title;
   final int priceSar;
-  const ServiceItem(this.title, this.priceSar);
+  final String? note;
+  const ServiceItem(this.title, this.priceSar, [this.note]);
 }
 
 class ReviewItem {

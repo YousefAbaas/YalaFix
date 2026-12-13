@@ -590,6 +590,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get deliveryServiceTitle => 'Parts pickup delivery';
+
+  @override
+  String get deliveryServiceUnavailable => 'Unavailable';
+
+  @override
+  String get deliveryServiceUnavailableBody => 'Part pickup is not available; the repair is done at your location.';
+
+  @override
+  String get serviceInspectDiagnoseNote => 'Deducted from the cost when you approve the repair';
+
+  @override
+  String get serviceCleaningMaintenanceNote => 'Washing of the indoor and outdoor units';
+
+  @override
+  String get serviceRefrigerantRefillNote => 'Includes a pressure check and confirmation that there is no leak';
+
+  @override
   String get inspectionFee => 'Inspection fee';
 
   @override

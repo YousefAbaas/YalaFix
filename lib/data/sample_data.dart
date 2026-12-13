@@ -47,9 +47,9 @@ class SampleData implements TechnicianRepository {
       availableNow: true,
       tags: [l.tagSplit, l.tagCentral, l.tagLeakDetection],
       services: [
-        ServiceItem(l.serviceInspectDiagnose, 75),
-        ServiceItem(l.serviceCleaningMaintenance, 150),
-        ServiceItem(l.serviceRefrigerantRefill, 220),
+        ServiceItem(l.serviceInspectDiagnose, 75, l.serviceInspectDiagnoseNote),
+        ServiceItem(l.serviceCleaningMaintenance, 150, l.serviceCleaningMaintenanceNote),
+        ServiceItem(l.serviceRefrigerantRefill, 220, l.serviceRefrigerantRefillNote),
       ],
       reviewList: _reviews,
     ),
