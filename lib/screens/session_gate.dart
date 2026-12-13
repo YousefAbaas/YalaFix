@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/auth/auth_api.dart';
 import '../core/auth/auth_scope.dart';
+import '../loading.dart';
 import 'main_shell.dart';
 import 'onboarding_screen.dart';
 
@@ -28,7 +29,10 @@ class _SessionGateState extends State<SessionGate> {
       future: _restore,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Scaffold(backgroundColor: Colors.white);
+          return const Scaffold(
+            backgroundColor: Colors.white,
+            body: AppLoadingView(),
+          );
         }
         return snapshot.data == null ? OnboardingScreen() : MainShell();
       },

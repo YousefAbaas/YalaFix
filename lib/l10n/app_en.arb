@@ -1230,5 +1230,9 @@
   "serviceRefrigerantRefillNote": "Includes a pressure check and confirmation that there is no leak",
   "@serviceRefrigerantRefillNote": {
     "description": "Technicians."
+  },
+  "loading": "Loading",
+  "@loading": {
+    "description": "Accessibility label of the loading indicator."
   }
 }

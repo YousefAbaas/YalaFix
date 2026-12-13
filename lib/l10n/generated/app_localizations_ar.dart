@@ -580,6 +580,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get loading => 'جارٍ التحميل';
+
+  @override
   String get deliveryServiceTitle => 'خدمة ديلفري لاستلام القطعة';
 
   @override

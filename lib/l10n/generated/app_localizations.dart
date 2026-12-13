@@ -571,6 +571,9 @@ abstract class AppLocalizations {
   /// Technicians
   String get orderTechNow;
 
+  /// Accessibility label of the loading indicator
+  String get loading;
+
   /// Technicians
   String get deliveryServiceTitle;
 

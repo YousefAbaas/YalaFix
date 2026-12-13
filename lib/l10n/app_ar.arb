@@ -336,5 +336,6 @@
   "deliveryServiceUnavailableBody": "لا تتوفر خدمة استلام القطعة؛ يتم الإصلاح في موقعك",
   "serviceInspectDiagnoseNote": "تخصم من التكلفة عند الموافقة على الإصلاح",
   "serviceCleaningMaintenanceNote": "غسيل الوحدة الداخلية والخارجية",
-  "serviceRefrigerantRefillNote": "شامل فحص الضغط والتأكد من عدم التسريب"
+  "serviceRefrigerantRefillNote": "شامل فحص الضغط والتأكد من عدم التسريب",
+  "loading": "جارٍ التحميل"
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'animations.dart';
 import 'theme.dart';
+import 'loading.dart';
 
 /// Put your logo at assets/images/logo.png - falls back to an icon until then.
 class AppLogo extends StatelessWidget {
@@ -50,15 +51,7 @@ class PrimaryButton extends StatelessWidget {
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           child: loading
-              ? const SizedBox(
-                  key: ValueKey('l'),
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.4,
-                    color: Colors.white,
-                  ),
-                )
+              ? const AppLoader(key: ValueKey('l'), size: 24, color: Colors.white)
               : Row(
                   key: const ValueKey('t'),
                   mainAxisSize: MainAxisSize.min,

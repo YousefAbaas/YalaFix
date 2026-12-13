@@ -590,6 +590,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get loading => 'Loading';
+
+  @override
   String get deliveryServiceTitle => 'Parts pickup delivery';
 
   @override
