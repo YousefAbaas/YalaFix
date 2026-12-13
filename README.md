@@ -59,6 +59,10 @@ This repository is the **customer client**: **sign-in is real**, everything else
 - Not yet connected: sign-up and e-mail verification, the diagnosis service, orders, warranties, real-time chat and notifications. Integration points are marked with `// TODO`, and the mock data lives in [`lib/data/sample_data.dart`](lib/data/sample_data.dart). The order-details screen is not designed yet.
 - Backend: Django REST API described with OpenAPI.
 
+## Development process
+
+YalaFix was developed with the help of AI tools (Claude, by Anthropic), which appears as a contributor in this repository's history. The AI tools were used to draft and refactor code, write tests and documentation, and prepare pull requests. The requirements, the design, the architectural decisions, the code review, and running and testing the app on a device were done by the author, Yousef Abbas.
+
 ## Tech stack
 
 - **Flutter / Dart 3** (Material 3, `flutter_localizations`, Arabic locale)
