@@ -89,6 +89,21 @@ class AppLoadingView extends StatelessWidget {
   );
 }
 
+/// A still gear, used as a decorative mark (empty states, backgrounds).
+class GearMark extends StatelessWidget {
+  final double size;
+  final Color color;
+  const GearMark({super.key, required this.size, required this.color});
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(
+      painter: _GearPainter(const AlwaysStoppedAnimation<double>(0), color),
+    ),
+  );
+}
+
 class _GearPainter extends CustomPainter {
   _GearPainter(this.turns, this.color) : super(repaint: turns);
 

@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// True when the OS asks to reduce motion – every animation below honours it.
 bool reduceMotion(BuildContext c) => MediaQuery.disableAnimationsOf(c);
@@ -199,32 +201,124 @@ class StepSwitcher extends StatelessWidget {
 }
 
 /// Animated check badge used by success dialogs.
-class SuccessBadge extends StatelessWidget {
+class SuccessBadge extends StatefulWidget {
   final double size;
   const SuccessBadge({super.key, this.size = 56});
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(begin: reduceMotion(context) ? 1 : 0, end: 1),
-    duration: const Duration(milliseconds: 600),
-    curve: Curves.elasticOut,
-    builder: (_, v, __) => Transform.scale(
-      scale: v,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(0xFFD7F5E3),
-        ),
-        child: Icon(
-          Icons.check_circle,
-          color: const Color(0xFF16A34A),
-          size: size * 0.6,
-        ),
-      ),
+  State<SuccessBadge> createState() => _SuccessBadgeState();
+}
+
+class _SuccessBadgeState extends State<SuccessBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    HapticFeedback.mediumImpact();
+    if (reduceMotion(context)) {
+      _c.value = 1;
+    } else {
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: SizedBox.square(
+      dimension: widget.size,
+      child: CustomPaint(painter: _SuccessPainter(_c)),
     ),
   );
+}
+
+/// Draws the confirmation: the disc grows, the ring closes, the check is
+/// stroked, then a ring of sparks bursts outwards and fades.
+class _SuccessPainter extends CustomPainter {
+  _SuccessPainter(this.progress) : super(repaint: progress);
+  final Animation<double> progress;
+
+  static const _green = Color(0xFF16A34A);
+  static double _seg(double t, double a, double b) =>
+      ((t - a) / (b - a)).clamp(0.0, 1.0);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = progress.value;
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    final disc = r * 0.72;
+
+    final grow = Curves.easeOutBack.transform(_seg(t, 0, 0.35));
+    canvas.drawCircle(
+      c,
+      disc * grow,
+      Paint()..color = const Color(0xFFD7F5E3),
+    );
+
+    final ring = Curves.easeOut.transform(_seg(t, 0, 0.5));
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: disc),
+      -math.pi / 2,
+      2 * math.pi * ring,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.09
+        ..strokeCap = StrokeCap.round
+        ..color = _green,
+    );
+
+    final check = Path()
+      ..moveTo(c.dx - disc * 0.38, c.dy + disc * 0.02)
+      ..lineTo(c.dx - disc * 0.10, c.dy + disc * 0.30)
+      ..lineTo(c.dx + disc * 0.40, c.dy - disc * 0.26);
+    final metric = check.computeMetrics().first;
+    final drawn = Curves.easeInOut.transform(_seg(t, 0.4, 0.8));
+    canvas.drawPath(
+      metric.extractPath(0, metric.length * drawn),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.11
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = _green,
+    );
+
+    final spark = _seg(t, 0.7, 1);
+    if (spark > 0 && spark < 1) {
+      final paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = r * 0.06
+        ..color = _green.withValues(alpha: 1 - spark);
+      for (var i = 0; i < 8; i++) {
+        final a = i * math.pi / 4;
+        final dir = Offset(math.cos(a), math.sin(a));
+        canvas.drawLine(
+          c + dir * (r * (0.80 + 0.10 * spark)),
+          c + dir * (r * (0.88 + 0.12 * spark)),
+          paint,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SuccessPainter old) => old.progress != progress;
 }
 
 /// Shimmering skeleton wrapper – children should be solid white shapes.

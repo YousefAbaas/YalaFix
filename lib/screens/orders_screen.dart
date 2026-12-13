@@ -5,6 +5,7 @@ import '../data/data.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../art.dart';
 
 /// "Ongoing requests" tab: searchable, filterable list of the user's requests.
 class OrdersScreen extends StatefulWidget {
@@ -137,13 +138,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 child: items.isEmpty
                     ? Center(
                         key: const ValueKey('empty'),
-                        child: Text(
-                          l.ordersEmpty,
-                          style: const TextStyle(
-                            color: AppColors.hint,
-                            fontSize: 15,
-                          ),
-                        ),
+                        child: EmptyState(l.ordersEmpty),
                       )
                     : ListView.builder(
                         key: ValueKey('${_filter.name}|${_search.text.trim()}'),

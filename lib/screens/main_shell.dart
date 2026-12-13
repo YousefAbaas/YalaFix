@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../animations.dart';
 import '../l10n/l10n.dart';
@@ -89,7 +90,10 @@ class _MainShellState extends State<MainShell> {
                   selected: _i == i,
                   label: labels[i],
                   child: Pressable(
-                    onTap: () => setState(() => _i = i),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      setState(() => _i = i);
+                    },
                     child: AnimatedContainer(
                       duration: Duration(milliseconds: 260),
                       curve: Curves.easeOutCubic,

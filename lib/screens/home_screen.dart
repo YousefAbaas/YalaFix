@@ -4,6 +4,7 @@ import '../animations.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../art.dart';
 import 'ai_chat_screen.dart';
 import 'messages_screen.dart';
 import 'technicians_screen.dart';
@@ -806,13 +807,8 @@ class _EmptyCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: SizedBox(
-        height: 100,
-        child: Center(
-          child: Text(
-            text,
-            style: TextStyle(fontSize: 14, color: AppColors.slate500),
-          ),
-        ),
+        height: 150,
+        child: Center(child: EmptyState(text, compact: true)),
       ),
     ),
   );

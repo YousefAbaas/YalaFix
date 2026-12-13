@@ -4,6 +4,7 @@ import '../animations.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../art.dart';
 import 'language_sheet.dart';
 import 'login_screen.dart';
 import 'signup_flow.dart';
@@ -18,6 +19,7 @@ class WelcomeScreen extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
+            BlueprintBackground(),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24),
               child: Column(

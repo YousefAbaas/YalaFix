@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'animations.dart';
 import 'theme.dart';
@@ -42,7 +43,12 @@ class PrimaryButton extends StatelessWidget {
       width: double.infinity,
       height: 50,
       child: FilledButton(
-        onPressed: loading ? null : onPressed,
+        onPressed: loading || onPressed == null
+            ? null
+            : () {
+                HapticFeedback.lightImpact();
+                onPressed!();
+              },
         style: FilledButton.styleFrom(
           backgroundColor: color,
           disabledBackgroundColor: color,
