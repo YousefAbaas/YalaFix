@@ -100,14 +100,17 @@ jobs:
 
           "$APK_SIGNER" verify --verbose "$APK"
 
-          EXPECTED_SHA="$(keytool -list -v \
+          EXPECTED_SHA="$(keytool -exportcert \
             -keystore android/app/yalafix-upload.jks \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
             -alias "$ANDROID_KEY_ALIAS" |
-            awk -F': ' '/SHA256:/{gsub(/:/, "", $2); gsub(/[[:space:]]/, "", $2); print toupper($2); exit}')"
+            openssl dgst -sha256 | awk '{print toupper($NF)}')"
 
           ACTUAL_SHA="$("$APK_SIGNER" verify --print-certs "$APK" |
-            awk -F': ' '/Signer #1 certificate SHA-256 digest:/{gsub(/[[:space:]]/, "", $2); print toupper($2); exit}')"
+            sed -n 's/.*Signer #1 certificate SHA-256 digest: //p' |
+            head -n 1 |
+            tr -d '[:space:]:-' |
+            tr '[:lower:]' '[:upper:]')"
 
           if [[ -z "$EXPECTED_SHA" || -z "$ACTUAL_SHA" || "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
             echo "APK signature does not match the configured YalaFix release keystore." >&2
