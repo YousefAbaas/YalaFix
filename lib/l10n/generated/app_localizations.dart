@@ -575,15 +575,6 @@ abstract class AppLocalizations {
   String get loading;
 
   /// Technicians
-  String get deliveryServiceTitle;
-
-  /// Technicians
-  String get deliveryServiceUnavailable;
-
-  /// Technicians
-  String get deliveryServiceUnavailableBody;
-
-  /// Technicians
   String get serviceInspectDiagnoseNote;
 
   /// Technicians

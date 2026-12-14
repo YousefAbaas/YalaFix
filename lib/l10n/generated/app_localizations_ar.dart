@@ -583,15 +583,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loading => 'جارٍ التحميل';
 
   @override
-  String get deliveryServiceTitle => 'خدمة ديلفري لاستلام القطعة';
-
-  @override
-  String get deliveryServiceUnavailable => 'غير متوفرة';
-
-  @override
-  String get deliveryServiceUnavailableBody => 'لا تتوفر خدمة استلام القطعة؛ يتم الإصلاح في موقعك';
-
-  @override
   String get serviceInspectDiagnoseNote => 'تخصم من التكلفة عند الموافقة على الإصلاح';
 
   @override

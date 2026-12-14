@@ -79,11 +79,21 @@ class TechnicianProfileScreen extends StatelessWidget {
     ),
   );
 
+  static const _body = Color(0xFF434652);
+  static const _blue = Color(0xFF1E3C7E);
+
   Widget _heading(String t, {Widget? trailing}) => Padding(
     padding: EdgeInsets.only(bottom: 10),
     child: Row(
       children: [
-        Text(t, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+        Text(
+          t,
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 16,
+            color: Color(0xFF0F172A),
+          ),
+        ),
         Spacer(),
         if (trailing != null) trailing,
       ],
@@ -103,7 +113,7 @@ class TechnicianProfileScreen extends StatelessWidget {
               children: [
                 Text(
                   tech.name,
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
                 ),
                 SizedBox(width: 4),
                 Icon(
@@ -116,7 +126,7 @@ class TechnicianProfileScreen extends StatelessWidget {
             SizedBox(height: 2),
             Text(
               tech.specialty,
-              style: TextStyle(fontSize: 12.5, color: AppColors.hint),
+              style: TextStyle(fontSize: 14, color: _body),
             ),
             SizedBox(height: 8),
             if (tech.availableNow)
@@ -146,13 +156,18 @@ class TechnicianProfileScreen extends StatelessWidget {
           ],
         ),
       ),
-      _DeliveryUnavailableCard(),
-      InfoCard(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _heading(context.l10n.aboutAndSpecialties),
+          InfoCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _heading(context.l10n.aboutAndSpecialties),
-            Text(tech.bio, style: TextStyle(fontSize: 12.5, height: 1.6)),
+            Text(
+              tech.bio,
+              style: TextStyle(fontSize: 14, height: 1.6, color: _body),
+            ),
             SizedBox(height: 10),
             Wrap(
               spacing: 6,
@@ -163,64 +178,66 @@ class TechnicianProfileScreen extends StatelessWidget {
                     t,
                     fg: AppColors.navy,
                     bg: AppColors.field,
-                    fontSize: 11.5,
+                    fontSize: 12,
                   ),
               ],
             ),
           ],
         ),
       ),
-      InfoCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _heading(context.l10n.servicesAndPrices),
-            for (final s in tech.services)
-              Container(
-                margin: EdgeInsets.only(bottom: 8),
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.line),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.title,
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          if (s.note != null) ...[
-                            SizedBox(height: 2),
-                            Text(
-                              s.note!,
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                color: AppColors.hint,
+        ],
+      ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _heading(context.l10n.servicesAndPrices),
+          InfoCard(
+            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: Column(
+              children: [
+                for (var i = 0; i < tech.services.length; i++) ...[
+                  if (i > 0) Divider(height: 1, color: AppColors.line),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                tech.services[i].title,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
-                            ),
-                          ],
-                        ],
-                      ),
+                              if (tech.services[i].note != null) ...[
+                                SizedBox(height: 2),
+                                Text(
+                                  tech.services[i].note!,
+                                  style: TextStyle(fontSize: 12, color: _body),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        Text(
+                          context.l10n.price(tech.services[i].priceSar),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                            color: _blue,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      context.l10n.price(s.priceSar),
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,7 +247,14 @@ class TechnicianProfileScreen extends StatelessWidget {
             trailing: TextButton(
               onPressed: () =>
                   showMsg(context, context.l10n.comingSoonAllReviews),
-              child: Text(context.l10n.viewAll, style: TextStyle(fontSize: 12)),
+              child: Text(
+                context.l10n.viewAll,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: _blue,
+                ),
+              ),
             ),
           ),
           for (final r in tech.reviewList)
@@ -246,7 +270,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                           r.author,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                         Spacer(),
@@ -263,7 +287,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                       r.text,
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.hint,
+                        color: _body,
                         height: 1.5,
                       ),
                     ),
@@ -292,7 +316,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                     FadeSlideIn(
                       index: i,
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 12),
+                        padding: EdgeInsets.only(bottom: 16),
                         child: sections[i],
                       ),
                     ),
@@ -314,98 +338,39 @@ class TechnicianProfileScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
+                    flex: 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          context.l10n.inspectionFee,
+                          style: TextStyle(fontSize: 20, color: _body),
+                        ),
+                        Text(
+                          context.l10n.price(75),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 24,
+                            color: Color(0xFF0F172A),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: 12),
+                  Expanded(
                     flex: 3,
                     child: PrimaryButton(
                       context.l10n.orderTechNow,
                       onPressed: () => _order(context),
                     ),
                   ),
-                  SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.inspectionFee,
-                        style: TextStyle(fontSize: 11, color: AppColors.hint),
-                      ),
-                      Text(
-                        context.l10n.price(75),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Parts-pickup delivery is not offered: the repair is done at the customer's
-/// location. Shown as a muted card, as in the Figma profile design.
-class _DeliveryUnavailableCard extends StatelessWidget {
-  const _DeliveryUnavailableCard();
-
-  static const _muted = Color(0xFF5B6980);
-  static const _mutedBg = Color(0xFFF1F5F9);
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Container(
-      padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Color(0xFFE2E8F0)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: _mutedBg),
-            child: Icon(Icons.block_rounded, size: 18, color: _muted),
-          ),
-          SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l.deliveryServiceTitle,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                    Pill(
-                      l.deliveryServiceUnavailable,
-                      fg: _muted,
-                      bg: _mutedBg,
-                      fontSize: 11,
-                    ),
-                  ],
-                ),
-                SizedBox(height: 4),
-                Text(
-                  l.deliveryServiceUnavailableBody,
-                  style: TextStyle(fontSize: 12, color: _muted),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

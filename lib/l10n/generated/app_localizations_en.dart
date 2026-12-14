@@ -593,15 +593,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loading => 'Loading';
 
   @override
-  String get deliveryServiceTitle => 'Parts pickup delivery';
-
-  @override
-  String get deliveryServiceUnavailable => 'Unavailable';
-
-  @override
-  String get deliveryServiceUnavailableBody => 'Part pickup is not available; the repair is done at your location.';
-
-  @override
   String get serviceInspectDiagnoseNote => 'Deducted from the cost when you approve the repair';
 
   @override
