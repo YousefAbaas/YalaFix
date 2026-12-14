@@ -12,11 +12,12 @@ val keystoreProperties = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 val hasReleaseKey = keystoreProperties.containsKey("storeFile")
+val releasePackagingTasks = setOf("assembleRelease", "bundleRelease")
 
-// A store bundle must never be debug-signed.
+// Release APKs and bundles must never silently fall back to the debug key.
 gradle.taskGraph.whenReady {
-    if (!hasReleaseKey && allTasks.any { it.name == "bundleRelease" }) {
-        throw GradleException("android/key.properties is missing - see docs/RELEASING.md")
+    if (!hasReleaseKey && allTasks.any { it.name in releasePackagingTasks }) {
+        throw GradleException("android/key.properties is missing - release builds require the YalaFix signing key. See docs/RELEASING.md")
     }
 }
 
@@ -59,8 +60,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Local `flutter run --release` still works without a key (debug-signed);
-            // the bundleRelease guard above blocks that for store uploads.
             signingConfig = if (hasReleaseKey) signingConfigs.getByName("release")
                             else signingConfigs.getByName("debug")
         }
