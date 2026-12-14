@@ -54,18 +54,18 @@ jobs:
               result = []
               for char in value:
                   code = ord(char)
-                  if char == "\\\\":
-                      result.append("\\\\\\\\")
+                  if char == "\\":
+                      result.append("\\\\")
                   elif char == "\n":
-                      result.append("\\\\n")
+                      result.append("\\n")
                   elif char == "\r":
-                      result.append("\\\\r")
+                      result.append("\\r")
                   elif char == "\t":
-                      result.append("\\\\t")
+                      result.append("\\t")
                   elif char == " ":
-                      result.append("\\\\ ")
+                      result.append("\\ ")
                   elif code < 0x20 or code > 0x7e:
-                      result.append(f"\\\\u{code:04x}")
+                      result.append(f"\\u{code:04x}")
                   else:
                       result.append(char)
               return "".join(result)
