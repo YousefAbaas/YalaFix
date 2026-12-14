@@ -1,5 +1,6 @@
 name: CI
 on:
+  workflow_dispatch:
   push:
     branches: [master]
   pull_request:
@@ -112,10 +113,18 @@ jobs:
             tr -d '[:space:]:-' |
             tr '[:lower:]' '[:upper:]')"
 
-          if [[ -z "$EXPECTED_SHA" || -z "$ACTUAL_SHA" || "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
+          if [[ ${#EXPECTED_SHA} -ne 64 || ${#ACTUAL_SHA} -ne 64 ]]; then
+            echo "Could not extract valid SHA-256 certificate fingerprints." >&2
+            echo "Expected fingerprint length: ${#EXPECTED_SHA}; APK fingerprint length: ${#ACTUAL_SHA}" >&2
+            exit 1
+          fi
+
+          if [[ "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
             echo "APK signature does not match the configured YalaFix release keystore." >&2
             exit 1
           fi
+
+          echo "APK signature certificate fingerprint matches the release keystore."
 
           echo "APK signature verified against the configured release keystore."
 
