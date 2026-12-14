@@ -4,17 +4,141 @@ on:
     branches: [master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
       - run: flutter pub get
+
       # Re-generates lib/l10n/generated from the ARB files with Flutter's own tool.
       - run: flutter gen-l10n
+
       - run: flutter analyze --no-fatal-infos
+
       - run: flutter test
+
+      # Distribution is deliberately skipped for pull requests.
+      - name: Restore Android release signing key
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          : "${ANDROID_KEYSTORE_BASE64:?Missing ANDROID_KEYSTORE_BASE64 secret}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing ANDROID_KEYSTORE_PASSWORD secret}"
+          : "${ANDROID_KEY_ALIAS:?Missing ANDROID_KEY_ALIAS secret}"
+          : "${ANDROID_KEY_PASSWORD:?Missing ANDROID_KEY_PASSWORD secret}"
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/yalafix-upload.jks
+          test -s android/app/yalafix-upload.jks
+
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          def escape_property(value: str) -> str:
+              result = []
+              for char in value:
+                  code = ord(char)
+                  if char == "\\\\":
+                      result.append("\\\\\\\\")
+                  elif char == "\n":
+                      result.append("\\\\n")
+                  elif char == "\r":
+                      result.append("\\\\r")
+                  elif char == "\t":
+                      result.append("\\\\t")
+                  elif char == " ":
+                      result.append("\\\\ ")
+                  elif code < 0x20 or code > 0x7e:
+                      result.append(f"\\\\u{code:04x}")
+                  else:
+                      result.append(char)
+              return "".join(result)
+
+          contents = "\n".join([
+              "storeFile=yalafix-upload.jks",
+              "storePassword=" + escape_property(os.environ["ANDROID_KEYSTORE_PASSWORD"]),
+              "keyAlias=" + escape_property(os.environ["ANDROID_KEY_ALIAS"]),
+              "keyPassword=" + escape_property(os.environ["ANDROID_KEY_PASSWORD"]),
+          ]) + "\n"
+
+          Path("android/key.properties").write_text(contents, encoding="ascii")
+          PY
+
+      - name: Build signed release APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: flutter build apk --release --build-number "$GITHUB_RUN_NUMBER"
+
+      - name: Verify APK signature matches the release keystore
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$APK"
+
+          APK_SIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APK_SIGNER"
+
+          "$APK_SIGNER" verify --verbose "$APK"
+
+          EXPECTED_SHA="$(keytool -list -v \
+            -keystore android/app/yalafix-upload.jks \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+            -alias "$ANDROID_KEY_ALIAS" |
+            awk -F': ' '/SHA256:/{gsub(/:/, "", $2); gsub(/[[:space:]]/, "", $2); print toupper($2); exit}')"
+
+          ACTUAL_SHA="$("$APK_SIGNER" verify --print-certs "$APK" |
+            awk -F': ' '/Signer #1 certificate SHA-256 digest:/{gsub(/[[:space:]]/, "", $2); print toupper($2); exit}')"
+
+          if [[ -z "$EXPECTED_SHA" || -z "$ACTUAL_SHA" || "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
+            echo "APK signature does not match the configured YalaFix release keystore." >&2
+            exit 1
+          fi
+
+          echo "APK signature verified against the configured release keystore."
+
+      - name: Set up Node.js for Firebase CLI
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Firebase CLI
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: npm install --global firebase-tools
+
+      - name: Authenticate to Firebase
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: yalafix-android-testing
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          create_credentials_file: true
+          export_environment_variables: true
+
+      - name: Distribute APK to YalaFix-Team
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \
+            --app "1:400073040267:android:5be634a38e42a7922e8f8e" \
+            --groups "yalafix-team" \
+            --release-notes "Automated CI build #${GITHUB_RUN_NUMBER} from commit ${GITHUB_SHA:0:7}"
