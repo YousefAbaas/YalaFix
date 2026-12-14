@@ -13,6 +13,11 @@ the workflow `github.run_number` using `--build-number`. This gives every CI-dis
 a unique, increasing Android `versionCode`; gaps are normal because pull-request test runs
 also increment the workflow run number.
 
+## Android CI toolchain
+The GitHub Actions workflow is pinned to Flutter `3.50.1`. Its Android toolchain uses
+Android Gradle Plugin `9.1.1`, Gradle `9.3.1`, and Kotlin Gradle Plugin `2.4.10`,
+which meet Flutter 3.50's minimum Android build-tool requirements.
+
 ## Android signing (one-time)
 1. Create an upload key and keep it **outside the repository**:
    ```bash
