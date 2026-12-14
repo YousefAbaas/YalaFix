@@ -4,8 +4,14 @@ Application ID (Android) and bundle ID (iOS): `com.yalafix.yalafix`.
 Choose it once - it cannot be changed after the first store upload.
 
 ## Versioning
-`pubspec.yaml` `version: x.y.z+N` is the only version source. `N` must be higher than every build ever uploaded
+`pubspec.yaml` `version: x.y.z+N` is the app version source. The part before `+` is the version name.
+For local builds and manual store releases, increase `N` above every build ever uploaded
 (a failed upload still burns its number).
+
+The GitHub Actions Firebase App Distribution workflow overrides the Android build number with
+the workflow `github.run_number` using `--build-number`. This gives every CI-distributed APK
+a unique, increasing Android `versionCode`; gaps are normal because pull-request test runs
+also increment the workflow run number.
 
 ## Android signing (one-time)
 1. Create an upload key and keep it **outside the repository**:
@@ -20,7 +26,21 @@ Choose it once - it cannot be changed after the first store upload.
    keyPassword=...
    ```
 3. Enrol in **Play App Signing** when creating the app in Play Console, and back up the keystore and passwords.
-   `bundleRelease` fails on purpose if `key.properties` is missing.
+   `assembleRelease` and `bundleRelease` fail if `key.properties` is missing.
+
+## Automated Firebase App Distribution
+A push to `master` runs analysis and tests first. Only if they pass, GitHub Actions restores
+the Android signing key from repository secrets, builds a release APK, verifies that its
+signing certificate matches the configured upload key, and distributes it to the Firebase
+App Distribution group `yalafix-team`. Pull requests run checks only and do not use
+distribution secrets.
+
+Required GitHub repository secrets:
+- `ANDROID_KEYSTORE_BASE64`
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+- `FIREBASE_SERVICE_ACCOUNT_JSON`
 
 ## Build (release)
 ```bash
