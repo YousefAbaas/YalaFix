@@ -27,8 +27,9 @@ void main() {
   });
 
   group('password policy', () {
-    test('accepts letters + digits of 8+ characters (any script)', () {
-      expect(PasswordPolicy.isAcceptable('abcd1234'), isTrue);
+    test('accepts letters + digits of 10+ characters (any script)', () {
+      expect(PasswordPolicy.isAcceptable('abcdefgh12'), isTrue);
+      expect(PasswordPolicy.isAcceptable('abcd1234'), isFalse);
       expect(PasswordPolicy.isAcceptable('كلمةسر١٢٣٤'), isTrue);
     });
 
