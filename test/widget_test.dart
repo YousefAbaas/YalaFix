@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:yalafix/core/auth/auth_api.dart';
+import 'package:yalafix/core/security/secure_store.dart';
 
 import 'helpers/pump_app.dart';
 
@@ -55,7 +59,13 @@ void main() {
   });
 
   testWidgets('forgot-password flow validates each step', (tester) async {
-    await pumpApp(tester);
+    await pumpApp(
+      tester,
+      auth: AuthApi(
+        session: SessionStore(MemorySecureStore()),
+        client: MockClient((_) async => http.Response('{"success":true}', 200)),
+      ),
+    );
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Log in with email'));
