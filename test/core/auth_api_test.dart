@@ -284,4 +284,94 @@ void main() {
       throwsA(isA<ApiException>().having((e) => e.statusCode, 'statusCode', 423)),
     );
   });
+
+  test('registerCustomer posts the documented body and accepts 201', () async {
+    http.Request? seen;
+    final api = _api((request) async {
+      seen = request;
+      return _json({'success': true}, 201);
+    }, SessionStore(MemorySecureStore()));
+
+    await api.registerCustomer(
+      fullName: ' Test User ',
+      email: ' c@example.com ',
+      password: 'longenough1',
+    );
+
+    expect(seen!.url.path, endsWith('/api/v1/auth/register/customer'));
+    expect(jsonDecode(seen!.body), {
+      'email': 'c@example.com',
+      'password': 'longenough1',
+      'full_name': 'Test User',
+    });
+  });
+
+  test('verification and password reset use the documented endpoints', () async {
+    final calls = <String, Object?>{};
+    final api = _api((request) async {
+      calls[request.url.path] = jsonDecode(request.body);
+      return _json({'success': true});
+    }, SessionStore(MemorySecureStore()));
+
+    await api.requestEmailVerification('c@example.com');
+    await api.confirmEmailVerification(email: 'c@example.com', code: '123456');
+    await api.requestPasswordReset('c@example.com');
+    await api.resetPassword(
+      email: 'c@example.com',
+      code: '654321',
+      newPassword: 'longenough1',
+    );
+
+    expect(calls.keys.map((p) => p.replaceAll('/api/v1/auth/', '')), [
+      'email/verification/request',
+      'email/verification/confirm',
+      'password/forgot',
+      'password/reset',
+    ]);
+    expect(calls['/api/v1/auth/password/reset'], {
+      'email': 'c@example.com',
+      'code': '654321',
+      'new_password': 'longenough1',
+    });
+  });
+
+  test('server error codes are lower-cased and keep the status', () async {
+    final api = _api(
+      (request) async => _json({
+        'success': false,
+        'error': {'code': 'EMAIL_NOT_VERIFIED', 'message': 'x'},
+      }, 403),
+      SessionStore(MemorySecureStore()),
+    );
+
+    await expectLater(
+      api.login(email: 'c@example.com', password: 'secret'),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.code, 'code', 'email_not_verified')
+            .having((e) => e.statusCode, 'status', 403),
+      ),
+    );
+  });
+
+  test('registering an existing e-mail surfaces the 409 code', () async {
+    final api = _api(
+      (request) async => _json({
+        'success': false,
+        'error': {'code': 'EMAIL_ALREADY_REGISTERED', 'message': 'x'},
+      }, 409),
+      SessionStore(MemorySecureStore()),
+    );
+
+    await expectLater(
+      api.registerCustomer(
+        fullName: 'Test User',
+        email: 'c@example.com',
+        password: 'longenough1',
+      ),
+      throwsA(
+        isA<ApiException>().having((e) => e.code, 'code', 'email_already_registered'),
+      ),
+    );
+  });
 }
