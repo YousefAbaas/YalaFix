@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import '../animations.dart';
 import '../core/security/attempt_limiter.dart';
 import '../core/security/validators.dart';
+import '../core/auth/auth_api.dart';
+import '../core/auth/auth_error_text.dart';
+import '../core/auth/auth_scope.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -27,52 +30,78 @@ class _ForgotFlowState extends State<ForgotFlow> {
   final _limiter = AttemptLimiter();
 
   Future<void> _next() async {
+    final l = context.l10n;
+    final auth = AuthScope.of(context);
     switch (_step) {
       case 0:
         setState(
-          () => _emailErr = isValidEmail(_email.text)
-              ? null
-              : context.l10n.errEmailCheck,
+          () => _emailErr = isValidEmail(_email.text) ? null : l.errEmailCheck,
         );
         if (_emailErr != null) return;
+        await _run(() async {
+          await auth.requestPasswordReset(_email.text);
+          if (!mounted) return;
+          showMsg(context, l.resetCodeSent);
+          setState(() => _step = 1);
+        }, (e) => _emailErr = authErrorText(l, e));
       case 1:
-        // TODO(server): call _limiter.registerFailure() when the backend rejects a code.
         if (_limiter.isLocked) {
           setState(
-            () => _codeErr = context.l10n.errTooManyAttempts(
-              _limiter.remaining.inSeconds,
-            ),
+            () => _codeErr = l.errTooManyAttempts(_limiter.remaining.inSeconds),
           );
           return;
         }
         setState(
-          () => _codeErr = _code.text.length == 6
-              ? null
-              : context.l10n.errOtpLength,
+          () => _codeErr = _code.text.length == 6 ? null : l.errOtpLength,
         );
-        if (_codeErr != null) return;
+        if (_codeErr == null) setState(() => _step = 2);
       default:
         setState(() {
           _passErr = PasswordPolicy.isAcceptable(_pass.text, email: _email.text)
               ? null
-              : context.l10n.errPasswordWeak;
+              : l.errPasswordWeak;
           _confirmErr = _confirm.text == _pass.text
               ? null
-              : context.l10n.errPasswordMismatch;
+              : l.errPasswordMismatch;
         });
         if (_passErr != null || _confirmErr != null) return;
+        await _run(
+          () async {
+            await auth.resetPassword(
+              email: _email.text,
+              code: _code.text,
+              newPassword: _pass.text,
+            );
+            if (!mounted) return;
+            Navigator.of(context).pop();
+            showMsg(context, l.passwordChanged);
+          },
+          (e) {
+            if (e.code == 'token_invalid') {
+              // The code is only checked when the password is reset.
+              _limiter.registerFailure();
+              _code.clear();
+              _step = 1;
+              _codeErr = authErrorText(l, e);
+            } else {
+              _passErr = authErrorText(l, e);
+            }
+          },
+        );
     }
-    // TODO: call the backend (send code / verify code / reset password).
+  }
+
+  Future<void> _run(
+    Future<void> Function() action,
+    void Function(ApiException) onError,
+  ) async {
     setState(() => _busy = true);
-    await Future<void>.delayed(Duration(milliseconds: 700));
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (_step == 1) _limiter.reset();
-    if (_step == 2) {
-      Navigator.of(context).pop();
-      showMsg(context, context.l10n.passwordChanged);
-    } else {
-      setState(() => _step++);
+    try {
+      await action();
+    } on ApiException catch (e) {
+      if (mounted) setState(() => onError(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -92,7 +121,7 @@ class _ForgotFlowState extends State<ForgotFlow> {
       keyboardType: TextInputType.emailAddress,
       error: _emailErr,
     ),
-    1 => _OtpField(
+    1 => OtpField(
       controller: _code,
       error: _codeErr,
       onChanged: (_) => setState(() => _codeErr = null),
@@ -145,21 +174,21 @@ class _ForgotFlowState extends State<ForgotFlow> {
 }
 
 /// 6 boxes driven by one invisible text field (handles paste/backspace/SMS autofill).
-class _OtpField extends StatefulWidget {
+class OtpField extends StatefulWidget {
   final TextEditingController controller;
   final String? error;
   final ValueChanged<String> onChanged;
-  const _OtpField({
+  const OtpField({
     required this.controller,
     required this.onChanged,
     this.error,
   });
 
   @override
-  State<_OtpField> createState() => _OtpFieldState();
+  State<OtpField> createState() => _OtpFieldState();
 }
 
-class _OtpFieldState extends State<_OtpField> {
+class _OtpFieldState extends State<OtpField> {
   final _focus = FocusNode();
 
   @override

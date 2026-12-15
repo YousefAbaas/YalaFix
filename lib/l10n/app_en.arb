@@ -178,7 +178,7 @@
   "@errPasswordCheck": {
     "description": "Welcome and auth."
   },
-  "errPasswordWeak": "Use at least 8 characters, including letters and numbers",
+  "errPasswordWeak": "Use at least 10 characters, including letters and numbers",
   "@errPasswordWeak": {
     "description": "Welcome and auth."
   },
@@ -1006,7 +1006,7 @@
   "@errTimeout": {
     "description": "Sign-in errors and sign-out."
   },
-  "errCustomerOnly": "This app is for customer accounts only",
+  "errCustomerOnly": "This app is for customer accounts only. Admin and technician accounts cannot sign in here.",
   "@errCustomerOnly": {
     "description": "Sign-in errors and sign-out."
   },
@@ -1022,7 +1022,7 @@
   "@errEmailNotVerified": {
     "description": "Sign-in errors and sign-out."
   },
-  "errAccountLocked": "This account is locked. Please try again later",
+  "errAccountLocked": "This account is suspended or blocked. Please contact support.",
   "@errAccountLocked": {
     "description": "Sign-in errors and sign-out."
   },
@@ -1222,5 +1222,49 @@
   "loading": "Loading",
   "@loading": {
     "description": "Accessibility label of the loading indicator."
+  },
+  "errRateLimited": "Too many attempts. Please wait a few minutes and try again.",
+  "@errRateLimited": {
+    "description": "Authentication."
+  },
+  "errValidation": "Please check the information you entered and try again.",
+  "@errValidation": {
+    "description": "Authentication."
+  },
+  "errEmailTaken": "An account with this email already exists. Try logging in instead.",
+  "@errEmailTaken": {
+    "description": "Authentication."
+  },
+  "errCodeInvalid": "The code is incorrect or has expired. Request a new code.",
+  "@errCodeInvalid": {
+    "description": "Authentication."
+  },
+  "verifyEmailTitle": "Verify your email",
+  "@verifyEmailTitle": {
+    "description": "Authentication."
+  },
+  "verifyEmailBody": "We sent a 6-digit verification code to:",
+  "@verifyEmailBody": {
+    "description": "Authentication."
+  },
+  "verifyAction": "Verify",
+  "@verifyAction": {
+    "description": "Authentication."
+  },
+  "verifyNow": "Verify email",
+  "@verifyNow": {
+    "description": "Authentication."
+  },
+  "resendCode": "Resend code",
+  "@resendCode": {
+    "description": "Authentication."
+  },
+  "codeResent": "A new code has been sent.",
+  "@codeResent": {
+    "description": "Authentication."
+  },
+  "resetCodeSent": "If an account exists for this email, we sent it a code.",
+  "@resetCodeSent": {
+    "description": "Authentication."
   }
 }

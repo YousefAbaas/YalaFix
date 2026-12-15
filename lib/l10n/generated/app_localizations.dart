@@ -571,6 +571,39 @@ abstract class AppLocalizations {
   /// Technicians
   String get orderTechNow;
 
+  /// Authentication
+  String get errRateLimited;
+
+  /// Authentication
+  String get errValidation;
+
+  /// Authentication
+  String get errEmailTaken;
+
+  /// Authentication
+  String get errCodeInvalid;
+
+  /// Authentication
+  String get verifyEmailTitle;
+
+  /// Authentication
+  String get verifyEmailBody;
+
+  /// Authentication
+  String get verifyAction;
+
+  /// Authentication
+  String get verifyNow;
+
+  /// Authentication
+  String get resendCode;
+
+  /// Authentication
+  String get codeResent;
+
+  /// Authentication
+  String get resetCodeSent;
+
   /// Accessibility label of the loading indicator
   String get loading;
 

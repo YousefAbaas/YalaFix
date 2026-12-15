@@ -145,8 +145,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errPasswordCheck => 'Check your password';
 
   @override
-  String get errPasswordWeak =>
-      'Use at least 8 characters, including letters and numbers';
+  String get errPasswordWeak => 'Use at least 10 characters, including letters and numbers';
 
   @override
   String get errPasswordMismatch => 'The passwords do not match';
@@ -590,6 +589,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get errRateLimited => 'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get errValidation => 'Please check the information you entered and try again.';
+
+  @override
+  String get errEmailTaken => 'An account with this email already exists. Try logging in instead.';
+
+  @override
+  String get errCodeInvalid => 'The code is incorrect or has expired. Request a new code.';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String get verifyEmailBody => 'We sent a 6-digit verification code to:';
+
+  @override
+  String get verifyAction => 'Verify';
+
+  @override
+  String get verifyNow => 'Verify email';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get codeResent => 'A new code has been sent.';
+
+  @override
+  String get resetCodeSent => 'If an account exists for this email, we sent it a code.';
+
+  @override
   String get loading => 'Loading';
 
   @override
@@ -808,7 +840,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errTimeout => 'The server is taking too long. Please try again';
 
   @override
-  String get errCustomerOnly => 'This app is for customer accounts only';
+  String get errCustomerOnly => 'This app is for customer accounts only. Admin and technician accounts cannot sign in here.';
 
   @override
   String get errGeneric => 'Something went wrong. Please try again';
@@ -820,7 +852,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errEmailNotVerified => 'Please verify your email address before logging in';
 
   @override
-  String get errAccountLocked => 'This account is locked. Please try again later';
+  String get errAccountLocked => 'This account is suspended or blocked. Please contact support.';
 
   @override
   String get ordersTitle => 'Ongoing requests';

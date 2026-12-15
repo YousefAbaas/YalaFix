@@ -143,7 +143,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errPasswordCheck => 'تأكد من كلمة المرور';
 
   @override
-  String get errPasswordWeak => 'استخدم 8 أحرف على الأقل تضم أحرفاً وأرقاماً';
+  String get errPasswordWeak => 'استخدم 10 أحرف على الأقل تضم أحرفاً وأرقاماً';
 
   @override
   String get errPasswordMismatch => 'كلمتا المرور غير متطابقتين';
@@ -580,6 +580,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get errRateLimited => 'محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى';
+
+  @override
+  String get errValidation => 'يرجى التحقق من المعلومات المدخلة والمحاولة مرة أخرى';
+
+  @override
+  String get errEmailTaken => 'يوجد حساب بهذا البريد الإلكتروني مسبقاً. جرّب تسجيل الدخول';
+
+  @override
+  String get errCodeInvalid => 'الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزاً جديداً';
+
+  @override
+  String get verifyEmailTitle => 'تأكيد البريد الإلكتروني';
+
+  @override
+  String get verifyEmailBody => 'أرسلنا رمز تحقق من 6 أرقام إلى:';
+
+  @override
+  String get verifyAction => 'تأكيد';
+
+  @override
+  String get verifyNow => 'تأكيد البريد';
+
+  @override
+  String get resendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get codeResent => 'تم إرسال رمز جديد';
+
+  @override
+  String get resetCodeSent => 'إذا كان هناك حساب بهذا البريد فقد أرسلنا إليه رمزاً';
+
+  @override
   String get loading => 'جارٍ التحميل';
 
   @override
@@ -808,7 +841,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errTimeout => 'الخادم يستغرق وقتاً طويلاً. حاول مجدداً';
 
   @override
-  String get errCustomerOnly => 'هذا التطبيق مخصص لحسابات العملاء فقط';
+  String get errCustomerOnly => 'هذا التطبيق مخصص لحسابات العملاء فقط. حسابات المشرفين والفنيين لا يمكنها تسجيل الدخول هنا';
 
   @override
   String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى';
@@ -820,7 +853,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errEmailNotVerified => 'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول';
 
   @override
-  String get errAccountLocked => 'هذا الحساب مقفل حالياً. حاول مرة أخرى لاحقاً';
+  String get errAccountLocked => 'هذا الحساب موقوف أو محظور. يرجى التواصل مع الدعم';
 
   @override
   String get ordersTitle => 'طلبات جارية';

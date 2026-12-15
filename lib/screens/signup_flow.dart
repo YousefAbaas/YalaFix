@@ -4,6 +4,10 @@ import 'package:geolocator/geolocator.dart';
 import '../animations.dart';
 import '../core/security/text_sanitizer.dart';
 import '../core/security/validators.dart';
+import '../core/auth/auth_api.dart';
+import '../core/auth/auth_error_text.dart';
+import '../core/auth/auth_scope.dart';
+import 'verify_email_screen.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -31,6 +35,8 @@ class _SignupFlowState extends State<SignupFlow> {
   String? _nameErr, _emailErr, _passErr, _confirmErr;
   String? _govErr, _cityErr, _areaErr;
   double? _lat, _lng;
+  bool _busy = false;
+  String? _formErr, _registeredEmail;
 
   bool _validateAccount() {
     setState(() {
@@ -70,8 +76,51 @@ class _SignupFlowState extends State<SignupFlow> {
     return [_govErr, _cityErr, _areaErr].every((e) => e == null);
   }
 
-  void _next() {
-    if (_step == 0 && !_validateAccount()) return;
+  Future<void> _registerAndVerify() async {
+    final l = context.l10n;
+    final auth = AuthScope.of(context);
+    final navigator = Navigator.of(context);
+    final email = _email.text.trim();
+    setState(() {
+      _busy = true;
+      _formErr = null;
+    });
+    try {
+      if (_registeredEmail != email) {
+        await auth.registerCustomer(
+          fullName: sanitizeChatText(_name.text, maxLength: 150),
+          email: email,
+          password: _pass.text,
+        );
+        _registeredEmail = email;
+      }
+      if (!mounted) return;
+      final verified = await navigator.push<bool>(
+        appRoute<bool>(VerifyEmailScreen(email: email, password: _pass.text)),
+      );
+      if (verified == true && mounted) setState(() => _step = 1);
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        final text = authErrorText(l, e);
+        if (e.code == 'email_already_registered') {
+          _emailErr = text;
+        } else {
+          _formErr = text;
+        }
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _next() async {
+    if (_busy) return;
+    if (_step == 0) {
+      if (!_validateAccount()) return;
+      await _registerAndVerify();
+      return;
+    }
     if (_step == 1 && _lat == null) {
       showMsg(context, context.l10n.errUseLocationFirst);
       return;
@@ -179,6 +228,7 @@ class _SignupFlowState extends State<SignupFlow> {
           ),
         ],
       ),
+      if (_formErr != null) AuthAlert(_formErr!),
     ],
   );
 
@@ -289,6 +339,7 @@ class _SignupFlowState extends State<SignupFlow> {
             SizedBox(height: 20),
             PrimaryButton(
               _step == 1 ? context.l10n.confirmLocation : context.l10n.next,
+              loading: _busy,
               onPressed: _next,
             ),
             if (_step == 0) ...[

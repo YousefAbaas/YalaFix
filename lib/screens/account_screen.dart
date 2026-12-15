@@ -80,7 +80,7 @@ class _AccountScreenState extends State<AccountScreen> {
             ],
           ),
           // Header (265) + overhanging cards (106) leaves a 72pt gap below.
-          SizedBox(height: 72),
+          SizedBox(height: 28),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Column(
@@ -406,7 +406,7 @@ class _CounterCard extends StatelessWidget {
         ),
         Text(
           label,
-          maxLines: 1,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: 14,

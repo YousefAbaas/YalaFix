@@ -9,6 +9,8 @@ import '../core/security/validators.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../core/auth/auth_error_text.dart';
+import 'verify_email_screen.dart';
 import 'forgot_flow.dart';
 import 'main_shell.dart';
 import 'signup_flow.dart';
@@ -24,6 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _pass = TextEditingController();
   String? _emailErr, _passErr, _formErr;
   bool _loading = false;
+  bool _needsVerify = false;
 
   Future<void> _submit() async {
     final l = context.l10n;
@@ -31,6 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _emailErr = isValidEmail(_email.text) ? null : l.errEmailCheck;
       _passErr = _pass.text.isEmpty ? l.errPasswordCheck : null;
       _formErr = null;
+      _needsVerify = false;
     });
     if (_emailErr != null || _passErr != null) return;
 
@@ -45,23 +49,32 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     } on ApiException catch (e) {
       if (!mounted) return;
-      setState(() => _formErr = _authErrorText(l, e));
+      setState(() {
+        _formErr = authErrorText(l, e);
+        _needsVerify = e.code == 'email_not_verified';
+      });
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
 
-  String _authErrorText(AppLocalizations l, ApiException e) => switch (e.code) {
-    'network_error' => l.errNetwork,
-    'request_timeout' => l.errTimeout,
-    'unsupported_role' => l.errCustomerOnly,
-    'email_not_verified' => l.errEmailNotVerified,
-    _ => switch (e.statusCode) {
-      400 || 401 => l.errLoginInvalid,
-      423 => l.errAccountLocked,
-      _ => l.errGeneric,
-    },
-  };
+  Future<void> _verifyNow() async {
+    final navigator = Navigator.of(context);
+    final verified = await navigator.push<bool>(
+      appRoute<bool>(
+        VerifyEmailScreen(
+          email: _email.text.trim(),
+          password: _pass.text,
+          sendCodeOnOpen: true,
+        ),
+      ),
+    );
+    if (verified == true && mounted) {
+      unawaited(
+        navigator.pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -100,17 +113,17 @@ class _LoginScreenState extends State<LoginScreen> {
               ],
             ),
           ),
-          if (_formErr != null)
-            Semantics(
-              liveRegion: true,
-              child: Padding(
-                padding: EdgeInsets.only(top: 8),
+          if (_formErr != null) ...[
+            AuthAlert(_formErr!),
+            if (_needsVerify)
+              TextButton(
+                onPressed: _verifyNow,
                 child: Text(
-                  _formErr!,
-                  style: TextStyle(color: AppColors.error, fontSize: 14),
+                  context.l10n.verifyNow,
+                  style: TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-            ),
+          ],
           SizedBox(height: 20),
           // Figma places the link above the login button.
           TextButton(

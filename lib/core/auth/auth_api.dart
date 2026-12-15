@@ -157,6 +157,57 @@ class AuthApi {
     return _sendWithToken(method, path, fresh, body);
   }
 
+  /// Registers a customer account; the server emails a 6-digit code.
+  Future<void> registerCustomer({
+    required String fullName,
+    required String email,
+    required String password,
+  }) => _post('/api/v1/auth/register/customer', {
+    'email': email.trim(),
+    'password': password,
+    'full_name': fullName.trim(),
+  }, expect: 201);
+
+  Future<void> requestEmailVerification(String email) =>
+      _post('/api/v1/auth/email/verification/request', {'email': email.trim()});
+
+  Future<void> confirmEmailVerification({
+    required String email,
+    required String code,
+  }) => _post('/api/v1/auth/email/verification/confirm', {
+    'email': email.trim(),
+    'code': code,
+  });
+
+  /// Always answers generically, so it never reveals whether the e-mail exists.
+  Future<void> requestPasswordReset(String email) =>
+      _post('/api/v1/auth/password/forgot', {'email': email.trim()});
+
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) => _post('/api/v1/auth/password/reset', {
+    'email': email.trim(),
+    'code': code,
+    'new_password': newPassword,
+  });
+
+  Future<void> _post(
+    String path,
+    Map<String, Object?> body, {
+    int expect = 200,
+  }) async {
+    final response = await _guard(
+      () => _client.post(
+        ApiConfig.endpoint(path),
+        headers: _jsonHeaders,
+        body: jsonEncode(body),
+      ),
+    );
+    if (response.statusCode != expect) throw _toException(response);
+  }
+
   /// Revokes the refresh session on the server when reachable, and always
   /// clears the local session so sign-out never waits on the network.
   Future<void> logout() async {
@@ -270,7 +321,9 @@ class AuthApi {
     final error = errorValue is Map<String, dynamic> ? errorValue : decoded;
     return ApiException(
       statusCode: response.statusCode,
-      code: error['code']?.toString() ?? 'http_${response.statusCode}',
+      code:
+          error['code']?.toString().toLowerCase() ??
+          'http_${response.statusCode}',
       message: error['message']?.toString() ?? 'HTTP ${response.statusCode}',
     );
   }

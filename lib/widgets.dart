@@ -540,3 +540,40 @@ class AppTopBar extends StatelessWidget {
     ),
   );
 }
+
+/// Inline error banner for authentication forms.
+class AuthAlert extends StatelessWidget {
+  final String message;
+  const AuthAlert(this.message, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Container(
+      margin: EdgeInsets.only(top: 12),
+      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: Color(0xFFFEF2F2),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Color(0xFFFECACA)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.error_outline_rounded, size: 20, color: Color(0xFFB91C1C)),
+          SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 13.5,
+                height: 1.45,
+                color: Color(0xFF7F1D1D),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

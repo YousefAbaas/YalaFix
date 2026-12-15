@@ -22,7 +22,7 @@ enum PasswordIssue {
 }
 
 abstract final class PasswordPolicy {
-  static const minLength = 8;
+  static const minLength = 10;
   static const maxLength = 128;
 
   static const _common = {
