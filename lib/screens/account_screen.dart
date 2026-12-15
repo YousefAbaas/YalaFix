@@ -8,19 +8,20 @@ import '../core/auth/auth_scope.dart';
 import '../core/l10n/locale_controller.dart';
 import '../data/data.dart';
 import '../l10n/l10n.dart';
+import '../loading.dart' show GearMark;
 import '../theme.dart';
 import '../widgets.dart';
 import 'home_screen.dart' show kDemoData;
 import 'language_sheet.dart';
 import 'welcome_screen.dart';
 
-// Figma colours specific to this screen.
 const _amber500 = Color(0xFFF5950A);
-const _blue700 = Color(0xFF1E3C7E);
-const _rowShadow = BoxShadow(color: Color(0x0D000000), offset: Offset(1, 2));
+const _cardShadow = [
+  BoxShadow(color: Color(0x0F0F172A), blurRadius: 18, offset: Offset(0, 6)),
+];
 
-/// Account tab: profile header, three counters and the settings list.
-/// Layout follows the Figma "Profile" frame; language and sign-out are real.
+/// Account tab: gradient profile header, three counters overlapping it, and
+/// the settings in grouped cards. Language and sign-out are real.
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
 
@@ -51,6 +52,7 @@ class _AccountScreenState extends State<AccountScreen> {
         )
         .length;
     final warranties = kDemoData ? 1 : 0;
+    final headerHeight = MediaQuery.paddingOf(context).top + 204;
 
     return ColoredBox(
       color: AppColors.backgroundSecondary,
@@ -62,12 +64,14 @@ class _AccountScreenState extends State<AccountScreen> {
             children: [
               FutureBuilder<AuthUser?>(
                 future: _user,
-                builder: (context, snap) =>
-                    _Header(email: snap.data?.email ?? ''),
+                builder: (context, snap) => _Header(
+                  height: headerHeight,
+                  email: snap.data?.email ?? '',
+                ),
               ),
-              // The counters straddle the bottom edge of the blue header.
+              // The counters straddle the bottom edge of the header.
               Padding(
-                padding: EdgeInsets.only(top: 197),
+                padding: EdgeInsets.only(top: headerHeight - 52),
                 child: FadeSlideIn(
                   index: 1,
                   child: _Counters(
@@ -79,71 +83,70 @@ class _AccountScreenState extends State<AccountScreen> {
               ),
             ],
           ),
-          // Header (265) + overhanging cards (106) leaves a 72pt gap below.
-          SizedBox(height: 28),
+          SizedBox(height: 20),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
                 FadeSlideIn(
                   index: 2,
-                  child: _SettingRow(
-                    title: l.languageTitle,
-                    subtitle: languageLabel(context, locale),
-                    icon: Icons.language_rounded,
-                    trailing: Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      size: 27,
-                      color: AppColors.ink,
-                    ),
-                    bordered: true,
-                    onTap: () => showLanguageSheet(context),
+                  child: _Group(
+                    children: [
+                      _Row(
+                        title: l.languageTitle,
+                        subtitle: languageLabel(context, locale),
+                        icon: Icons.language_rounded,
+                        trailing: _Chevron(),
+                        onTap: () => showLanguageSheet(context),
+                      ),
+                      _Row(
+                        title: l.appearanceTitle,
+                        icon: Icons.palette_outlined,
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.wb_sunny_outlined,
+                              size: 18,
+                              color: _amber500,
+                            ),
+                            SizedBox(width: 8),
+                            _Chevron(),
+                          ],
+                        ),
+                        onTap: () =>
+                            showMsg(context, l.comingSoonTab(l.appearanceTitle)),
+                      ),
+                      _Row(
+                        title: l.myCurrentLocation,
+                        icon: Icons.location_on_outlined,
+                        trailing: _Chevron(),
+                        onTap: () => showMsg(
+                          context,
+                          l.comingSoonTab(l.myCurrentLocation),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(height: 12),
+                SizedBox(height: 14),
                 FadeSlideIn(
                   index: 3,
-                  child: _ThemeRow(
-                    title: l.appearanceTitle,
-                    onTap: () => showMsg(
-                      context,
-                      l.comingSoonTab(l.appearanceTitle),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 12),
-                FadeSlideIn(
-                  index: 4,
-                  child: _SettingRow(
-                    title: l.myCurrentLocation,
-                    icon: Icons.location_on_outlined,
-                    bordered: true,
-                    onTap: () => showMsg(
-                      context,
-                      l.comingSoonTab(l.myCurrentLocation),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 12),
-                FadeSlideIn(
-                  index: 5,
-                  child: _SettingRow(
-                    title: l.supportAndHelp,
-                    icon: Icons.help_outline_rounded,
-                    bordered: true,
-                    trailing: Icon(
-                      Icons.chevron_left_rounded,
-                      size: 24,
-                      color: AppColors.ink,
-                      textDirection: TextDirection.ltr,
-                    ),
-                    onTap: () =>
-                        showMsg(context, l.comingSoonTab(l.supportAndHelp)),
+                  child: _Group(
+                    children: [
+                      _Row(
+                        title: l.supportAndHelp,
+                        icon: Icons.help_outline_rounded,
+                        trailing: _Chevron(),
+                        onTap: () =>
+                            showMsg(context, l.comingSoonTab(l.supportAndHelp)),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(height: 24),
                 FadeSlideIn(
-                  index: 6,
+                  index: 4,
                   child: _LogoutButton(
                     label: l.logout,
                     onTap: () => _signOut(context),
@@ -160,143 +163,160 @@ class _AccountScreenState extends State<AccountScreen> {
 }
 
 class _Header extends StatelessWidget {
+  final double height;
   final String email;
-  const _Header({required this.email});
+  const _Header({required this.height, required this.email});
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final initial = email.isEmpty ? '' : String.fromCharCode(email.runes.first);
-    return Container(
-      height: 265,
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(16, 18, 16, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l.navAccount,
-                style: TextStyle(
-                  fontSize: 18,
-                  height: 30 / 18,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
+    final initial = email.isEmpty
+        ? ''
+        : String.fromCharCode(email.runes.first).toUpperCase();
+    return ClipRRect(
+      borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [AppColors.primaryHover, AppColors.primary],
+          ),
+        ),
+        child: Stack(
+          children: [
+            PositionedDirectional(
+              top: -46,
+              end: -42,
+              child: GearMark(
+                size: 190,
+                color: Colors.white.withValues(alpha: 0.07),
               ),
-              SizedBox(height: 14),
-              Row(
-                children: [
-                  _InitialAvatar(initial: initial),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      email,
-                      textDirection: TextDirection.ltr,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+            ),
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l.navAccount,
                       style: TextStyle(
-                        fontSize: 14,
-                        height: 24 / 14,
+                        fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
-                  ),
-                  Pressable(
-                    onTap: () =>
-                        showMsg(context, l.comingSoonTab(l.editProfile)),
-                    child: Container(
-                      width: 84,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.blue100),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.edit_outlined, size: 14, color: Colors.white),
-                          SizedBox(width: 10),
-                          Text(
-                            l.editProfile,
+                    SizedBox(height: 18),
+                    Row(
+                      children: [
+                        _Avatar(initial: initial),
+                        SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            email,
+                            textDirection: TextDirection.ltr,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 14,
-                              height: 24 / 14,
+                              fontSize: 16,
+                              height: 1.35,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        SizedBox(width: 12),
+                        Pressable(
+                          onTap: () =>
+                              showMsg(context, l.comingSoonTab(l.editProfile)),
+                          child: Container(
+                            height: 36,
+                            padding: EdgeInsets.symmetric(horizontal: 14),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.28),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.edit_outlined,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
+                                SizedBox(width: 6),
+                                Text(
+                                  l.editProfile,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _InitialAvatar extends StatelessWidget {
+class _Avatar extends StatelessWidget {
   final String initial;
-  const _InitialAvatar({required this.initial});
+  const _Avatar({required this.initial});
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 74,
-    height: 74,
-    child: Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          width: 74,
-          height: 74,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppColors.blue100,
-            shape: BoxShape.circle,
-            border: Border.all(color: _amber500, width: 4),
-          ),
-          child: initial.isEmpty
-              ? Icon(Icons.person_rounded, size: 34, color: AppColors.navy)
-              : Text(
-                  initial.toUpperCase(),
-                  style: TextStyle(
-                    fontSize: 32,
-                    height: 1.1,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.navy,
-                  ),
-                ),
-        ),
-        PositionedDirectional(
-          end: 0,
-          bottom: 2,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Color(0xFF10B981),
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
-            ),
-            child: SizedBox(width: 16, height: 16),
-          ),
+  Widget build(BuildContext context) => Container(
+    width: 76,
+    height: 76,
+    padding: EdgeInsets.all(3),
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: _amber500,
+      boxShadow: [
+        BoxShadow(
+          color: Color(0x33000000),
+          blurRadius: 14,
+          offset: Offset(0, 6),
         ),
       ],
+    ),
+    child: Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+      child: initial.isEmpty
+          ? Icon(Icons.person_rounded, size: 36, color: AppColors.primary)
+          : Text(
+              initial,
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primary,
+              ),
+            ),
     ),
   );
 }
 
 class _Counters extends StatelessWidget {
-  final int completed, ongoing, warranties;
+  final int completed;
+  final int ongoing;
+  final int warranties;
   const _Counters({
     required this.completed,
     required this.ongoing,
@@ -307,41 +327,33 @@ class _Counters extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8),
-      // Equal-height cards that grow with the content (large text, Arabic).
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: _CounterCard(
-                value: completed,
-                label: l.counterCompleted,
-                icon: Icons.check_circle_outline_rounded,
-                iconBg: Color(0xFFECFDF5),
-                iconFg: Color(0xFF059669),
-                height: 106,
-              ),
+            _Stat(
+              value: completed,
+              label: l.counterCompleted,
+              icon: Icons.check_circle_outline_rounded,
+              bg: Color(0xFFE7F7EE),
+              fg: Color(0xFF16A34A),
             ),
             SizedBox(width: 10),
-            Expanded(
-              child: _CounterCard(
-                value: ongoing,
-                label: l.counterOngoing,
-                icon: Icons.schedule_rounded,
-                iconBg: Color(0xFFEFF6FF),
-                iconFg: Color(0xFF2563EB),
-              ),
+            _Stat(
+              value: ongoing,
+              label: l.counterOngoing,
+              icon: Icons.schedule_rounded,
+              bg: Color(0xFFE8EEFB),
+              fg: AppColors.primary,
             ),
             SizedBox(width: 10),
-            Expanded(
-              child: _CounterCard(
-                value: warranties,
-                label: l.counterWarranties,
-                icon: Icons.shield_outlined,
-                iconBg: Color(0xFFFFFBEB),
-                iconFg: Color(0xFFF59E0B),
-              ),
+            _Stat(
+              value: warranties,
+              label: l.counterWarranties,
+              icon: Icons.shield_outlined,
+              bg: Color(0xFFFFF4DC),
+              fg: _amber500,
             ),
           ],
         ),
@@ -350,230 +362,174 @@ class _Counters extends StatelessWidget {
   }
 }
 
-class _CounterCard extends StatelessWidget {
+class _Stat extends StatelessWidget {
   final int value;
   final String label;
   final IconData icon;
-  final Color iconBg, iconFg;
-  final double height;
-  const _CounterCard({
+  final Color bg;
+  final Color fg;
+  const _Stat({
     required this.value,
     required this.label,
     required this.icon,
-    required this.iconBg,
-    required this.iconFg,
-    this.height = 102,
+    required this.bg,
+    required this.fg,
   });
 
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: BoxConstraints(minHeight: height),
-    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
-      boxShadow: [
-        BoxShadow(color: AppColors.slate400, offset: Offset(0, 4), blurRadius: 4),
-      ],
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        DecoratedBox(
-          decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
-          child: SizedBox(
-            width: 32,
-            height: 32,
-            child: Icon(icon, size: 16, color: iconFg),
+  Widget build(BuildContext context) => Expanded(
+    child: Container(
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: _cardShadow,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: bg),
+            child: Icon(icon, size: 18, color: fg),
           ),
-        ),
-        // Counts up from zero on first display.
-        TweenAnimationBuilder<int>(
-          tween: IntTween(begin: 0, end: value),
-          duration: reduceMotion(context)
-              ? Duration.zero
-              : Duration(milliseconds: 600),
-          curve: Curves.easeOutCubic,
-          builder: (context, v, _) => Text(
-            '$v',
+          SizedBox(height: 10),
+          Text(
+            '$value',
             style: TextStyle(
               fontSize: 24,
-              height: 38 / 24,
-              fontWeight: FontWeight.w700,
-              color: _blue700,
+              height: 1.1,
+              fontWeight: FontWeight.w800,
+              color: AppColors.navy,
             ),
           ),
-        ),
-        Text(
-          label,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 14,
-            height: 24 / 14,
-            color: AppColors.slate600,
+          SizedBox(height: 4),
+          Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 11.5,
+              height: 1.25,
+              color: AppColors.slate500,
+            ),
           ),
-        ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Rows share one rounded card, separated by hairlines (inset grouped list).
+class _Group extends StatelessWidget {
+  final List<Widget> children;
+  const _Group({required this.children});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(18),
+      boxShadow: _cardShadow,
+    ),
+    child: Column(
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0)
+            Divider(
+              height: 1,
+              thickness: 1,
+              indent: 68,
+              color: AppColors.slate100,
+            ),
+          children[i],
+        ],
       ],
     ),
   );
 }
 
-/// White 71pt row: 40pt icon tile, title (+ optional grey subtitle) and an
-/// optional trailing widget at the end side.
-class _SettingRow extends StatelessWidget {
+class _Row extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData icon;
   final Widget? trailing;
-  final bool bordered;
   final VoidCallback onTap;
-
-  const _SettingRow({
+  const _Row({
     required this.title,
     required this.icon,
     required this.onTap,
     this.subtitle,
     this.trailing,
-    this.bordered = false,
   });
 
   @override
-  Widget build(BuildContext context) => Pressable(
-    onTap: onTap,
-    child: Container(
-      height: 71,
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: bordered ? Border.all(color: AppColors.blue100) : null,
-        boxShadow: [_rowShadow],
-      ),
-      child: Row(
-        children: [
-          _IconTile(icon: icon),
-          SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 24 / 14,
-                    color: Colors.black,
-                  ),
-                ),
-                if (subtitle != null)
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.actionSubtle,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 20, color: AppColors.primary),
+            ),
+            SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   Text(
-                    subtitle!,
+                    title,
                     style: TextStyle(
-                      fontSize: 14,
-                      height: 24 / 14,
-                      color: AppColors.slate400,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ink,
                     ),
                   ),
-              ],
+                  if (subtitle != null) ...[
+                    SizedBox(height: 2),
+                    Text(
+                      subtitle!,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: AppColors.slate500,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
-          ),
-          if (trailing != null) trailing!,
-        ],
+            if (trailing != null) trailing!,
+          ],
+        ),
       ),
     ),
   );
 }
 
-class _IconTile extends StatelessWidget {
-  final IconData icon;
-  const _IconTile({required this.icon});
+/// Points towards the end of the line in both reading directions.
+class _Chevron extends StatelessWidget {
+  const _Chevron();
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: AppColors.actionSubtle,
-      borderRadius: BorderRadius.circular(10),
-    ),
-    child: SizedBox(
-      width: 40,
-      height: 40,
-      child: Icon(icon, size: 24, color: AppColors.navy),
-    ),
-  );
-}
-
-/// Appearance row with the pill switch (sun thumb on a pale yellow-to-sky
-/// gradient). Dark mode is not implemented yet, so the switch only reacts.
-class _ThemeRow extends StatelessWidget {
-  final String title;
-  final VoidCallback onTap;
-  const _ThemeRow({required this.title, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) => Pressable(
-    onTap: onTap,
-    child: Container(
-      height: 71,
-      padding: EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [_rowShadow],
-      ),
-      child: Row(
-        children: [
-          _IconTile(icon: Icons.format_paint_outlined),
-          SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              title,
-              style: TextStyle(fontSize: 14, height: 24 / 14, color: Colors.black),
-            ),
-          ),
-          _ThemeSwitch(),
-        ],
-      ),
-    ),
-  );
-}
-
-class _ThemeSwitch extends StatelessWidget {
-  const _ThemeSwitch();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 58,
-    height: 30,
-    padding: EdgeInsets.all(2),
-    alignment: AlignmentDirectional.centerEnd,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(9999),
-      border: Border.all(color: AppColors.slate200),
-      gradient: LinearGradient(
-        begin: AlignmentDirectional.topStart,
-        end: AlignmentDirectional.bottomEnd,
-        colors: [Color(0xFFFEF9C3), Color(0xFFE0F2FE)],
-      ),
-      boxShadow: [
-        BoxShadow(color: Color(0x140F172A), offset: Offset(0, 4), blurRadius: 6),
-      ],
-    ),
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(color: Color(0x290F172A), offset: Offset(0, 2), blurRadius: 3),
-        ],
-      ),
-      child: SizedBox(
-        width: 26,
-        height: 26,
-        child: Icon(Icons.wb_sunny_outlined, size: 16, color: Color(0xFFF59E0B)),
-      ),
-    ),
+  Widget build(BuildContext context) => Icon(
+    Directionality.of(context) == TextDirection.rtl
+        ? Icons.chevron_left_rounded
+        : Icons.chevron_right_rounded,
+    size: 22,
+    color: AppColors.slate400,
   );
 }
 
@@ -583,36 +539,38 @@ class _LogoutButton extends StatelessWidget {
   const _LogoutButton({required this.label, required this.onTap});
 
   @override
-  Widget build(BuildContext context) => Pressable(
-    onTap: onTap,
-    child: Container(
-      height: 42,
-      decoration: BoxDecoration(
-        color: Color(0xFFFEF2F2),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Color(0xFFDC2626)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              height: 24 / 14,
-              fontWeight: FontWeight.w700,
-              color: Color(0xFFB91C1C),
+  Widget build(BuildContext context) => Material(
+    color: AppColors.errorBg,
+    borderRadius: BorderRadius.circular(16),
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        height: 52,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Color(0xFFF6CACA)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.logout_rounded, size: 20, color: AppColors.danger),
+            SizedBox(width: 10),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: AppColors.danger,
+              ),
             ),
-          ),
-          SizedBox(width: 8),
-          Icon(Icons.logout_rounded, size: 16, color: Color(0xFFB91C1C)),
-        ],
+          ],
+        ),
       ),
     ),
   );
 }
 
-/// Clears the saved session and returns to the welcome screen.
 Future<void> _signOut(BuildContext context) async {
   final auth = AuthScope.of(context);
   final navigator = Navigator.of(context);
