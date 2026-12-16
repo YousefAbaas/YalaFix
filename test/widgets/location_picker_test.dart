@@ -21,7 +21,8 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byType(FlutterMap));
-    await tester.pump();
+    // The map waits briefly to tell a tap from a double-tap.
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(picked, isNotNull);
   });

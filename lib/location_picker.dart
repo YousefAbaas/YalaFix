@@ -113,7 +113,6 @@ class _LocationPickerState extends State<LocationPicker> {
                     ],
                   ),
                 RichAttributionWidget(
-                  alignment: AttributionAlignment.bottomLeft,
                   attributions: [
                     TextSourceAttribution('© OpenStreetMap contributors © CARTO'),
                   ],
