@@ -580,6 +580,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get zoomIn => 'تكبير';
+
+  @override
+  String get zoomOut => 'تصغير';
+
+  @override
   String get errRateLimited => 'محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى';
 
   @override

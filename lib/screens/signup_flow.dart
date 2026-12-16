@@ -13,6 +13,8 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'login_screen.dart';
 import 'permissions_screen.dart';
+import 'package:latlong2/latlong.dart';
+import '../location_picker.dart';
 
 /// 3 steps: 0 = account info, 1 = map location, 2 = address details.
 class SignupFlow extends StatefulWidget {
@@ -240,27 +242,23 @@ class _SignupFlowState extends State<SignupFlow> {
         style: TextStyle(fontWeight: FontWeight.w700),
       ),
       SizedBox(height: 10),
-      // TODO: replace with a real map (google_maps_flutter / flutter_map)
-      Container(
-        height: 240,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.primary),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.location_on, color: Color(0xFFDC2626), size: 52),
-            if (_lat != null)
-              Text(
-                '${_lat!.toStringAsFixed(4)} , ${_lng!.toStringAsFixed(4)}',
-                textDirection: TextDirection.ltr,
-                style: TextStyle(color: AppColors.hint),
-              ),
-          ],
-        ),
+      LocationPicker(
+        value: _lat == null ? null : LatLng(_lat!, _lng!),
+        onChanged: (p) => setState(() {
+          _lat = p.latitude;
+          _lng = p.longitude;
+        }),
+        onLocate: _useCurrentLocation,
       ),
+      if (_lat != null)
+        Padding(
+          padding: EdgeInsets.only(top: 8),
+          child: Text(
+            '${_lat!.toStringAsFixed(4)} , ${_lng!.toStringAsFixed(4)}',
+            textDirection: TextDirection.ltr,
+            style: TextStyle(color: AppColors.hint),
+          ),
+        ),
       SizedBox(height: 10),
       SizedBox(
         width: double.infinity,

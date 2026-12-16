@@ -571,6 +571,12 @@ abstract class AppLocalizations {
   /// Technicians
   String get orderTechNow;
 
+  /// Map control
+  String get zoomIn;
+
+  /// Map control
+  String get zoomOut;
+
   /// Authentication
   String get errRateLimited;
 

@@ -18,6 +18,8 @@ dependencies:
   http: ^1.2.2
   url_launcher: ^6.3.0
   permission_handler: ^11.3.1
+  flutter_map: ^8.1.0
+  latlong2: ^0.9.1
 
 dev_dependencies:
   flutter_test:

@@ -589,6 +589,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
   String get errRateLimited => 'Too many attempts. Please wait a few minutes and try again.';
 
   @override

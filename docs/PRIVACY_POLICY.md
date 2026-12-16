@@ -58,3 +58,7 @@ We will publish changes here and update the date above. For important changes we
 
 ## Contact
 [Name], [e-mail address], [postal address].
+
+## Map tiles
+
+When you choose your location on a map, the app downloads map tiles from third-party servers (OpenStreetMap contributors, served by CARTO). Those servers receive your IP address and the map area you are viewing. The app does not send your name, e-mail or account data to them.
