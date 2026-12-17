@@ -16,6 +16,10 @@ jobs:
         with: {channel: stable, cache: true}
       - run: flutter pub get
       - run: flutter gen-l10n
+      - name: Temporary signing key (demo builds only, discarded with the runner)
+        run: |
+          keytool -genkeypair -keystore android/app/demo.jks -alias demo -keyalg RSA -keysize 2048 -validity 30 -storepass demo-pass-12345 -keypass demo-pass-12345 -dname "CN=YalaFix demo"
+          printf 'storeFile=demo.jks\nstorePassword=demo-pass-12345\nkeyAlias=demo\nkeyPassword=demo-pass-12345\n' > android/key.properties
       - name: "Build (arm64 only, smaller download, fits every modern phone)"
         run: |
           set -o pipefail
