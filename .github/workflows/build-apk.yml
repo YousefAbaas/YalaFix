@@ -1,0 +1,29 @@
+name: Build demo APK
+on:
+  push:
+    branches: [master]
+    paths: ['lib/**', 'assets/**', 'pubspec.yaml', 'android/**', '.github/workflows/build-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - name: Build (arm64 only: smaller download, fits every modern phone)
+        run: flutter build apk --release --dart-define=DEMO_DATA=true --target-platform android-arm64
+      - name: Publish as the rolling "demo" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk YalaFix-demo.apk
+          gh release delete demo --cleanup-tag --yes || true
+          gh release create demo YalaFix-demo.apk --prerelease --target "${{ github.sha }}" \
+            --title "YalaFix demo build" \
+            --notes "Demo build (DEMO_DATA=true, debug-signed, arm64). Commit ${{ github.sha }}."
