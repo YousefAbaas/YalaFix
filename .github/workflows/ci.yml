@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: subosito/flutter-action@v2
         with:
@@ -147,10 +149,42 @@ jobs:
           create_credentials_file: true
           export_environment_variables: true
 
+      - name: Write release notes from the commits
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          BEFORE: ${{ github.event.before }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -eu
+          RANGE="HEAD~1..HEAD"
+          if [[ "$BEFORE" =~ [1-9a-f] ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            RANGE="$BEFORE..HEAD"
+          fi
+          {
+            echo "Build #${GITHUB_RUN_NUMBER} - ${GITHUB_SHA:0:7} - $(git log -1 --pretty='%an')"
+            echo
+            echo "What changed:"
+            git log --reverse --pretty='- %s' "$RANGE" | head -20 || true
+            BODY="$(git log -1 --pretty=%b)"
+            if [[ -n "$BODY" ]]; then
+              echo
+              echo "Details:"
+              echo "$BODY" | head -30 || true
+            fi
+            echo
+            echo "Files:$(git diff --shortstat "$RANGE" 2>/dev/null || true)"
+            echo "Areas:"
+            git diff --name-only "$RANGE" 2>/dev/null | awk -F/ 'NF>1{print $1"/"$2} NF==1{print $1}' | sort | uniq -c | sort -rn | head -8 | awk '{print "  " $2 " (" $1 ")"}' || true
+            echo
+            echo "https://github.com/${REPO}/actions/runs/${RUN_ID}"
+          } > /tmp/release-notes.txt
+          cat /tmp/release-notes.txt
+
       - name: Distribute APK to YalaFix-Team
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \
             --app "1:400073040267:android:5be634a38e42a7922e8f8e" \
             --groups "yalafix-team" \
-            --release-notes "Automated CI build #${GITHUB_RUN_NUMBER} from commit ${GITHUB_SHA:0:7}"
+            --release-notes-file /tmp/release-notes.txt
