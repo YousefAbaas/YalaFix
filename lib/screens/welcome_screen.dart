@@ -28,7 +28,7 @@ class WelcomeScreen extends StatelessWidget {
                   FadeSlideIn(
                     dy: 24,
                     duration: Duration(milliseconds: 600),
-                    child: AppLogo(height: 150),
+                    child: PopIn(child: AppLogo(height: 150)),
                   ),
                   SizedBox(height: 90),
                   FadeSlideIn(

@@ -396,8 +396,8 @@ class _Stat extends StatelessWidget {
             child: Icon(icon, size: 18, color: fg),
           ),
           SizedBox(height: 10),
-          Text(
-            '$value',
+          CountUp(
+            value,
             style: TextStyle(
               fontSize: 24,
               height: 1.1,

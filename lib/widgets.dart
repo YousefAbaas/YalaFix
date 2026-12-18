@@ -547,6 +547,26 @@ class AuthAlert extends StatelessWidget {
   const AuthAlert(this.message, {super.key});
 
   @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    key: ValueKey(message),
+    tween: Tween(begin: 0, end: 1),
+    duration: MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : Duration(milliseconds: 320),
+    curve: Curves.easeOutCubic,
+    builder: (context, t, child) => Opacity(
+      opacity: t,
+      child: Transform.translate(offset: Offset(0, (1 - t) * -10), child: child),
+    ),
+    child: _AuthAlertBody(message),
+  );
+}
+
+class _AuthAlertBody extends StatelessWidget {
+  final String message;
+  const _AuthAlertBody(this.message);
+
+  @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
     child: Container(

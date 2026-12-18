@@ -123,22 +123,37 @@ class Pressable extends StatelessWidget {
   );
 }
 
-/// Fade + gentle directional slide page route (RTL aware).
+/// Page route with depth: the new page fades and slides in from the reading
+/// direction while the page underneath drifts the other way (RTL aware).
 Route<T> appRoute<T>(Widget page) => PageRouteBuilder<T>(
   pageBuilder: (_, __, ___) => page,
-  transitionDuration: const Duration(milliseconds: 320),
-  reverseTransitionDuration: const Duration(milliseconds: 240),
-  transitionsBuilder: (context, anim, _, child) {
+  transitionDuration: const Duration(milliseconds: 380),
+  reverseTransitionDuration: const Duration(milliseconds: 300),
+  transitionsBuilder: (context, anim, secondary, child) {
     if (reduceMotion(context)) return child;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    final curved = anim.drive(CurveTween(curve: Curves.easeOutCubic));
-    return FadeTransition(
-      opacity: curved,
-      child: SlideTransition(
-        position: curved.drive(
-          Tween(begin: Offset(rtl ? -0.06 : 0.06, 0), end: Offset.zero),
+    final dir = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
+    final incoming = CurvedAnimation(
+      parent: anim,
+      curve: Curves.easeOutQuart,
+      reverseCurve: Curves.easeInCubic,
+    );
+    final outgoing = CurvedAnimation(
+      parent: secondary,
+      curve: Curves.easeOutQuart,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return SlideTransition(
+      position: outgoing.drive(
+        Tween(begin: Offset.zero, end: Offset(-0.07 * dir, 0)),
+      ),
+      child: FadeTransition(
+        opacity: incoming,
+        child: SlideTransition(
+          position: incoming.drive(
+            Tween(begin: Offset(0.12 * dir, 0), end: Offset.zero),
+          ),
+          child: child,
         ),
-        child: child,
       ),
     );
   },
@@ -398,4 +413,45 @@ class SkeletonBox extends StatelessWidget {
       borderRadius: BorderRadius.circular(radius),
     ),
   );
+}
+
+/// A number that counts up to [value] (and between values when it changes).
+class CountUp extends StatelessWidget {
+  final int value;
+  final TextStyle? style;
+  const CountUp(this.value, {super.key, this.style});
+
+  @override
+  Widget build(BuildContext context) {
+    if (reduceMotion(context)) return Text('$value', style: style);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: value.toDouble()),
+      duration: const Duration(milliseconds: 800),
+      curve: Curves.easeOutCubic,
+      builder: (_, v, __) => Text('${v.round()}', style: style),
+    );
+  }
+}
+
+/// Scales a hero element in with a soft overshoot (logos, badges).
+class PopIn extends StatelessWidget {
+  final Widget child;
+  final Duration duration;
+  const PopIn({
+    super.key,
+    required this.child,
+    this.duration = const Duration(milliseconds: 750),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (reduceMotion(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.88, end: 1),
+      duration: duration,
+      curve: Curves.easeOutBack,
+      builder: (_, v, c) => Transform.scale(scale: v, child: c),
+      child: child,
+    );
+  }
 }

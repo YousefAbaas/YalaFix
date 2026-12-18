@@ -63,7 +63,18 @@ class _MainShellState extends State<MainShell> {
         duration: reduceMotion(context)
             ? Duration.zero
             : Duration(milliseconds: 260),
-        switchInCurve: Curves.easeOut,
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeIn,
+        transitionBuilder: (child, anim) => FadeTransition(
+          opacity: anim,
+          child: SlideTransition(
+            position: Tween(
+              begin: Offset(0, 0.02),
+              end: Offset.zero,
+            ).animate(anim),
+            child: child,
+          ),
+        ),
         child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
       ),
       // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four fixed
