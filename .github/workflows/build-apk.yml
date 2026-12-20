@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - uses: gradle/actions/setup-gradle@v4
       - uses: subosito/flutter-action@v2
         with: {channel: stable, cache: true}
       - run: flutter pub get
@@ -23,11 +24,19 @@ jobs:
       - name: "Build (arm64 only, smaller download, fits every modern phone)"
         run: |
           set -o pipefail
-          flutter build apk --release --dart-define=DEMO_DATA=true --target-platform android-arm64 2>&1 | tee /tmp/b.txt || {
-            grep -nE "FAILURE|What went wrong|Execution failed|Could not|error:|Unsupported|not found" /tmp/b.txt | cut -c1-300 | head -15 | sed 's/%/ /g; s/^/::error::/'
-            tail -12 /tmp/b.txt | cut -c1-300 | sed 's/%/ /g; s/^/::error::TAIL /'
-            exit 1
-          }
+          for attempt in 1 2 3; do
+            if flutter build apk --release --dart-define=DEMO_DATA=true --target-platform android-arm64 2>&1 | tee /tmp/b.txt; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 3 ]]; then
+              echo "Flutter APK build failed on attempt $attempt; retrying in 15 seconds..."
+              sleep 15
+            fi
+          done
+
+          grep -nE "FAILURE|What went wrong|Execution failed|Could not|error:|Unsupported|not found" /tmp/b.txt | cut -c1-300 | head -15 | sed 's/%/ /g; s/^/::error::/'
+          tail -12 /tmp/b.txt | cut -c1-300 | sed 's/%/ /g; s/^/::error::TAIL /'
+          exit 1
       - name: Publish as the rolling demo release
         env:
           GH_TOKEN: ${{ github.token }}
