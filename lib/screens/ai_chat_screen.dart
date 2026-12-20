@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../animations.dart';
@@ -134,7 +136,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffold,
-      backgroundColor: Color(0xFFF4F6FB),
+      backgroundColor: AppColors.backgroundSecondary,
       drawer: _HistoryDrawer(
         onNewChat: () {
           Navigator.of(context).pop();
@@ -182,69 +184,91 @@ class _Header extends StatelessWidget {
   final VoidCallback onMenu;
   const _Header({required this.onMenu});
 
-  Widget _box(IconData icon, VoidCallback onTap) => Pressable(
-    onTap: onTap,
-    child: Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.chatTeal.withAlpha(110)),
-      ),
-      child: Icon(icon, size: 20, color: AppColors.navy),
-    ),
-  );
+  Widget _box(IconData icon, VoidCallback onTap, {TextDirection? dir}) =>
+      Pressable(
+        onTap: onTap,
+        child: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: AppColors.slate100,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          // Arrows keep pointing left like the design, even in RTL.
+          child: Icon(icon, size: 20, color: AppColors.primary, textDirection: dir),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsetsDirectional.fromSTEB(14, 10, 14, 10),
+    padding: EdgeInsetsDirectional.fromSTEB(17, 14, 19, 14),
     decoration: BoxDecoration(
       color: Colors.white,
-      border: Border.all(color: AppColors.chatTeal.withAlpha(90)),
-      borderRadius: BorderRadius.vertical(bottom: Radius.circular(18)),
+      border: Border.all(color: Color(0x750E7C86)),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(5),
+        bottom: Radius.circular(17),
+      ),
     ),
     child: Row(
       children: [
         Container(
-          width: 44,
-          height: 44,
+          width: 46,
+          height: 46,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.chatBlue,
+            color: Colors.white,
+            border: Border.all(color: AppColors.ink, width: 1.5),
           ),
-          child: Icon(Icons.smart_toy_rounded, color: Colors.white, size: 26),
+          clipBehavior: Clip.antiAlias,
+          child: Image.asset(
+            'assets/images/assistant_bot.png',
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) =>
+                Icon(Icons.smart_toy_rounded, color: AppColors.primary, size: 26),
+          ),
         ),
         SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.assistantTitle,
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
-            ),
-            Row(
-              children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.okGreen,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.l10n.assistantTitle,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
+                  height: 1.5,
+                  color: Colors.black,
+                ),
+              ),
+              Row(
+                children: [
+                  Container(
+                    width: 9,
+                    height: 9,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.okGreen,
+                    ),
                   ),
-                ),
-                SizedBox(width: 5),
-                Text(
-                  context.l10n.assistantReady,
-                  style: TextStyle(fontSize: 12, color: AppColors.hint),
-                ),
-              ],
-            ),
-          ],
+                  SizedBox(width: 8),
+                  Text(
+                    context.l10n.assistantReady,
+                    style: TextStyle(fontSize: 14, height: 1.5, color: Colors.black),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-        Spacer(),
         _box(Icons.menu_rounded, onMenu),
-        SizedBox(width: 8),
-        _box(Icons.adaptive.arrow_back, () => Navigator.of(context).maybePop()),
+        SizedBox(width: 13),
+        _box(
+          Icons.chevron_left_rounded,
+          () => Navigator.of(context).maybePop(),
+          dir: TextDirection.ltr,
+        ),
       ],
     ),
   );
@@ -265,35 +289,33 @@ class _Bubble extends StatelessWidget {
           : AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+          maxWidth: math.min(280, MediaQuery.sizeOf(context).width * 0.72),
         ),
         child: Container(
-          margin: EdgeInsets.only(bottom: 12),
-          padding: EdgeInsetsDirectional.fromSTEB(14, 12, 14, 8),
+          margin: EdgeInsets.only(bottom: 14),
+          // Figma: 16pt side padding, 12pt radii with a 4pt "tail" corner.
+          padding: EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
           decoration: BoxDecoration(
             color: user ? AppColors.chatBlue : AppColors.chatTeal,
             borderRadius: BorderRadiusDirectional.only(
-              topStart: Radius.circular(user ? 14 : 4),
-              topEnd: Radius.circular(user ? 4 : 14),
-              bottomStart: Radius.circular(14),
-              bottomEnd: Radius.circular(14),
+              topStart: Radius.circular(user ? 12 : 4),
+              topEnd: Radius.circular(user ? 4 : 12),
+              bottomStart: Radius.circular(12),
+              bottomEnd: Radius.circular(12),
             ),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            // `end` keeps the bubble shrink-wrapped; time sits on the end edge.
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
                 e.text,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  height: 1.55,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 14, height: 24 / 14),
               ),
-              SizedBox(height: 6),
               Text(
                 _fmt(context, e.at),
-                style: TextStyle(color: Colors.white70, fontSize: 11),
+                style: TextStyle(color: Colors.white, fontSize: 14, height: 20 / 14),
               ),
             ],
           ),
@@ -386,106 +408,112 @@ class _DiagnosisView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final s = d.severity;
-    final (label, fg, bg, icon) = switch (s) {
-      Severity.simple => (
-        context.l10n.severitySimple,
-        AppColors.success,
-        AppColors.okBg,
-        Icons.check_circle_outline,
-      ),
-      Severity.complex => (
-        context.l10n.severityComplex,
-        AppColors.warn,
-        AppColors.warnBg,
-        Icons.warning_amber_rounded,
-      ),
-      Severity.danger => (
-        context.l10n.severityDanger,
-        AppColors.danger,
-        AppColors.dangerBg,
-        Icons.report_gmailerrorred_rounded,
-      ),
+    final st = _SevStyle.of(s);
+    final label = switch (s) {
+      Severity.simple => l.severitySimple,
+      Severity.complex => l.severityComplex,
+      Severity.danger => l.severityDanger,
     };
-    final noteBg = s == Severity.danger
-        ? AppColors.dangerBg
-        : s == Severity.complex
-        ? AppColors.warnBg
-        : Color(0x22FFFFFF);
-    final noteFg = s == Severity.danger
-        ? AppColors.danger
-        : s == Severity.complex
-        ? AppColors.warn
-        : Colors.white;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    String digit(int n) => arabic
+        ? String.fromCharCodes('$n'.codeUnits.map((c) => c - 0x30 + 0x0660))
+        : '$n';
 
     return Padding(
       padding: EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Pill(
-              context.l10n.severityLabel(label),
-              icon: icon,
-              fg: fg,
-              bg: bg,
-              fontSize: 12.5,
-            ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _SeverityChip(prefix: l.severityPrefix, label: label, st: st),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           Container(
-            padding: EdgeInsets.all(14),
+            padding: EdgeInsets.all(17),
             decoration: BoxDecoration(
               color: AppColors.chatTeal,
-              borderRadius: BorderRadius.circular(14),
+              // Figma: 16pt corners except a 2pt top-end corner.
+              borderRadius: BorderRadiusDirectional.only(
+                topStart: Radius.circular(16),
+                topEnd: Radius.circular(2),
+                bottomStart: Radius.circular(16),
+                bottomEnd: Radius.circular(16),
+              ),
+              border: Border.all(color: Color(0xCCE2E8F0)),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x0D000000),
+                  blurRadius: 30,
+                  spreadRadius: -4,
+                  offset: Offset(0, 8),
+                ),
+              ],
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: st.cardIconBg,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: SizedBox(
+                        width: 28,
+                        height: 28,
+                        child: Icon(
+                          s == Severity.simple
+                              ? Icons.handyman_outlined
+                              : Icons.warning_amber_rounded,
+                          size: 16,
+                          color: st.cardIconFg,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         d.heading,
                         style: TextStyle(
                           color: Colors.white,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 14,
+                          height: 20 / 14,
                         ),
                       ),
                     ),
-                    Icon(
-                      s == Severity.simple
-                          ? Icons.handyman_rounded
-                          : Icons.health_and_safety_rounded,
-                      color: Colors.white,
-                      size: 20,
-                    ),
                   ],
                 ),
-                SizedBox(height: 12),
+                SizedBox(height: 11),
+                Container(height: 1, color: AppColors.slate100),
+                SizedBox(height: 14),
                 for (var i = 0; i < d.steps.length; i++)
                   FadeSlideIn(
                     index: i + 1,
                     dy: 8,
                     child: Padding(
-                      padding: EdgeInsets.only(bottom: 10),
+                      padding: EdgeInsets.only(bottom: 12),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            width: 22,
-                            height: 22,
+                            width: 24,
+                            height: 24,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Colors.white,
+                              color: st.badgeBg,
+                              border: Border.all(color: st.badgeBorder),
                             ),
                             child: Text(
-                              '${i + 1}',
+                              digit(i + 1),
                               style: TextStyle(
-                                color: AppColors.chatTeal,
-                                fontWeight: FontWeight.w800,
+                                color: st.badgeText,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 12,
                               ),
                             ),
@@ -496,8 +524,8 @@ class _DiagnosisView extends StatelessWidget {
                               d.steps[i],
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
-                                height: 1.5,
+                                fontSize: 12,
+                                height: 19.5 / 12,
                               ),
                             ),
                           ),
@@ -505,37 +533,59 @@ class _DiagnosisView extends StatelessWidget {
                       ),
                     ),
                   ),
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: noteBg,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                if (s == Severity.simple) ...[
+                  Container(height: 1, color: AppColors.slate100),
+                  SizedBox(height: 11),
+                  Row(
                     children: [
-                      Icon(
-                        s == Severity.simple
-                            ? Icons.info_outline_rounded
-                            : Icons.warning_amber_rounded,
-                        size: 18,
-                        color: s == Severity.simple ? AppColors.orange : noteFg,
-                      ),
+                      Icon(Icons.info_rounded, size: 16, color: Color(0xFFF59E0B)),
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           d.note,
                           style: TextStyle(
-                            color: noteFg,
-                            fontSize: 12.5,
-                            height: 1.5,
+                            color: Colors.white,
+                            fontSize: 12,
+                            height: 19.5 / 12,
                           ),
                         ),
                       ),
                     ],
                   ),
-                ),
+                ] else
+                  Container(
+                    padding: EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: st.warnBg,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: st.warnBorder),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(top: 2),
+                          child: Icon(
+                            Icons.warning_rounded,
+                            size: 16,
+                            color: st.warnIcon,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            d.note,
+                            style: TextStyle(
+                              color: st.warnText,
+                              fontSize: 11,
+                              height: 17.88 / 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
@@ -543,12 +593,16 @@ class _DiagnosisView extends StatelessWidget {
           Center(
             child: Text(
               s == Severity.simple
-                  ? context.l10n.assistantResultQuestion
-                  : context.l10n.recommendedStep,
-              style: TextStyle(fontSize: 13, color: AppColors.hint),
+                  ? l.assistantResultQuestion
+                  : l.recommendedStep,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.slate400,
+              ),
             ),
           ),
-          SizedBox(height: 8),
+          SizedBox(height: 10),
           _actions(context, s),
         ],
       ),
@@ -572,14 +626,14 @@ class _DiagnosisView extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
         style: FilledButton.styleFrom(
           foregroundColor: fg,
           backgroundColor: bg ?? Colors.white,
           padding: EdgeInsets.symmetric(horizontal: 8),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             side: border == null ? BorderSide.none : BorderSide(color: border),
           ),
         ),
@@ -601,8 +655,9 @@ class _DiagnosisView extends StatelessWidget {
           context.l10n.actionPrepareReport,
           Icons.description_outlined,
           onReport,
-          fg: AppColors.navy,
-          border: AppColors.line,
+          fg: AppColors.primary,
+          bg: Colors.white,
+          border: AppColors.primary,
         ),
       ],
       Severity.complex => [
@@ -617,8 +672,9 @@ class _DiagnosisView extends StatelessWidget {
           context.l10n.actionPrepareFullReport,
           Icons.description_outlined,
           onReport,
-          fg: AppColors.navy,
-          border: AppColors.line,
+          fg: AppColors.primary,
+          bg: Colors.white,
+          border: AppColors.primary,
         ),
       ],
       Severity.danger => [
@@ -669,64 +725,210 @@ class _InputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsetsDirectional.fromSTEB(12, 8, 12, 10),
-    color: Colors.white,
-    child: Row(
-      children: [
-        Expanded(
-          child: Container(
-            height: 46,
-            padding: EdgeInsetsDirectional.only(start: 12, end: 6),
-            decoration: BoxDecoration(
-              color: AppColors.field,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.photo_camera_outlined,
-                  size: 20,
-                  color: AppColors.hint,
-                ),
-                SizedBox(width: 10),
-                Icon(Icons.mic_none_rounded, size: 21, color: AppColors.hint),
-                SizedBox(width: 6),
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    enabled: enabled,
-                    textInputAction: TextInputAction.send,
-                    onSubmitted: (_) => onSend(),
-                    style: TextStyle(fontSize: 13.5),
-                    decoration: InputDecoration(
-                      hintText: context.l10n.assistantInputHint,
-                      hintStyle: TextStyle(color: AppColors.hint, fontSize: 13),
-                      border: InputBorder.none,
-                      isDense: true,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        SizedBox(width: 8),
-        PressScale(
-          child: Material(
-            color: AppColors.navy,
-            shape: CircleBorder(),
-            child: InkWell(
-              customBorder: CircleBorder(),
-              onTap: enabled ? onSend : null,
-              child: SizedBox(
-                width: 46,
-                height: 46,
-                child: Icon(Icons.send_rounded, color: Colors.white, size: 20),
+    // Figma: white at 90% with a hairline top border.
+    padding: EdgeInsetsDirectional.fromSTEB(14, 15, 14, 14),
+    decoration: BoxDecoration(
+      color: Color(0xE6FFFFFF),
+      border: Border(top: BorderSide(color: Color(0xE6E2E8F0))),
+    ),
+    child: Container(
+      padding: EdgeInsetsDirectional.fromSTEB(9, 7, 9, 7),
+      decoration: BoxDecoration(
+        color: AppColors.slate100,
+        borderRadius: BorderRadius.circular(9999),
+        border: Border.all(color: Color(0xE6E2E8F0)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.photo_camera_outlined, size: 20, color: AppColors.slate500),
+          SizedBox(width: 12),
+          Icon(Icons.mic_none_rounded, size: 20, color: AppColors.slate500),
+          SizedBox(width: 6),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              enabled: enabled,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => onSend(),
+              style: TextStyle(fontSize: 14),
+              decoration: InputDecoration(
+                hintText: context.l10n.assistantInputHint,
+                hintStyle: TextStyle(color: AppColors.slate400, fontSize: 12),
+                border: InputBorder.none,
+                isDense: true,
               ),
             ),
           ),
-        ),
-      ],
+          PressScale(
+            child: Material(
+              color: AppColors.ink,
+              shape: CircleBorder(),
+              child: InkWell(
+                customBorder: CircleBorder(),
+                onTap: enabled ? onSend : null,
+                child: SizedBox(
+                  width: 36,
+                  height: 36,
+                  child: Icon(Icons.send_rounded, color: Colors.white, size: 16),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+// ---- severity visuals (Figma "moderate" frame; the other two follow it) ----
+
+class _SevStyle {
+  final Color chipBg, chipBorder, pillBg, pillText, iconBg, label;
+  final IconData chipIcon;
+  final Color cardIconBg, cardIconFg;
+  final Color badgeBg, badgeBorder, badgeText;
+  final Color warnBg, warnBorder, warnText, warnIcon;
+  const _SevStyle({
+    required this.chipBg,
+    required this.chipBorder,
+    required this.pillBg,
+    required this.pillText,
+    required this.iconBg,
+    required this.label,
+    required this.chipIcon,
+    required this.cardIconBg,
+    required this.cardIconFg,
+    required this.badgeBg,
+    required this.badgeBorder,
+    required this.badgeText,
+    required this.warnBg,
+    required this.warnBorder,
+    required this.warnText,
+    required this.warnIcon,
+  });
+
+  static _SevStyle of(Severity s) => switch (s) {
+    Severity.simple => const _SevStyle(
+      chipBg: Color(0xFFECFDF5),
+      chipBorder: Color(0xFFA7F3D0),
+      pillBg: Color(0xFFBBF7D0),
+      pillText: Color(0xFF15803D),
+      iconBg: Color(0xFF10B981),
+      label: Color(0xFF064E3B),
+      chipIcon: Icons.verified_user_outlined,
+      cardIconBg: Color(0xFFEEF2FF),
+      cardIconFg: Color(0xFF4F46E5),
+      badgeBg: Color(0xFFEEF2FF),
+      badgeBorder: Color(0xFFC7D2FE),
+      badgeText: Color(0xFF4F46E5),
+      warnBg: Color(0xCCFFFBEB),
+      warnBorder: Color(0xCCF1F5F9),
+      warnText: Color(0xFF92400E),
+      warnIcon: Color(0xFFD97706),
+    ),
+    Severity.complex => const _SevStyle(
+      chipBg: Color(0xFFFFFBEB),
+      chipBorder: Color(0xCCFCD34D),
+      pillBg: Color(0xCCFEF3C7),
+      pillText: Color(0xFFB45309),
+      iconBg: Color(0xFFF59E0B),
+      label: Color(0xFF78350F),
+      chipIcon: Icons.warning_amber_rounded,
+      cardIconBg: Color(0xFFFFFBEB),
+      cardIconFg: Color(0xFFD97706),
+      badgeBg: Color(0xFFFFFBEB),
+      badgeBorder: Color(0xCCFDE68A),
+      badgeText: Color(0xFFB45309),
+      warnBg: Color(0xCCFFFBEB),
+      warnBorder: Color(0xCCF1F5F9),
+      warnText: Color(0xFF92400E),
+      warnIcon: Color(0xFFD97706),
+    ),
+    Severity.danger => const _SevStyle(
+      chipBg: Color(0xFFFFF1F2),
+      chipBorder: Color(0xFFFECDD3),
+      pillBg: Color(0xFFFFE4E6),
+      pillText: Color(0xFF9F1239),
+      iconBg: Color(0xFFE11D48),
+      label: Color(0xFF881337),
+      chipIcon: Icons.warning_amber_rounded,
+      cardIconBg: Color(0xFFFFF1F2),
+      cardIconFg: Color(0xFFE11D48),
+      badgeBg: Color(0xFFFFF1F2),
+      badgeBorder: Color(0xFFFECDD3),
+      badgeText: Color(0xFF9F1239),
+      warnBg: Color(0xFFE8E5E7),
+      warnBorder: Color(0xFFF1EEF0),
+      warnText: Color(0xFF9F1239),
+      warnIcon: Color(0xFFE11D48),
+    ),
+  };
+}
+
+/// "<prefix> <pill>": 13x7 padding, 8pt gaps, 12pt bold text, 20pt icon disc.
+class _SeverityChip extends StatelessWidget {
+  final String prefix, label;
+  final _SevStyle st;
+  const _SeverityChip({
+    required this.prefix,
+    required this.label,
+    required this.st,
+  });
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: st.chipBg,
+      borderRadius: BorderRadius.circular(9999),
+      border: Border.all(color: st.chipBorder),
+    ),
+    child: Padding(
+      padding: EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(color: st.iconBg, shape: BoxShape.circle),
+            child: SizedBox(
+              width: 20,
+              height: 20,
+              child: Icon(st.chipIcon, size: 14, color: Colors.white),
+            ),
+          ),
+          SizedBox(width: 8),
+          Text(
+            prefix,
+            style: TextStyle(
+              fontSize: 12,
+              height: 16 / 12,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.3,
+              color: st.label,
+            ),
+          ),
+          SizedBox(width: 8),
+          Flexible(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: st.pillBg,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 16 / 12,
+                    fontWeight: FontWeight.w700,
+                    color: st.pillText,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }
