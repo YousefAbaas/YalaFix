@@ -1274,5 +1274,9 @@
   "zoomOut": "Zoom out",
   "@zoomOut": {
     "description": "Map control."
+  },
+  "severityPrefix": "Severity:",
+  "@severityPrefix": {
+    "description": "App."
   }
 }

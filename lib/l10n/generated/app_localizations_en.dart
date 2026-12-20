@@ -589,6 +589,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get severityPrefix => 'Severity:';
+
+  @override
   String get zoomIn => 'Zoom in';
 
   @override

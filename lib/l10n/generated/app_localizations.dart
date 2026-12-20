@@ -571,6 +571,9 @@ abstract class AppLocalizations {
   /// Technicians
   String get orderTechNow;
 
+  /// AI assistant
+  String get severityPrefix;
+
   /// Map control
   String get zoomIn;
 
