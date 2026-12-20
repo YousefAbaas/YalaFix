@@ -33,7 +33,7 @@ class _FadeSlideInState extends State<FadeSlideIn>
   );
   late final Animation<double> _curve = CurvedAnimation(
     parent: _c,
-    curve: Curves.easeOutCubic,
+    curve: Curves.easeOutExpo,
   );
   Timer? _timer;
   bool _started = false;
@@ -63,14 +63,16 @@ class _FadeSlideInState extends State<FadeSlideIn>
   }
 
   @override
-  Widget build(BuildContext context) => FadeTransition(
-    opacity: _curve,
-    child: AnimatedBuilder(
-      animation: _curve,
-      child: widget.child,
-      builder: (_, child) => Transform.translate(
-        offset: Offset(0, (1 - _curve.value) * widget.dy),
-        child: child,
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: FadeTransition(
+      opacity: _curve,
+      child: AnimatedBuilder(
+        animation: _curve,
+        child: widget.child,
+        builder: (_, child) => Transform.translate(
+          offset: Offset(0, (1 - _curve.value) * widget.dy),
+          child: child,
+        ),
       ),
     ),
   );
@@ -93,15 +95,17 @@ class _PressScaleState extends State<PressScale> {
   }
 
   @override
-  Widget build(BuildContext context) => Listener(
-    onPointerDown: (_) => _set(true),
-    onPointerUp: (_) => _set(false),
-    onPointerCancel: (_) => _set(false),
-    child: AnimatedScale(
-      scale: _down && !reduceMotion(context) ? widget.scale : 1,
-      duration: const Duration(milliseconds: 90),
-      curve: Curves.easeOut,
-      child: widget.child,
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: Listener(
+      onPointerDown: (_) => _set(true),
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedScale(
+        scale: _down && !reduceMotion(context) ? widget.scale : 1,
+        duration: const Duration(milliseconds: 90),
+        curve: Curves.easeOutExpo,
+        child: widget.child,
+      ),
     ),
   );
 }

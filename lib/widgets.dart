@@ -11,15 +11,21 @@ class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.height = 90});
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/images/logo.png',
-    height: height,
-    errorBuilder: (_, __, ___) => Icon(
-      Icons.home_repair_service_rounded,
-      size: height,
-      color: AppColors.primary,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    return Image.asset(
+      'assets/images/logo.png',
+      height: height,
+      cacheWidth: (height * 600 / 524 * dpr).round(),
+      cacheHeight: (height * dpr).round(),
+      filterQuality: FilterQuality.high,
+      errorBuilder: (_, __, ___) => Icon(
+        Icons.home_repair_service_rounded,
+        size: height,
+        color: AppColors.primary,
+      ),
+    );
+  }
 }
 
 class PrimaryButton extends StatelessWidget {
@@ -52,7 +58,10 @@ class PrimaryButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: color,
           disabledBackgroundColor: color,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          foregroundColor: Colors.white,
+          elevation: 2,
+          shadowColor: const Color(0x40254A9B),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
@@ -314,6 +323,7 @@ class BrandWatermark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width * 0.985;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
     return IgnorePointer(
       child: ExcludeSemantics(
         child: Align(
@@ -323,6 +333,9 @@ class BrandWatermark extends StatelessWidget {
             child: Image.asset(
               'assets/images/logo_watermark.png',
               width: width,
+              cacheWidth: (width * dpr).round(),
+              cacheHeight: (width * 636 / 720 * dpr).round(),
+              filterQuality: FilterQuality.high,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => const SizedBox.shrink(),
             ),
@@ -339,19 +352,26 @@ class GoogleGlyph extends StatelessWidget {
   const GoogleGlyph({super.key, this.size = 22});
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/images/google_g.png',
-    width: size,
-    height: size,
-    errorBuilder: (_, __, ___) => Text(
-      'G',
-      style: TextStyle(
-        color: const Color(0xFF4285F4),
-        fontWeight: FontWeight.w900,
-        fontSize: size - 4,
+  Widget build(BuildContext context) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final cacheSize = (size * dpr).round();
+    return Image.asset(
+      'assets/images/google_g.png',
+      width: size,
+      height: size,
+      cacheWidth: cacheSize,
+      cacheHeight: cacheSize,
+      filterQuality: FilterQuality.high,
+      errorBuilder: (_, __, ___) => Text(
+        'G',
+        style: TextStyle(
+          color: const Color(0xFF4285F4),
+          fontWeight: FontWeight.w900,
+          fontSize: size - 4,
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 void showMsg(BuildContext context, String text) =>
@@ -365,6 +385,8 @@ class TechAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final cacheSize = (size * dpr).round();
     final avatar = ClipOval(
       child: Container(
         width: size,
@@ -373,6 +395,9 @@ class TechAvatar extends StatelessWidget {
         child: Image.asset(
           'assets/images/technician.png',
           fit: BoxFit.cover,
+          cacheWidth: cacheSize,
+          cacheHeight: cacheSize,
+          filterQuality: FilterQuality.high,
           errorBuilder: (_, __, ___) => Icon(
             Icons.engineering_rounded,
             size: size * 0.55,

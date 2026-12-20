@@ -59,23 +59,25 @@ class _MainShellState extends State<MainShell> {
   Widget _scaffold(BuildContext context) {
     final labels = _labels(context.l10n);
     return Scaffold(
-      body: AnimatedSwitcher(
-        duration: reduceMotion(context)
-            ? Duration.zero
-            : Duration(milliseconds: 260),
-        switchInCurve: Curves.easeOutCubic,
-        switchOutCurve: Curves.easeIn,
-        transitionBuilder: (child, anim) => FadeTransition(
-          opacity: anim,
-          child: SlideTransition(
-            position: Tween(
-              begin: Offset(0, 0.02),
-              end: Offset.zero,
-            ).animate(anim),
-            child: child,
+      body: RepaintBoundary(
+        child: AnimatedSwitcher(
+          duration: reduceMotion(context)
+              ? Duration.zero
+              : Duration(milliseconds: 260),
+          switchInCurve: Curves.easeOutExpo,
+          switchOutCurve: Curves.easeIn,
+          transitionBuilder: (child, anim) => FadeTransition(
+            opacity: anim,
+            child: SlideTransition(
+              position: Tween(
+                begin: Offset(0, 0.02),
+                end: Offset.zero,
+              ).animate(anim),
+              child: child,
+            ),
           ),
+          child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
         ),
-        child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
       ),
       // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four fixed
       // 84x40 pills (77pt tall). The selected pill is solid and shows its icon.
@@ -83,6 +85,13 @@ class _MainShellState extends State<MainShell> {
         decoration: BoxDecoration(
           color: AppColors.blue100,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x140F172A),
+              blurRadius: 18,
+              offset: Offset(0, -4),
+            ),
+          ],
         ),
         child: Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
@@ -107,7 +116,7 @@ class _MainShellState extends State<MainShell> {
                     },
                     child: AnimatedContainer(
                       duration: Duration(milliseconds: 260),
-                      curve: Curves.easeOutCubic,
+                      curve: Curves.easeOutExpo,
                       width: 84,
                       height: 40,
                       alignment: Alignment.center,
@@ -116,6 +125,15 @@ class _MainShellState extends State<MainShell> {
                             ? AppColors.primary
                             : AppColors.actionSubtle,
                         borderRadius: BorderRadius.circular(999),
+                        boxShadow: _i == i
+                            ? const [
+                                BoxShadow(
+                                  color: Color(0x40254A9B),
+                                  blurRadius: 12,
+                                  offset: Offset(0, 4),
+                                ),
+                              ]
+                            : null,
                       ),
                       child: AnimatedSwitcher(
                         duration: Duration(milliseconds: 200),
