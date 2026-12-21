@@ -40,11 +40,11 @@ YalaFix turns that into one guided flow:
 
 | Area | What is implemented |
 |---|---|
-| Onboarding & auth | 3-page onboarding, login, 3-step sign-up (account → location → address), permissions, forgot-password flow with 6-digit code |
+| Onboarding & auth | 3-page onboarding, login, sign-up with e-mail verification (6-digit code) and an interactive location map, permissions, password reset with a 6-digit code |
 | AI assistant | Chat UI, typing indicator, history drawer, three diagnosis severities (simple / complex / danger) with matching actions |
 | Report & booking | Technical report with skeleton loading, AI-suggested technicians sheet, success dialogs, technician list with filters and search, technician profile, order confirmation |
 | Communication | Technician chat, conversations list, notifications |
-| Session | Real customer login (JWT), saved session restored at launch, automatic token refresh, sign-out |
+| Session | Real customer login (JWT), saved session restored at launch, automatic token refresh (rotating refresh token), server-side sign-out; clear messages for every documented error (admin or technician account, unverified e-mail, suspended account, rate limit) |
 | Requests & account | "My requests" list with search and status filters (mock data); Account tab with the signed-in e-mail, language and sign-out |
 | Safety | On a dangerous diagnosis the civil-defence button opens the phone dialer with 113 (Syria fire brigade; change with `EMERGENCY_NUMBER`) |
 | Navigation | Bottom navigation shell (home, requests, messages, account); system back returns to the first tab |
@@ -54,9 +54,9 @@ YalaFix turns that into one guided flow:
 
 This repository is the **customer client**: **sign-in is real**, everything else still uses **mock data**.
 
-- Connected to the backend: `POST /api/v1/auth/login/` and `POST /api/v1/auth/token/refresh/`, the only endpoints in the current OpenAPI document. Only verified customer accounts can sign in; technician accounts use a separate app.
-- Done: all screens and navigation above, shared design tokens, reusable widgets and animations.
-- Not yet connected: sign-up and e-mail verification, the diagnosis service, orders, warranties, real-time chat and notifications. Integration points are marked with `// TODO`, and the mock data lives in [`lib/data/sample_data.dart`](lib/data/sample_data.dart). The order-details screen is not designed yet.
+- Connected to the backend (all under `/api/v1/auth/`): login, token refresh, logout, customer registration, e-mail verification (request and confirm) and password reset (forgot and reset). Only verified customer accounts can sign in; technician and admin accounts are refused with a clear message.
+- Done: all screens and navigation above, shared design tokens, reusable widgets, animations and a branded loading indicator.
+- Not yet connected: `GET /auth/me`, change password or e-mail and session management (documented in the API, not used yet), the diagnosis service, orders, warranties, real-time chat and notifications. Integration points are marked with `// TODO`, and the mock data lives in `sample_data.dart` (shown only with `--dart-define=DEMO_DATA=true`).
 - Backend: Django REST API described with OpenAPI.
 
 ## Development process

@@ -374,4 +374,14 @@ void main() {
       ),
     );
   });
+
+  test('the full name from the API is kept with the saved session', () async {
+    final session = SessionStore(MemorySecureStore());
+    final api = _api((_) async => _json(_loginBody()), session);
+
+    final user = await api.login(email: 'c@example.com', password: 'secret');
+
+    expect(user.fullName, 'Test Customer');
+    expect((await api.restoreSession())?.fullName, 'Test Customer');
+  });
 }

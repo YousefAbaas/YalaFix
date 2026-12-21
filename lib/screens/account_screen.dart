@@ -67,6 +67,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 builder: (context, snap) => _Header(
                   height: headerHeight,
                   email: snap.data?.email ?? '',
+                  name: snap.data?.fullName ?? '',
                 ),
               ),
               // The counters straddle the bottom edge of the header.
@@ -165,14 +166,20 @@ class _AccountScreenState extends State<AccountScreen> {
 class _Header extends StatelessWidget {
   final double height;
   final String email;
-  const _Header({required this.height, required this.email});
+  final String name;
+  const _Header({
+    required this.height,
+    required this.email,
+    required this.name,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final initial = email.isEmpty
+    final source = name.trim().isNotEmpty ? name.trim() : email;
+    final initial = source.isEmpty
         ? ''
-        : String.fromCharCode(email.runes.first).toUpperCase();
+        : String.fromCharCode(source.runes.first).toUpperCase();
     return ClipRRect(
       borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       child: Container(
@@ -215,17 +222,39 @@ class _Header extends StatelessWidget {
                         _Avatar(initial: initial),
                         SizedBox(width: 16),
                         Expanded(
-                          child: Text(
-                            email,
-                            textDirection: TextDirection.ltr,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 16,
-                              height: 1.35,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (name.trim().isNotEmpty)
+                                Text(
+                                  name.trim(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    height: 1.3,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              Text(
+                                email,
+                                textDirection: TextDirection.ltr,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: name.trim().isNotEmpty ? 13 : 16,
+                                  height: 1.35,
+                                  fontWeight: name.trim().isNotEmpty
+                                      ? FontWeight.w500
+                                      : FontWeight.w700,
+                                  color: Colors.white.withValues(
+                                    alpha: name.trim().isNotEmpty ? 0.85 : 1,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         SizedBox(width: 12),

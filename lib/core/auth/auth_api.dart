@@ -36,19 +36,31 @@ class ApiException implements Exception {
 }
 
 class AuthUser {
-  const AuthUser({required this.id, required this.email, required this.role});
+  const AuthUser({
+    required this.id,
+    required this.email,
+    required this.role,
+    this.fullName = '',
+  });
 
   factory AuthUser.fromJson(Map<String, dynamic> json) => AuthUser(
     id: json['id']?.toString() ?? '',
     email: json['email']?.toString() ?? '',
     role: (json['account_type'] ?? json['role'])?.toString() ?? '',
+    fullName: (json['full_name'] ?? json['fullName'])?.toString() ?? '',
   );
 
   final String id;
   final String email;
   final String role;
+  final String fullName;
 
-  Map<String, dynamic> toJson() => {'id': id, 'email': email, 'role': role};
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'email': email,
+    'role': role,
+    'fullName': fullName,
+  };
 }
 
 /// JWT authentication for customer accounts. Tokens live only in the
