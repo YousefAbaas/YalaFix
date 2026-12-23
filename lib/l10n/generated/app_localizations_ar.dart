@@ -580,6 +580,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get changePasswordAction => 'تحديث كلمة المرور';
+
+  @override
+  String get passwordUpdated => 'تم تحديث كلمة المرور';
+
+  @override
+  String get errCurrentPassword => 'كلمة المرور الحالية غير صحيحة';
+
+  @override
+  String get errCurrentRequired => 'أدخل كلمة المرور الحالية';
+
+  @override
+  String get errSessionExpired => 'انتهت الجلسة. يرجى تسجيل الدخول من جديد';
+
+  @override
+  String get logoutAllTitle => 'تسجيل الخروج من جميع الأجهزة';
+
+  @override
+  String get logoutAllBody => 'سيتم تسجيل خروجك من كل الأجهزة بما فيها هذا الجهاز، وستحتاج إلى تسجيل الدخول من جديد';
+
+  @override
+  String get logoutAllConfirm => 'تسجيل الخروج من الكل';
+
+  @override
+  String get dialogCancel => 'إلغاء';
+
+  @override
   String get severityPrefix => 'تقييم الخطورة:';
 
   @override

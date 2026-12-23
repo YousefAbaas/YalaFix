@@ -14,6 +14,8 @@ import '../widgets.dart';
 import 'home_screen.dart' show kDemoData;
 import 'language_sheet.dart';
 import 'welcome_screen.dart';
+import '../core/auth/auth_error_text.dart';
+import 'change_password_screen.dart';
 
 const _amber500 = Color(0xFFF5950A);
 const _cardShadow = [
@@ -30,13 +32,29 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
-  Future<AuthUser?>? _user;
+  AuthUser? _current;
+  bool _started = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Local read of the saved session; never throws.
-    _user ??= AuthScope.of(context).restoreSession();
+    if (_started) return;
+    _started = true;
+    unawaited(_load(AuthScope.of(context)));
+  }
+
+  /// Shows the saved profile at once, then refreshes it from the server.
+  Future<void> _load(AuthApi api) async {
+    final saved = await api.restoreSession();
+    if (!mounted) return;
+    setState(() => _current = saved);
+    if (saved == null) return;
+    try {
+      final fresh = await api.fetchProfile();
+      if (mounted && fresh != null) setState(() => _current = fresh);
+    } on ApiException {
+      // Offline or expired: keep what is saved.
+    }
   }
 
   @override
@@ -62,13 +80,10 @@ class _AccountScreenState extends State<AccountScreen> {
           Stack(
             clipBehavior: Clip.none,
             children: [
-              FutureBuilder<AuthUser?>(
-                future: _user,
-                builder: (context, snap) => _Header(
-                  height: headerHeight,
-                  email: snap.data?.email ?? '',
-                  name: snap.data?.fullName ?? '',
-                ),
+              _Header(
+                height: headerHeight,
+                email: _current?.email ?? '',
+                name: _current?.fullName ?? '',
               ),
               // The counters straddle the bottom edge of the header.
               Padding(
@@ -145,6 +160,32 @@ class _AccountScreenState extends State<AccountScreen> {
                     ],
                   ),
                 ),
+                if (_current != null) ...[
+                  SizedBox(height: 14),
+                  FadeSlideIn(
+                    index: 3,
+                    child: _Group(
+                      children: [
+                        _Row(
+                          title: l.changePasswordTitle,
+                          icon: Icons.lock_outline_rounded,
+                          trailing: _Chevron(),
+                          onTap: () => Navigator.of(context).push(
+                            appRoute<void>(
+                              ChangePasswordScreen(email: _current!.email),
+                            ),
+                          ),
+                        ),
+                        _Row(
+                          title: l.logoutAllTitle,
+                          icon: Icons.devices_rounded,
+                          trailing: _Chevron(),
+                          onTap: () => _logoutAll(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 SizedBox(height: 24),
                 FadeSlideIn(
                   index: 4,
@@ -604,6 +645,42 @@ Future<void> _signOut(BuildContext context) async {
   final auth = AuthScope.of(context);
   final navigator = Navigator.of(context);
   await auth.logout();
+  unawaited(
+    navigator.pushAndRemoveUntil(appRoute(const WelcomeScreen()), (_) => false),
+  );
+}
+
+Future<void> _logoutAll(BuildContext context) async {
+  final l = context.l10n;
+  final auth = AuthScope.of(context);
+  final navigator = Navigator.of(context);
+  final confirmed = await showAppDialog<bool>(
+    context,
+    (ctx) => AlertDialog(
+      title: Text(l.logoutAllTitle),
+      content: Text(l.logoutAllBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: Text(l.dialogCancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(
+            l.logoutAllConfirm,
+            style: TextStyle(color: AppColors.danger),
+          ),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true) return;
+  try {
+    await auth.logoutAll();
+  } on ApiException catch (e) {
+    if (context.mounted) showMsg(context, authErrorText(l, e));
+    return;
+  }
   unawaited(
     navigator.pushAndRemoveUntil(appRoute(const WelcomeScreen()), (_) => false),
   );

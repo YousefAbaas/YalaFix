@@ -571,6 +571,42 @@ abstract class AppLocalizations {
   /// Technicians
   String get orderTechNow;
 
+  /// Account security
+  String get changePasswordTitle;
+
+  /// Account security
+  String get currentPassword;
+
+  /// Account security
+  String get newPasswordLabel;
+
+  /// Account security
+  String get changePasswordAction;
+
+  /// Account security
+  String get passwordUpdated;
+
+  /// Account security
+  String get errCurrentPassword;
+
+  /// Account security
+  String get errCurrentRequired;
+
+  /// Account security
+  String get errSessionExpired;
+
+  /// Account security
+  String get logoutAllTitle;
+
+  /// Account security
+  String get logoutAllBody;
+
+  /// Account security
+  String get logoutAllConfirm;
+
+  /// Account security
+  String get dialogCancel;
+
   /// AI assistant
   String get severityPrefix;
 

@@ -169,6 +169,39 @@ class AuthApi {
     return _sendWithToken(method, path, fresh, body);
   }
 
+  /// Current profile from the server; also refreshes the saved copy.
+  /// Returns null when the response carries no profile.
+  Future<AuthUser?> fetchProfile() async {
+    final response = await authorizedSend('GET', '/api/v1/auth/me');
+    if (response.statusCode != 200) throw _toException(response);
+    final data = _decode(response.body)['data'];
+    if (data is! Map<String, dynamic> || data['email'] == null) return null;
+    final user = AuthUser.fromJson(data);
+    if (user.id.isEmpty || user.role.toUpperCase() != 'CUSTOMER') return null;
+    await _session.saveUser(jsonEncode(user.toJson()));
+    return user;
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final response = await authorizedSend(
+      'POST',
+      '/api/v1/auth/password/change',
+      body: {'current_password': currentPassword, 'new_password': newPassword},
+    );
+    if (response.statusCode != 200) throw _toException(response);
+  }
+
+  /// Revokes every session of this account on the server, then clears the
+  /// local one.
+  Future<void> logoutAll() async {
+    final response = await authorizedSend('POST', '/api/v1/auth/logout-all');
+    if (response.statusCode != 200) throw _toException(response);
+    await _session.signOut();
+  }
+
   /// Registers a customer account; the server emails a 6-digit code.
   Future<void> registerCustomer({
     required String fullName,

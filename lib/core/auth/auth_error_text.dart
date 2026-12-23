@@ -11,6 +11,9 @@ String authErrorText(AppLocalizations l, ApiException e) => switch (e.code) {
   'email_not_verified' => l.errEmailNotVerified,
   'invalid_credentials' => l.errLoginInvalid,
   'account_suspended' => l.errAccountLocked,
+  'not_authenticated' ||
+  'missing_refresh_token' ||
+  'refresh_token_reused' => l.errSessionExpired,
   'rate_limited' => l.errRateLimited,
   'email_already_registered' => l.errEmailTaken,
   'token_invalid' => l.errCodeInvalid,

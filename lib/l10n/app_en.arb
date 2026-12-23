@@ -1278,5 +1278,53 @@
   "severityPrefix": "Severity:",
   "@severityPrefix": {
     "description": "App."
+  },
+  "changePasswordTitle": "Change password",
+  "@changePasswordTitle": {
+    "description": "Account security."
+  },
+  "currentPassword": "Current password",
+  "@currentPassword": {
+    "description": "Account security."
+  },
+  "newPasswordLabel": "New password",
+  "@newPasswordLabel": {
+    "description": "Account security."
+  },
+  "changePasswordAction": "Update password",
+  "@changePasswordAction": {
+    "description": "Account security."
+  },
+  "passwordUpdated": "Your password was updated.",
+  "@passwordUpdated": {
+    "description": "Account security."
+  },
+  "errCurrentPassword": "The current password is incorrect.",
+  "@errCurrentPassword": {
+    "description": "Account security."
+  },
+  "errCurrentRequired": "Enter your current password.",
+  "@errCurrentRequired": {
+    "description": "Account security."
+  },
+  "errSessionExpired": "Your session has expired. Please log in again.",
+  "@errSessionExpired": {
+    "description": "Account security."
+  },
+  "logoutAllTitle": "Log out of all devices",
+  "@logoutAllTitle": {
+    "description": "Account security."
+  },
+  "logoutAllBody": "You will be signed out everywhere, including this device, and will need to log in again.",
+  "@logoutAllBody": {
+    "description": "Account security."
+  },
+  "logoutAllConfirm": "Log out everywhere",
+  "@logoutAllConfirm": {
+    "description": "Account security."
+  },
+  "dialogCancel": "Cancel",
+  "@dialogCancel": {
+    "description": "Account security."
   }
 }

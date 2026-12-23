@@ -384,4 +384,71 @@ void main() {
     expect(user.fullName, 'Test Customer');
     expect((await api.restoreSession())?.fullName, 'Test Customer');
   });
+
+  group('signed-in account calls', () {
+    late SessionStore session;
+    late List<String> calls;
+    late AuthApi api;
+
+    setUp(() async {
+      session = SessionStore(MemorySecureStore());
+      calls = [];
+      api = _api((request) async {
+        calls.add('${request.method} ${request.url.path}');
+        final path = request.url.path;
+        if (path.endsWith('/auth/login')) return _json(_loginBody());
+        if (path.endsWith('/auth/me')) {
+          return _json({
+            'success': true,
+            'data': {
+              'id': 'u1',
+              'email': 'c@example.com',
+              'full_name': 'New Name',
+              'account_type': 'CUSTOMER',
+            },
+          });
+        }
+        if (path.endsWith('/password/change')) {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          return body['current_password'] == 'right'
+              ? _json({'success': true})
+              : _json({
+                  'success': false,
+                  'error': {'code': 'INVALID_CREDENTIALS', 'message': 'x'},
+                }, 401);
+        }
+        return _json({'success': true});
+      }, session);
+      await api.login(email: 'c@example.com', password: 'secret');
+    });
+
+    test('fetchProfile updates the saved user', () async {
+      final user = await api.fetchProfile();
+      expect(user?.fullName, 'New Name');
+      expect((await api.restoreSession())?.fullName, 'New Name');
+    });
+
+    test('changePassword succeeds with the right current password', () async {
+      await api.changePassword(
+        currentPassword: 'right',
+        newPassword: 'longenough1',
+      );
+      expect(calls, contains('POST /api/v1/auth/password/change'));
+    });
+
+    test('a wrong current password is reported as a 401', () async {
+      await expectLater(
+        api.changePassword(currentPassword: 'wrong', newPassword: 'longenough1'),
+        throwsA(
+          isA<ApiException>().having((e) => e.statusCode, 'status', 401),
+        ),
+      );
+    });
+
+    test('logoutAll calls the server and clears the session', () async {
+      await api.logoutAll();
+      expect(calls, contains('POST /api/v1/auth/logout-all'));
+      expect(await session.isSignedIn, isFalse);
+    });
+  });
 }

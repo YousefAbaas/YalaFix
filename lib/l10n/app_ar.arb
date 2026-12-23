@@ -348,5 +348,17 @@
   "resetCodeSent": "إذا كان هناك حساب بهذا البريد فقد أرسلنا إليه رمزاً",
   "zoomIn": "تكبير",
   "zoomOut": "تصغير",
-  "severityPrefix": "تقييم الخطورة:"
+  "severityPrefix": "تقييم الخطورة:",
+  "changePasswordTitle": "تغيير كلمة المرور",
+  "currentPassword": "كلمة المرور الحالية",
+  "newPasswordLabel": "كلمة المرور الجديدة",
+  "changePasswordAction": "تحديث كلمة المرور",
+  "passwordUpdated": "تم تحديث كلمة المرور",
+  "errCurrentPassword": "كلمة المرور الحالية غير صحيحة",
+  "errCurrentRequired": "أدخل كلمة المرور الحالية",
+  "errSessionExpired": "انتهت الجلسة. يرجى تسجيل الدخول من جديد",
+  "logoutAllTitle": "تسجيل الخروج من جميع الأجهزة",
+  "logoutAllBody": "سيتم تسجيل خروجك من كل الأجهزة بما فيها هذا الجهاز، وستحتاج إلى تسجيل الدخول من جديد",
+  "logoutAllConfirm": "تسجيل الخروج من الكل",
+  "dialogCancel": "إلغاء"
 }

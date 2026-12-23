@@ -589,6 +589,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get changePasswordTitle => 'Change password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get changePasswordAction => 'Update password';
+
+  @override
+  String get passwordUpdated => 'Your password was updated.';
+
+  @override
+  String get errCurrentPassword => 'The current password is incorrect.';
+
+  @override
+  String get errCurrentRequired => 'Enter your current password.';
+
+  @override
+  String get errSessionExpired => 'Your session has expired. Please log in again.';
+
+  @override
+  String get logoutAllTitle => 'Log out of all devices';
+
+  @override
+  String get logoutAllBody => 'You will be signed out everywhere, including this device, and will need to log in again.';
+
+  @override
+  String get logoutAllConfirm => 'Log out everywhere';
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
   String get severityPrefix => 'Severity:';
 
   @override
