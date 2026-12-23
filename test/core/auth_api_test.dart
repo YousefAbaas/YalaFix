@@ -397,6 +397,9 @@ void main() {
         calls.add('${request.method} ${request.url.path}');
         final path = request.url.path;
         if (path.endsWith('/auth/login')) return _json(_loginBody());
+        if (path.endsWith('/auth/refresh')) {
+          return _json(_refreshBody('new-token', 'refresh-2'));
+        }
         if (path.endsWith('/auth/me')) {
           return _json({
             'success': true,
