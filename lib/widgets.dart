@@ -111,15 +111,21 @@ class SecondaryButton extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[icon!, const SizedBox(width: 10)],
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 16,
-                height: 26 / 16,
-                fontWeight: FontWeight.w700,
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16,
+                  height: 26 / 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
@@ -136,6 +142,14 @@ class AppField extends StatefulWidget {
   final String? error;
   final TextInputType? keyboardType;
   final Color fillColor;
+  final FocusNode? focusNode;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
+  final Iterable<String>? autofillHints;
+  final bool enableSuggestions;
+  final bool autocorrect;
+  final EdgeInsets scrollPadding;
+
   const AppField({
     super.key,
     required this.label,
@@ -145,6 +159,13 @@ class AppField extends StatefulWidget {
     this.error,
     this.keyboardType,
     this.fillColor = AppColors.field,
+    this.focusNode,
+    this.textInputAction,
+    this.onSubmitted,
+    this.autofillHints,
+    this.enableSuggestions = true,
+    this.autocorrect = true,
+    this.scrollPadding = const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
   });
 
   @override
@@ -180,8 +201,16 @@ class _AppFieldState extends State<AppField> {
           const SizedBox(height: 4),
           TextField(
             controller: widget.controller,
+            focusNode: widget.focusNode,
             obscureText: _hidden,
             keyboardType: widget.keyboardType,
+            textInputAction: widget.textInputAction,
+            onSubmitted: widget.onSubmitted,
+            autofillHints: widget.autofillHints,
+            enableSuggestions: widget.enableSuggestions,
+            autocorrect: widget.autocorrect,
+            scrollPadding: widget.scrollPadding,
+            onTapOutside: (_) => FocusScope.of(context).unfocus(),
             style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
               hintText: widget.hint,
@@ -284,6 +313,7 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    resizeToAvoidBottomInset: true,
     body: Stack(
       children: [
         if (showWatermark) const Positioned.fill(child: BrandWatermark()),
@@ -312,7 +342,9 @@ class AuthScaffold extends StatelessWidget {
                 if (compact)
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(bottom: 16),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.only(bottom: 24),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [

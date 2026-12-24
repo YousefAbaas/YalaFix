@@ -70,6 +70,85 @@ void main() {
     expect(find.text('Create account'), findsOneWidget);
   });
 
+  void usePhoneViewport(WidgetTester tester) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetViewInsets);
+  }
+
+  testWidgets('email field stays visible when the keyboard opens', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await _openLogin(tester, _api((_) async => _json({})));
+
+    final email = find.byType(TextField).at(0);
+    await tester.tap(email);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(email).focusNode!.hasFocus, isTrue);
+    expect(tester.getRect(email).bottom, lessThanOrEqualTo(544));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Next moves focus to password while the keyboard stays open', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await _openLogin(tester, _api((_) async => _json({})));
+
+    final email = find.byType(TextField).at(0);
+    final password = find.byType(TextField).at(1);
+    await tester.tap(email);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<TextField>(email).textInputAction,
+      TextInputAction.next,
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(password).focusNode!.hasFocus, isTrue);
+    expect(tester.widget<TextField>(password).textInputAction, TextInputAction.done);
+    expect(tester.getRect(password).bottom, lessThanOrEqualTo(544));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('drag dismisses the keyboard and keeps alternate actions reachable', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await _openLogin(tester, _api((_) async => _json({})));
+
+    final password = find.byType(TextField).at(1);
+    await tester.tap(password);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, -240),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(password).focusNode!.hasFocus, isFalse);
+    tester.view.viewInsets = const FakeViewPadding();
+    await tester.pumpAndSettle();
+
+    final google = find.text('Continue with Google');
+    await tester.ensureVisible(google);
+    await tester.tap(google);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Continue with Google - coming soon'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('valid customer login opens the app', (tester) async {
     final api = _api(
       (_) async => _json({
