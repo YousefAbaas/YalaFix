@@ -110,7 +110,7 @@ void main() {
       tester.widget<TextField>(email).textInputAction,
       TextInputAction.next,
     );
-    tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.testTextInput.receiveAction(TextInputAction.next);
     await tester.pumpAndSettle();
 
     expect(tester.widget<TextField>(password).focusNode!.hasFocus, isTrue);
