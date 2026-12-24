@@ -137,7 +137,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.widget<TextField>(password).focusNode!.hasFocus, isFalse);
-    tester.view.viewInsets = FakeViewPadding.zero;
+    tester.view.viewInsets = const FakeViewPadding();
     await tester.pumpAndSettle();
 
     final google = find.text('Continue with Google');
