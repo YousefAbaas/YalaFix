@@ -24,6 +24,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _pass = TextEditingController();
+  final _emailFocus = FocusNode(debugLabel: 'login-email');
+  final _passwordFocus = FocusNode(debugLabel: 'login-password');
   String? _emailErr, _passErr, _formErr;
   bool _loading = false;
   bool _needsVerify = false;
@@ -37,6 +39,9 @@ class _LoginScreenState extends State<LoginScreen> {
       _needsVerify = false;
     });
     if (_emailErr != null || _passErr != null) return;
+
+    // Dismiss the keyboard only after client-side validation succeeds.
+    FocusScope.of(context).unfocus();
 
     final auth = AuthScope.of(context);
     final navigator = Navigator.of(context);
@@ -80,6 +85,8 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     _email.dispose();
     _pass.dispose();
+    _emailFocus.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
@@ -92,27 +99,43 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Column(
         children: [
           // Keep the fields slightly inset while the actions share one edge.
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Column(
-              children: [
-                AppField(
-                  label: context.l10n.email,
-                  hint: 'me@mail.com',
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  fillColor: AppColors.blue100,
-                  error: _emailErr,
-                ),
-                AppField(
-                  label: context.l10n.password,
-                  hint: context.l10n.password,
-                  controller: _pass,
-                  obscure: true,
-                  fillColor: AppColors.blue100,
-                  error: _passErr,
-                ),
-              ],
+          AutofillGroup(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Column(
+                children: [
+                  AppField(
+                    key: const ValueKey('login-email-field'),
+                    label: context.l10n.email,
+                    hint: 'me@mail.com',
+                    controller: _email,
+                    focusNode: _emailFocus,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) =>
+                        FocusScope.of(context).requestFocus(_passwordFocus),
+                    autofillHints: const [AutofillHints.email],
+                    autocorrect: false,
+                    fillColor: AppColors.blue100,
+                    error: _emailErr,
+                  ),
+                  AppField(
+                    key: const ValueKey('login-password-field'),
+                    label: context.l10n.password,
+                    hint: context.l10n.password,
+                    controller: _pass,
+                    focusNode: _passwordFocus,
+                    obscure: true,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _submit(),
+                    autofillHints: const [AutofillHints.password],
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    fillColor: AppColors.blue100,
+                    error: _passErr,
+                  ),
+                ],
+              ),
             ),
           ),
           if (_formErr != null) ...[
@@ -128,7 +151,10 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
           const SizedBox(height: 16),
           TextButton(
-            onPressed: () => Navigator.of(context).push(appRoute(ForgotFlow())),
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              Navigator.of(context).push(appRoute(ForgotFlow()));
+            },
             child: Text(
               context.l10n.forgotPassword,
               style: const TextStyle(
@@ -159,16 +185,21 @@ class _LoginScreenState extends State<LoginScreen> {
             context.l10n.continueWithGoogle,
             icon: const GoogleGlyph(),
             // TODO: Google Sign-In (google_sign_in package + Firebase)
-            onPressed: () => showMsg(
-              context,
-              context.l10n.comingSoonTab(context.l10n.continueWithGoogle),
-            ),
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              showMsg(
+                context,
+                context.l10n.comingSoonTab(context.l10n.continueWithGoogle),
+              );
+            },
           ),
           const SizedBox(height: 8),
           SecondaryButton(
             context.l10n.createAccount,
-            onPressed: () =>
-                Navigator.of(context).pushReplacement(appRoute(SignupFlow())),
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              Navigator.of(context).pushReplacement(appRoute(SignupFlow()));
+            },
           ),
         ],
       ),
