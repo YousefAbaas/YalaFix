@@ -111,15 +111,21 @@ class SecondaryButton extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[icon!, const SizedBox(width: 10)],
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 16,
-                height: 26 / 16,
-                fontWeight: FontWeight.w700,
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16,
+                  height: 26 / 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
@@ -159,7 +165,7 @@ class AppField extends StatefulWidget {
     this.autofillHints,
     this.enableSuggestions = true,
     this.autocorrect = true,
-    this.scrollPadding = const EdgeInsets.fromLTRB(20, 24, 20, 32),
+    this.scrollPadding = const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
   });
 
   @override
