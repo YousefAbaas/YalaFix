@@ -270,18 +270,23 @@ class AuthScaffold extends StatelessWidget {
   final String title;
   final Widget body;
   final Widget bottom;
+  final bool compact;
+  final bool showWatermark;
+
   const AuthScaffold({
     super.key,
     required this.title,
     required this.body,
     required this.bottom,
+    this.compact = false,
+    this.showWatermark = true,
   });
 
   @override
   Widget build(BuildContext context) => Scaffold(
     body: Stack(
       children: [
-        const Positioned.fill(child: BrandWatermark()),
+        if (showWatermark) const Positioned.fill(child: BrandWatermark()),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -304,9 +309,25 @@ class AuthScaffold extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
-                Expanded(child: SingleChildScrollView(child: body)),
-                bottom,
-                const SizedBox(height: 16),
+                if (compact)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          body,
+                          const SizedBox(height: 24),
+                          bottom,
+                        ],
+                      ),
+                    ),
+                  )
+                else ...[
+                  Expanded(child: SingleChildScrollView(child: body)),
+                  bottom,
+                  const SizedBox(height: 16),
+                ],
               ],
             ),
           ),

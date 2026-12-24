@@ -87,9 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return AuthScaffold(
       title: context.l10n.login,
+      compact: true,
+      showWatermark: false,
       body: Column(
         children: [
-          // Figma: the fields sit 12pt further in than the buttons.
+          // Keep the fields slightly inset while the actions share one edge.
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(
@@ -120,18 +122,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _verifyNow,
                 child: Text(
                   context.l10n.verifyNow,
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
           ],
-          SizedBox(height: 20),
-          // Figma places the link above the login button.
+          const SizedBox(height: 16),
           TextButton(
             onPressed: () => Navigator.of(context).push(appRoute(ForgotFlow())),
             child: Text(
               context.l10n.forgotPassword,
-              style: TextStyle(
-                color: Color(0xC41E3C7E), // blue/700 @ 77%
+              style: const TextStyle(
+                color: Color(0xC41E3C7E),
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 height: 26 / 16,
@@ -140,6 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 4),
           PrimaryButton(
             context.l10n.login,
             onPressed: _submit,
@@ -149,16 +151,20 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       bottom: Column(
         children: [
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 4),
+            child: Divider(color: AppColors.slate200, height: 1),
+          ),
           SecondaryButton(
             context.l10n.continueWithGoogle,
-            icon: GoogleGlyph(),
+            icon: const GoogleGlyph(),
             // TODO: Google Sign-In (google_sign_in package + Firebase)
             onPressed: () => showMsg(
               context,
               context.l10n.comingSoonTab(context.l10n.continueWithGoogle),
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           SecondaryButton(
             context.l10n.createAccount,
             onPressed: () =>

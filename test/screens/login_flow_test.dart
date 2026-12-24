@@ -59,6 +59,17 @@ void main() {
     expect(find.text('My requests'), findsNothing);
   });
 
+  testWidgets('login actions are grouped and the watermark is hidden', (
+    tester,
+  ) async {
+    await _openLogin(tester, _api((_) async => _json({})));
+
+    expect(find.byType(BrandWatermark), findsNothing);
+    expect(find.byType(SecondaryButton), findsNWidgets(2));
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
+  });
+
   testWidgets('valid customer login opens the app', (tester) async {
     final api = _api(
       (_) async => _json({
