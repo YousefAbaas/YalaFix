@@ -206,29 +206,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   SizedBox(height: 14),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        l.noAccountYet,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.slate500,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.of(
-                          context,
-                        ).pushReplacement(appRoute(SignupFlow())),
-                        child: Text(
-                          l.createAccount,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ],
+                  FadeSlideIn(
+                    index: 5,
+                    child: SecondaryButton(
+                      l.createAccount,
+                      onPressed: () => Navigator.of(
+                        context,
+                      ).pushReplacement(appRoute(SignupFlow())),
+                    ),
                   ),
                 ],
               ),
