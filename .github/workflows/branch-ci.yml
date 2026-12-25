@@ -1,0 +1,24 @@
+name: Branch CI (temporary)
+on:
+  push:
+    branches: [claude/login]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - name: Analyze (errors and warnings as annotations)
+        run: |
+          flutter analyze --no-fatal-infos > /tmp/a.txt || true
+          grep -E "^\s*(error|warning) " /tmp/a.txt | sed 's/%/ /g' | head -20 | while read -r l; do echo "::error title=analyze::$l"; done
+          ! grep -qE "^\s*error " /tmp/a.txt
+      - name: Tests (plain output, errors as annotations)
+        run: |
+          flutter test --reporter expanded > /tmp/t.txt 2>&1 || true
+          grep -nE "Error:|error:|\[E\]|Failed to load|Expected:|Actual:|The following|Some tests failed" /tmp/t.txt | cut -c1-300 | head -30 | sed 's/%/ /g; s/^/::error::/'
+          tail -3 /tmp/t.txt | sed 's/^/::error::TAIL /'
+          grep -q "All tests passed" /tmp/t.txt
