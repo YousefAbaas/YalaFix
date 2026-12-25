@@ -571,6 +571,15 @@ abstract class AppLocalizations {
   /// Technicians
   String get orderTechNow;
 
+  /// Login screen
+  String get loginSubtitle;
+
+  /// Login screen
+  String get orDivider;
+
+  /// Login screen
+  String get noAccountYet;
+
   /// Account security
   String get changePasswordTitle;
 

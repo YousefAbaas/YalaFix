@@ -136,6 +136,7 @@ class AppField extends StatefulWidget {
   final String? error;
   final TextInputType? keyboardType;
   final Color fillColor;
+  final IconData? icon;
   const AppField({
     super.key,
     required this.label,
@@ -145,6 +146,7 @@ class AppField extends StatefulWidget {
     this.error,
     this.keyboardType,
     this.fillColor = AppColors.field,
+    this.icon,
   });
 
   @override
@@ -158,7 +160,7 @@ class _AppFieldState extends State<AppField> {
   Widget build(BuildContext context) {
     final error = widget.error;
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(12),
       borderSide: error == null
           ? BorderSide.none
           : const BorderSide(color: AppColors.error),
@@ -171,10 +173,10 @@ class _AppFieldState extends State<AppField> {
           Text(
             widget.label,
             style: const TextStyle(
-              color: AppColors.primary,
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-              height: 24 / 14,
+              color: AppColors.navy,
+              fontWeight: FontWeight.w600,
+              fontSize: 13.5,
+              height: 22 / 13.5,
             ),
           ),
           const SizedBox(height: 4),
@@ -182,24 +184,33 @@ class _AppFieldState extends State<AppField> {
             controller: widget.controller,
             obscureText: _hidden,
             keyboardType: widget.keyboardType,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 15),
             decoration: InputDecoration(
+              prefixIcon: widget.icon == null
+                  ? null
+                  : Icon(widget.icon, size: 20, color: AppColors.slate500),
               hintText: widget.hint,
               hintStyle: const TextStyle(
-                color: AppColors.slate500,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
+                color: AppColors.slate400,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
               ),
               filled: true,
               fillColor: error == null ? widget.fillColor : AppColors.errorBg,
               isDense: true,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 10,
+                horizontal: 14,
+                vertical: 15,
               ),
               border: border,
               enabledBorder: border,
-              focusedBorder: border,
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(
+                  color: error == null ? AppColors.primary : AppColors.error,
+                  width: 1.4,
+                ),
+              ),
               suffixIcon: widget.obscure
                   ? IconButton(
                       visualDensity: VisualDensity.compact,

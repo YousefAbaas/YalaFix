@@ -580,6 +580,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get loginSubtitle => 'أهلاً بعودتك. سجّل الدخول لمتابعة طلبات الصيانة.';
+
+  @override
+  String get orDivider => 'أو';
+
+  @override
+  String get noAccountYet => 'جديد على YalaFix؟';
+
+  @override
   String get changePasswordTitle => 'تغيير كلمة المرور';
 
   @override

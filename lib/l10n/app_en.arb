@@ -1326,5 +1326,17 @@
   "dialogCancel": "Cancel",
   "@dialogCancel": {
     "description": "Account security."
+  },
+  "loginSubtitle": "Welcome back. Log in to follow your maintenance requests.",
+  "@loginSubtitle": {
+    "description": "Login screen."
+  },
+  "orDivider": "or",
+  "@orDivider": {
+    "description": "Login screen."
+  },
+  "noAccountYet": "New to YalaFix?",
+  "@noAccountYet": {
+    "description": "Login screen."
   }
 }

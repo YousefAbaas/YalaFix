@@ -589,6 +589,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get loginSubtitle => 'Welcome back. Log in to follow your maintenance requests.';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get noAccountYet => 'New to YalaFix?';
+
+  @override
   String get changePasswordTitle => 'Change password';
 
   @override
