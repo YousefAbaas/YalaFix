@@ -6,7 +6,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: {channel: stable, cache: true}
       - run: flutter pub get
@@ -20,5 +20,6 @@ jobs:
         run: |
           flutter test --reporter expanded > /tmp/t.txt 2>&1 || true
           grep -nE "Error:|error:|\[E\]|Failed to load|Expected:|Actual:|The following|Some tests failed" /tmp/t.txt | cut -c1-300 | head -30 | sed 's/%/ /g; s/^/::error::/'
-          tail -3 /tmp/t.txt | sed 's/^/::error::TAIL /'
+          echo '::notice::Test summary (last three lines)'
+          tail -3 /tmp/t.txt
           grep -q "All tests passed" /tmp/t.txt
