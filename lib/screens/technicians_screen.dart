@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../data/data.dart';
@@ -46,14 +46,14 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
           children: [
             AppTopBar(context.l10n.techniciansTitle),
             Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(16, 6, 16, 10),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 16, 10),
               child: TextField(
                 controller: _search,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
                   hintText: context.l10n.techSearchHint,
-                  hintStyle: TextStyle(color: AppColors.slate400, fontSize: 14),
-                  prefixIcon: Icon(
+                  hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 14),
+                  prefixIcon: const Icon(
                     Icons.search_rounded,
                     size: 20,
                     color: AppColors.slate500,
@@ -61,7 +61,7 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                   filled: true,
                   fillColor: AppColors.slate100,
                   isDense: true,
-                  contentPadding: EdgeInsets.symmetric(vertical: 11),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 11),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide.none,
@@ -72,7 +72,7 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(
+                    borderSide: const BorderSide(
                       color: AppColors.primary,
                       width: 1.2,
                     ),
@@ -84,9 +84,9 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
               height: 32,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: TechCategory.values.length + 1,
-                separatorBuilder: (_, __) => SizedBox(width: 4),
+                separatorBuilder: (_, __) => const SizedBox(width: 4),
                 itemBuilder: (_, i) {
                   final TechCategory? c = i == 0
                       ? null
@@ -95,16 +95,16 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                   return Pressable(
                     onTap: () => setState(() => _category = c),
                     child: AnimatedContainer(
-                      duration: Duration(milliseconds: 220),
+                      duration: const Duration(milliseconds: 220),
                       curve: Curves.easeOut,
                       alignment: Alignment.center,
                       padding: EdgeInsets.symmetric(horizontal: on ? 16 : 14),
                       decoration: BoxDecoration(
-                        color: on ? Color(0xFF1E3A8A) : AppColors.slate100,
+                        color: on ? const Color(0xFF1E3A8A) : AppColors.slate100,
                         borderRadius: BorderRadius.circular(9999),
                       ),
                       child: AnimatedDefaultTextStyle(
-                        duration: Duration(milliseconds: 220),
+                        duration: const Duration(milliseconds: 220),
                         style: TextStyle(
                           fontFamily: DefaultTextStyle.of(context)
                               .style
@@ -125,23 +125,23 @@ class _TechniciansScreenState extends State<TechniciansScreen> {
                 },
               ),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Expanded(
               child: AnimatedSwitcher(
                 duration: reduceMotion(context)
                     ? Duration.zero
-                    : Duration(milliseconds: 250),
+                    : const Duration(milliseconds: 250),
                 child: list.isEmpty
                     ? Center(
-                        key: ValueKey('empty'),
+                        key: const ValueKey('empty'),
                         child: Text(
                           context.l10n.noMatchingTechs,
-                          style: TextStyle(color: AppColors.hint, fontSize: 15),
+                          style: const TextStyle(color: AppColors.hint, fontSize: 15),
                         ),
                       )
                     : ListView.builder(
                         key: ValueKey('$_category|${_search.text.trim()}'),
-                        padding: EdgeInsetsDirectional.fromSTEB(19, 12, 19, 16),
+                        padding: const EdgeInsetsDirectional.fromSTEB(19, 12, 19, 16),
                         itemCount: list.length,
                         itemBuilder: (_, i) => FadeSlideIn(
                           index: i,
@@ -174,7 +174,7 @@ class _TechCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Pressable(
         onTap: () => _open(context),
         child: DecoratedBox(
@@ -184,15 +184,15 @@ class _TechCard extends StatelessWidget {
             border: Border.all(color: _cardBorder),
           ),
           child: Padding(
-            padding: EdgeInsets.all(17),
+            padding: const EdgeInsets.all(17),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Hero(tag: 'tech-${tech.id}', child: TechAvatar(size: 48)),
-                    SizedBox(width: 12),
+                    Hero(tag: 'tech-${tech.id}', child: const TechAvatar(size: 48)),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -203,7 +203,7 @@ class _TechCard extends StatelessWidget {
                                 child: Text(
                                   tech.name,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     height: 24 / 16,
                                     fontWeight: FontWeight.w700,
@@ -211,8 +211,8 @@ class _TechCard extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(width: 4),
-                              Icon(
+                              const SizedBox(width: 4),
+                              const Icon(
                                 Icons.verified_rounded,
                                 size: 16,
                                 color: AppColors.navy,
@@ -221,7 +221,7 @@ class _TechCard extends StatelessWidget {
                           ),
                           Text(
                             tech.specialty,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 12,
                               height: 18 / 12,
                               color: _subColor,
@@ -238,40 +238,40 @@ class _TechCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     color: _stripBg,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.star_rounded,
                           size: 16,
                           color: AppColors.navy,
                         ),
-                        SizedBox(width: 4),
+                        const SizedBox(width: 4),
                         Text(
                           l.ratingWithReviews(tech.rating, tech.reviews),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             height: 18 / 12,
                             color: _nameColor,
                           ),
                         ),
-                        Spacer(),
-                        Icon(
+                        const Spacer(),
+                        const Icon(
                           Icons.near_me_outlined,
                           size: 16,
                           color: _subColor,
                         ),
-                        SizedBox(width: 4),
+                        const SizedBox(width: 4),
                         Text(
                           l.distanceKm(tech.km),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             height: 18 / 12,
                             color: _subColor,
@@ -281,7 +281,7 @@ class _TechCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 Pressable(
                   onTap: () => _open(context),
                   child: Container(
@@ -293,7 +293,7 @@ class _TechCard extends StatelessWidget {
                     ),
                     child: Text(
                       l.viewDetails,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                         height: 20 / 14,
                         color: Colors.white,
@@ -318,19 +318,19 @@ class _AvailabilityBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = now ? Color(0xFF15803D) : AppColors.primary;
+    final fg = now ? const Color(0xFF15803D) : AppColors.primary;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: now ? Color(0xFFBBF7D0) : AppColors.blue100,
+        color: now ? const Color(0xFFBBF7D0) : AppColors.blue100,
         borderRadius: BorderRadius.circular(9999),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(label, style: TextStyle(fontSize: 12, height: 16 / 12, color: fg)),
-            SizedBox(width: 4),
+            const SizedBox(width: 4),
             Icon(
               now ? Icons.check_circle_outline : Icons.schedule_rounded,
               size: 14,

@@ -1,11 +1,10 @@
-// ignore_for_file: type=lint
-// GENERATED CODE - see app_localizations.dart.
-
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
-/// The translations for en.
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
@@ -17,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String greeting(String name) {
-    return 'Hello ${name}';
+    return 'Hello $name';
   }
 
   @override
@@ -40,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String comingSoonTab(String title) {
-    return '${title} - coming soon';
+    return '$title - coming soon';
   }
 
   @override
@@ -145,7 +144,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errPasswordCheck => 'Check your password';
 
   @override
-  String get errPasswordWeak => 'Use at least 10 characters, including letters and numbers';
+  String get errPasswordWeak =>
+      'Use at least 10 characters, including letters and numbers';
 
   @override
   String get errPasswordMismatch => 'The passwords do not match';
@@ -195,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errDistrictRequired => 'Enter the district or area';
 
   @override
-  String get errUseLocationFirst => 'Tap "Use my current location" first';
+  String get errUseLocationFirst => 'Tap \"Use my current location\" first';
 
   @override
   String get errLocationPermission => 'Please allow access to your location';
@@ -239,7 +239,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addressSavedNote =>
-      'This location will be saved as your "main address"; you can change it when you place a maintenance request';
+      'This location will be saved as your \"main address\"; you can change it when you place a maintenance request';
 
   @override
   String get confirmLocation => 'Confirm location';
@@ -305,7 +305,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String assistantWelcome(String name) {
-    return 'Hi ${name}, I\'m your smart assistant. Tell me what is happening, or send a photo or a voice note, and I\'ll identify the fault right away!';
+    return 'Hi $name, I\'m your smart assistant. Tell me what is happening, or send a photo or a voice note, and I\'ll identify the fault right away!';
   }
 
   @override
@@ -317,7 +317,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String severityLabel(String label) {
-    return 'Severity: ${label}';
+    return 'Severity: $label';
   }
 
   @override
@@ -512,7 +512,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reportSentSummary(String id, String eta) {
-    return 'Report ${id} • ${eta}';
+    return 'Report $id • $eta';
   }
 
   @override
@@ -531,7 +531,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sendReportTo(String name) {
-    return 'Send the report to ${name}';
+    return 'Send the report to $name';
   }
 
   @override
@@ -589,121 +589,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
-  String get changePasswordTitle => 'Change password';
-
-  @override
-  String get currentPassword => 'Current password';
-
-  @override
-  String get newPasswordLabel => 'New password';
-
-  @override
-  String get changePasswordAction => 'Update password';
-
-  @override
-  String get passwordUpdated => 'Your password was updated.';
-
-  @override
-  String get errCurrentPassword => 'The current password is incorrect.';
-
-  @override
-  String get errCurrentRequired => 'Enter your current password.';
-
-  @override
-  String get errSessionExpired => 'Your session has expired. Please log in again.';
-
-  @override
-  String get logoutAllTitle => 'Log out of all devices';
-
-  @override
-  String get logoutAllBody => 'You will be signed out everywhere, including this device, and will need to log in again.';
-
-  @override
-  String get logoutAllConfirm => 'Log out everywhere';
-
-  @override
-  String get dialogCancel => 'Cancel';
-
-  @override
-  String get severityPrefix => 'Severity:';
-
-  @override
-  String get zoomIn => 'Zoom in';
-
-  @override
-  String get zoomOut => 'Zoom out';
-
-  @override
-  String get errRateLimited => 'Too many attempts. Please wait a few minutes and try again.';
-
-  @override
-  String get errValidation => 'Please check the information you entered and try again.';
-
-  @override
-  String get errEmailTaken => 'An account with this email already exists. Try logging in instead.';
-
-  @override
-  String get errCodeInvalid => 'The code is incorrect or has expired. Request a new code.';
-
-  @override
-  String get verifyEmailTitle => 'Verify your email';
-
-  @override
-  String get verifyEmailBody => 'We sent a 6-digit verification code to:';
-
-  @override
-  String get verifyAction => 'Verify';
-
-  @override
-  String get verifyNow => 'Verify email';
-
-  @override
-  String get resendCode => 'Resend code';
-
-  @override
-  String get codeResent => 'A new code has been sent.';
-
-  @override
-  String get resetCodeSent => 'If an account exists for this email, we sent it a code.';
-
-  @override
-  String get loading => 'Loading';
-
-  @override
-  String get serviceInspectDiagnoseNote => 'Deducted from the cost when you approve the repair';
-
-  @override
-  String get serviceCleaningMaintenanceNote => 'Washing of the indoor and outdoor units';
-
-  @override
-  String get serviceRefrigerantRefillNote => 'Includes a pressure check and confirmation that there is no leak';
-
-  @override
   String get inspectionFee => 'Inspection fee';
 
   @override
   String price(int amount) {
-    return 'SAR ${amount}';
+    return 'SAR $amount';
   }
 
   @override
   String distanceKm(num km) {
-    return '${km} km';
+    return '$km km';
   }
 
   @override
   String distanceAndEta(num km, int minutes) {
-    return '${km} km  •  ${minutes} min';
+    return '$km km  •  $minutes min';
   }
 
   @override
   String etaWithinMinutes(int count) {
-    return intl.Intl.pluralLogic(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
+      other: 'Within $count minutes',
       one: 'Within 1 minute',
-      other: 'Within ${count} minutes',
     );
+    return '$_temp0';
   }
 
   @override
@@ -711,10 +622,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
+      other: '$count reviews',
       one: '1 review',
-      other: '${count} reviews',
     );
-    return '(${_temp0})';
+    return '($_temp0)';
   }
 
   @override
@@ -722,10 +633,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
+      other: '$count reviews',
       one: '1 review',
-      other: '${count} reviews',
     );
-    return '${rating} (${_temp0})';
+    return '$rating ($_temp0)';
   }
 
   @override
@@ -879,13 +790,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errLoginInvalid => 'Incorrect email or password';
 
   @override
-  String get errNetwork => 'Unable to reach YalaFix. Check your connection and try again';
+  String get errNetwork =>
+      'Unable to reach YalaFix. Check your connection and try again';
 
   @override
   String get errTimeout => 'The server is taking too long. Please try again';
 
   @override
-  String get errCustomerOnly => 'This app is for customer accounts only. Admin and technician accounts cannot sign in here.';
+  String get errCustomerOnly =>
+      'This app is for customer accounts only. Admin and technician accounts cannot sign in here.';
 
   @override
   String get errGeneric => 'Something went wrong. Please try again';
@@ -894,10 +807,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Log out';
 
   @override
-  String get errEmailNotVerified => 'Please verify your email address before logging in';
+  String get errEmailNotVerified =>
+      'Please verify your email address before logging in';
 
   @override
-  String get errAccountLocked => 'This account is suspended or blocked. Please contact support.';
+  String get errAccountLocked =>
+      'This account is suspended or blocked. Please contact support.';
 
   @override
   String get ordersTitle => 'Ongoing requests';
@@ -949,7 +864,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String orderTitle(String number, String device) {
-    return 'Order #${number} - ${device}';
+    return 'Order #$number - $device';
   }
 
   @override
@@ -1023,9 +938,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String civilDefenseDialFailed(String number) {
-    return 'Unable to place the call. Please dial ${number} yourself';
+    return 'Unable to place the call. Please dial $number yourself';
   }
 
   @override
   String get accountSignedInAs => 'Signed in as';
+
+  @override
+  String get serviceInspectDiagnoseNote =>
+      'Deducted from the cost when you approve the repair';
+
+  @override
+  String get serviceCleaningMaintenanceNote =>
+      'Washing of the indoor and outdoor units';
+
+  @override
+  String get serviceRefrigerantRefillNote =>
+      'Includes a pressure check and confirmation that there is no leak';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get errRateLimited =>
+      'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get errValidation =>
+      'Please check the information you entered and try again.';
+
+  @override
+  String get errEmailTaken =>
+      'An account with this email already exists. Try logging in instead.';
+
+  @override
+  String get errCodeInvalid =>
+      'The code is incorrect or has expired. Request a new code.';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String get verifyEmailBody => 'We sent a 6-digit verification code to:';
+
+  @override
+  String get verifyAction => 'Verify';
+
+  @override
+  String get verifyNow => 'Verify email';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get codeResent => 'A new code has been sent.';
+
+  @override
+  String get resetCodeSent =>
+      'If an account exists for this email, we sent it a code.';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get severityPrefix => 'Severity:';
+
+  @override
+  String get changePasswordTitle => 'Change password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get changePasswordAction => 'Update password';
+
+  @override
+  String get passwordUpdated => 'Your password was updated.';
+
+  @override
+  String get errCurrentPassword => 'The current password is incorrect.';
+
+  @override
+  String get errCurrentRequired => 'Enter your current password.';
+
+  @override
+  String get errSessionExpired =>
+      'Your session has expired. Please log in again.';
+
+  @override
+  String get logoutAllTitle => 'Log out of all devices';
+
+  @override
+  String get logoutAllBody =>
+      'You will be signed out everywhere, including this device, and will need to log in again.';
+
+  @override
+  String get logoutAllConfirm => 'Log out everywhere';
+
+  @override
+  String get dialogCancel => 'Cancel';
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../core/security/text_sanitizer.dart';
@@ -61,7 +61,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
           ? _scroll.jumpTo(end)
           : _scroll.animateTo(
               end,
-              duration: Duration(milliseconds: 280),
+              duration: const Duration(milliseconds: 280),
               curve: Curves.easeOutCubic,
             );
     });
@@ -83,14 +83,14 @@ class _TechChatScreenState extends State<TechChatScreen> {
         maxWidth: MediaQuery.sizeOf(context).width * 0.76,
       ),
       child: Container(
-        margin: EdgeInsets.only(bottom: 10),
-        padding: EdgeInsetsDirectional.fromSTEB(14, 10, 14, 6),
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 14, 6),
         decoration: BoxDecoration(
           color: m.mine ? AppColors.chatTeal : Colors.white,
           borderRadius: BorderRadius.circular(14),
           boxShadow: m.mine
               ? null
-              : [BoxShadow(color: Color(0x14000000), blurRadius: 6)],
+              : [const BoxShadow(color: Color(0x14000000), blurRadius: 6)],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +103,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
                 color: m.mine ? Colors.white : Colors.black87,
               ),
             ),
-            SizedBox(height: 4),
+            const SizedBox(height: 4),
             Text(
               m.time,
               style: TextStyle(
@@ -120,8 +120,8 @@ class _TechChatScreenState extends State<TechChatScreen> {
   Widget _reportCard() => Align(
     alignment: AlignmentDirectional.centerEnd,
     child: Container(
-      margin: EdgeInsets.only(bottom: 10),
-      padding: EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.chatTeal,
         borderRadius: BorderRadius.circular(14),
@@ -130,20 +130,20 @@ class _TechChatScreenState extends State<TechChatScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: EdgeInsets.all(8),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: Colors.white24,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(Icons.description_outlined, color: Colors.white),
+            child: const Icon(Icons.description_outlined, color: Colors.white),
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 context.l10n.reportFileTitle,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
                   fontSize: 13.5,
@@ -152,7 +152,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
               Text(
                 '${widget.reportId}.pdf • 1.4 MB',
                 textDirection: TextDirection.ltr,
-                style: TextStyle(color: Colors.white70, fontSize: 11.5),
+                style: const TextStyle(color: Colors.white70, fontSize: 11.5),
               ),
             ],
           ),
@@ -165,13 +165,13 @@ class _TechChatScreenState extends State<TechChatScreen> {
   Widget build(BuildContext context) {
     final t = widget.tech;
     return Scaffold(
-      backgroundColor: Color(0xFFF4F6FB),
+      backgroundColor: const Color(0xFFF4F6FB),
       body: SafeArea(
         child: Column(
           children: [
             Container(
-              padding: EdgeInsetsDirectional.fromSTEB(8, 8, 14, 8),
-              decoration: BoxDecoration(
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 14, 8),
+              decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(18),
@@ -181,13 +181,13 @@ class _TechChatScreenState extends State<TechChatScreen> {
               child: Row(
                 children: [
                   TechAvatar(size: 42, online: t.availableNow),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         t.name,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
                         ),
@@ -205,9 +205,9 @@ class _TechChatScreenState extends State<TechChatScreen> {
                       ),
                     ],
                   ),
-                  Spacer(),
+                  const Spacer(),
                   IconButton(
-                    icon: Icon(Icons.call_outlined, color: AppColors.navy),
+                    icon: const Icon(Icons.call_outlined, color: AppColors.navy),
                     onPressed: () =>
                         showMsg(context, context.l10n.comingSoonCallTech),
                   ),
@@ -224,7 +224,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: EdgeInsets.all(14),
+                padding: const EdgeInsets.all(14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -242,35 +242,35 @@ class _TechChatScreenState extends State<TechChatScreen> {
               ),
             ),
             Container(
-              padding: EdgeInsetsDirectional.fromSTEB(12, 8, 12, 10),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 10),
               color: Colors.white,
               child: Row(
                 children: [
                   Expanded(
                     child: Container(
                       height: 46,
-                      padding: EdgeInsetsDirectional.only(start: 14, end: 6),
+                      padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
                       decoration: BoxDecoration(
                         color: AppColors.field,
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.photo_camera_outlined,
                             size: 20,
                             color: AppColors.hint,
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: TextField(
                               controller: _input,
                               textInputAction: TextInputAction.send,
                               onSubmitted: (_) => _send(),
-                              style: TextStyle(fontSize: 13.5),
+                              style: const TextStyle(fontSize: 13.5),
                               decoration: InputDecoration(
                                 hintText: context.l10n.chatInputHint,
-                                hintStyle: TextStyle(
+                                hintStyle: const TextStyle(
                                   color: AppColors.hint,
                                   fontSize: 13,
                                 ),
@@ -283,15 +283,15 @@ class _TechChatScreenState extends State<TechChatScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   PressScale(
                     child: Material(
                       color: AppColors.navy,
-                      shape: CircleBorder(),
+                      shape: const CircleBorder(),
                       child: InkWell(
-                        customBorder: CircleBorder(),
+                        customBorder: const CircleBorder(),
                         onTap: _send,
-                        child: SizedBox(
+                        child: const SizedBox(
                           width: 46,
                           height: 46,
                           child: Icon(

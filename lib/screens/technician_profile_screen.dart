@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../data/data.dart';
@@ -22,7 +22,7 @@ class TechnicianProfileScreen extends StatelessWidget {
         title: context.l10n.orderConfirmedTitle,
         subtitle: context.l10n.orderConfirmedBody,
         body: Container(
-          padding: EdgeInsets.all(12),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: AppColors.field,
             borderRadius: BorderRadius.circular(10),
@@ -50,12 +50,12 @@ class TechnicianProfileScreen extends StatelessWidget {
   }
 
   static Widget _row(String k, String v) => Padding(
-    padding: EdgeInsets.symmetric(vertical: 4),
+    padding: const EdgeInsets.symmetric(vertical: 4),
     child: Row(
       children: [
-        Text(k, style: TextStyle(fontSize: 12.5, color: AppColors.hint)),
-        Spacer(),
-        Text(v, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
+        Text(k, style: const TextStyle(fontSize: 12.5, color: AppColors.hint)),
+        const Spacer(),
+        Text(v, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800)),
       ],
     ),
   );
@@ -69,12 +69,12 @@ class TechnicianProfileScreen extends StatelessWidget {
             if (icon != null) Icon(icon, size: 15, color: AppColors.orange),
             Text(
               top,
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
             ),
           ],
         ),
-        SizedBox(height: 2),
-        Text(bottom, style: TextStyle(fontSize: 11, color: AppColors.hint)),
+        const SizedBox(height: 2),
+        Text(bottom, style: const TextStyle(fontSize: 11, color: AppColors.hint)),
       ],
     ),
   );
@@ -83,18 +83,18 @@ class TechnicianProfileScreen extends StatelessWidget {
   static const _blue = Color(0xFF1E3C7E);
 
   Widget _heading(String t, {Widget? trailing}) => Padding(
-    padding: EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.only(bottom: 10),
     child: Row(
       children: [
         Text(
           t,
-          style: TextStyle(
+          style: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 16,
             color: Color(0xFF0F172A),
           ),
         ),
-        Spacer(),
+        const Spacer(),
         if (trailing != null) trailing,
       ],
     ),
@@ -106,29 +106,29 @@ class TechnicianProfileScreen extends StatelessWidget {
       InfoCard(
         child: Column(
           children: [
-            Hero(tag: 'tech-${tech.id}', child: TechAvatar(size: 76)),
-            SizedBox(height: 8),
+            Hero(tag: 'tech-${tech.id}', child: const TechAvatar(size: 76)),
+            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   tech.name,
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
                 ),
-                SizedBox(width: 4),
-                Icon(
+                const SizedBox(width: 4),
+                const Icon(
                   Icons.verified_rounded,
                   size: 18,
                   color: AppColors.primary,
                 ),
               ],
             ),
-            SizedBox(height: 2),
+            const SizedBox(height: 2),
             Text(
               tech.specialty,
-              style: TextStyle(fontSize: 14, color: _body),
+              style: const TextStyle(fontSize: 14, color: _body),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             if (tech.availableNow)
               Pill(
                 context.l10n.availableNow,
@@ -136,7 +136,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                 fg: AppColors.success,
                 bg: AppColors.okBg,
               ),
-            SizedBox(height: 14),
+            const SizedBox(height: 14),
             Row(
               children: [
                 _stat(
@@ -166,9 +166,9 @@ class TechnicianProfileScreen extends StatelessWidget {
           children: [
             Text(
               tech.bio,
-              style: TextStyle(fontSize: 14, height: 1.6, color: _body),
+              style: const TextStyle(fontSize: 14, height: 1.6, color: _body),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -192,13 +192,13 @@ class TechnicianProfileScreen extends StatelessWidget {
         children: [
           _heading(context.l10n.servicesAndPrices),
           InfoCard(
-            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
             child: Column(
               children: [
                 for (var i = 0; i < tech.services.length; i++) ...[
-                  if (i > 0) Divider(height: 1, color: AppColors.line),
+                  if (i > 0) const Divider(height: 1, color: AppColors.line),
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Row(
                       children: [
                         Expanded(
@@ -207,16 +207,16 @@ class TechnicianProfileScreen extends StatelessWidget {
                             children: [
                               Text(
                                 tech.services[i].title,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               if (tech.services[i].note != null) ...[
-                                SizedBox(height: 2),
+                                const SizedBox(height: 2),
                                 Text(
                                   tech.services[i].note!,
-                                  style: TextStyle(fontSize: 12, color: _body),
+                                  style: const TextStyle(fontSize: 12, color: _body),
                                 ),
                               ],
                             ],
@@ -224,7 +224,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                         ),
                         Text(
                           context.l10n.price(tech.services[i].priceSar),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
                             color: _blue,
@@ -249,7 +249,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                   showMsg(context, context.l10n.comingSoonAllReviews),
               child: Text(
                 context.l10n.viewAll,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: _blue,
@@ -259,7 +259,7 @@ class TechnicianProfileScreen extends StatelessWidget {
           ),
           for (final r in tech.reviewList)
             Padding(
-              padding: EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: 8),
               child: InfoCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,24 +268,24 @@ class TechnicianProfileScreen extends StatelessWidget {
                       children: [
                         Text(
                           r.author,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
                           ),
                         ),
-                        Spacer(),
-                        Icon(
+                        const Spacer(),
+                        const Icon(
                           Icons.star_rounded,
                           size: 15,
                           color: AppColors.orange,
                         ),
-                        Text(' ${r.rating}', style: TextStyle(fontSize: 12)),
+                        Text(' ${r.rating}', style: const TextStyle(fontSize: 12)),
                       ],
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
                       r.text,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
                         color: _body,
                         height: 1.5,
@@ -300,23 +300,23 @@ class TechnicianProfileScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: Color(0xFFF4F6FB),
+      backgroundColor: const Color(0xFFF4F6FB),
       body: SafeArea(
         child: Column(
           children: [
-            Align(
+            const Align(
               alignment: AlignmentDirectional.centerStart,
               child: AppTopBar('', showBack: true),
             ),
             Expanded(
               child: ListView(
-                padding: EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
                 children: [
                   for (var i = 0; i < sections.length; i++)
                     FadeSlideIn(
                       index: i,
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 16),
+                        padding: const EdgeInsets.only(bottom: 16),
                         child: sections[i],
                       ),
                     ),
@@ -324,8 +324,8 @@ class TechnicianProfileScreen extends StatelessWidget {
               ),
             ),
             Container(
-              padding: EdgeInsetsDirectional.fromSTEB(16, 10, 16, 12),
-              decoration: BoxDecoration(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 12),
+              decoration: const BoxDecoration(
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
@@ -345,11 +345,11 @@ class TechnicianProfileScreen extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n.inspectionFee,
-                          style: TextStyle(fontSize: 20, color: _body),
+                          style: const TextStyle(fontSize: 20, color: _body),
                         ),
                         Text(
                           context.l10n.price(75),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 24,
                             color: Color(0xFF0F172A),
@@ -358,7 +358,7 @@ class TechnicianProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   Expanded(
                     flex: 3,
                     child: PrimaryButton(

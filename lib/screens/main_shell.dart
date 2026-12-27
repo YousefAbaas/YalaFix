@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../animations.dart';
@@ -39,9 +39,9 @@ class _MainShellState extends State<MainShell> {
 
   Widget _tab() => switch (_i) {
     0 => HomeScreen(userName: widget.userName),
-    2 => MessagesScreen(showBack: false),
-    1 => OrdersScreen(),
-    _ => AccountScreen(),
+    2 => const MessagesScreen(showBack: false),
+    1 => const OrdersScreen(),
+    _ => const AccountScreen(),
   };
 
   @override
@@ -63,14 +63,14 @@ class _MainShellState extends State<MainShell> {
         child: AnimatedSwitcher(
           duration: reduceMotion(context)
               ? Duration.zero
-              : Duration(milliseconds: 260),
+              : const Duration(milliseconds: 260),
           switchInCurve: Curves.easeOutExpo,
           switchOutCurve: Curves.easeIn,
           transitionBuilder: (child, anim) => FadeTransition(
             opacity: anim,
             child: SlideTransition(
               position: Tween(
-                begin: Offset(0, 0.02),
+                begin: const Offset(0, 0.02),
                 end: Offset.zero,
               ).animate(anim),
               child: child,
@@ -82,10 +82,10 @@ class _MainShellState extends State<MainShell> {
       // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four fixed
       // 84x40 pills (77pt tall). The selected pill is solid and shows its icon.
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppColors.blue100,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
               color: Color(0x140F172A),
               blurRadius: 18,
@@ -104,7 +104,7 @@ class _MainShellState extends State<MainShell> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               for (var i = 0; i < _icons.length; i++) ...[
-                if (i > 0) SizedBox(width: 8),
+                if (i > 0) const SizedBox(width: 8),
                 Semantics(
                   button: true,
                   selected: _i == i,
@@ -115,7 +115,7 @@ class _MainShellState extends State<MainShell> {
                       setState(() => _i = i);
                     },
                     child: AnimatedContainer(
-                      duration: Duration(milliseconds: 260),
+                      duration: const Duration(milliseconds: 260),
                       curve: Curves.easeOutExpo,
                       width: 84,
                       height: 40,
@@ -136,7 +136,7 @@ class _MainShellState extends State<MainShell> {
                             : null,
                       ),
                       child: AnimatedSwitcher(
-                        duration: Duration(milliseconds: 200),
+                        duration: const Duration(milliseconds: 200),
                         transitionBuilder: (w, a) => FadeTransition(
                           opacity: a,
                           child: ScaleTransition(scale: a, child: w),
@@ -153,7 +153,7 @@ class _MainShellState extends State<MainShell> {
                                 key: ValueKey('t$i'),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 14,
                                   height: 24 / 14,
                                   fontWeight: FontWeight.w700,

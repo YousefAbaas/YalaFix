@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -45,11 +45,11 @@ class _LocationPickerState extends State<LocationPicker> {
     super.didUpdateWidget(old);
     final v = widget.value;
     if (v != null && v != old.value) {
-      _controller.move(v, math_max(_controller.camera.zoom, 16));
+      _controller.move(v, mathMax(_controller.camera.zoom, 16));
     }
   }
 
-  double math_max(double a, double b) => a > b ? a : b;
+  double mathMax(double a, double b) => a > b ? a : b;
 
   void _zoom(double delta) {
     final camera = _controller.camera;
@@ -79,7 +79,7 @@ class _LocationPickerState extends State<LocationPicker> {
                 initialZoom: pin == null ? 13 : 16,
                 minZoom: 3,
                 maxZoom: 19,
-                interactionOptions: InteractionOptions(
+                interactionOptions: const InteractionOptions(
                   flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
                 ),
                 onTap: (_, point) => widget.onChanged(point),
@@ -101,7 +101,7 @@ class _LocationPickerState extends State<LocationPicker> {
                         width: 48,
                         height: 56,
                         alignment: Alignment.topCenter,
-                        child: Icon(
+                        child: const Icon(
                           Icons.location_on,
                           size: 48,
                           color: _pinColor,
@@ -112,7 +112,7 @@ class _LocationPickerState extends State<LocationPicker> {
                       ),
                     ],
                   ),
-                RichAttributionWidget(
+                const RichAttributionWidget(
                   attributions: [
                     TextSourceAttribution('© OpenStreetMap contributors © CARTO'),
                   ],
@@ -129,14 +129,14 @@ class _LocationPickerState extends State<LocationPicker> {
                     label: l.zoomIn,
                     onTap: () => _zoom(1),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   _MapButton(
                     icon: Icons.remove,
                     label: l.zoomOut,
                     onTap: () => _zoom(-1),
                   ),
                   if (widget.onLocate != null) ...[
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     _MapButton(
                       icon: Icons.my_location,
                       label: l.useCurrentLocation,
@@ -170,15 +170,15 @@ class _MapButton extends StatelessWidget {
     child: Material(
       color: Colors.white,
       elevation: 2,
-      shape: CircleBorder(),
+      shape: const CircleBorder(),
       child: InkWell(
-        customBorder: CircleBorder(),
+        customBorder: const CircleBorder(),
         onTap: onTap,
         child: SizedBox(
           width: 40,
           height: 40,
           child: ExcludeSemantics(
-            child: Icon(icon, size: 22, color: Color(0xFF5F6368)),
+            child: Icon(icon, size: 22, color: const Color(0xFF5F6368)),
           ),
         ),
       ),

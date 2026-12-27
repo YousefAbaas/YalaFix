@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../core/auth/auth_api.dart';
@@ -50,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
       await auth.login(email: _email.text, password: _pass.text);
       if (!mounted) return;
       unawaited(
-        navigator.pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+        navigator.pushAndRemoveUntil(appRoute(const MainShell()), (_) => false),
       );
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -76,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
     if (verified == true && mounted) {
       unawaited(
-        navigator.pushAndRemoveUntil(appRoute(MainShell()), (_) => false),
+        navigator.pushAndRemoveUntil(appRoute(const MainShell()), (_) => false),
       );
     }
   }
@@ -153,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
           TextButton(
             onPressed: () {
               FocusScope.of(context).unfocus();
-              Navigator.of(context).push(appRoute(ForgotFlow()));
+              Navigator.of(context).push(appRoute(const ForgotFlow()));
             },
             child: Text(
               context.l10n.forgotPassword,
@@ -198,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
             context.l10n.createAccount,
             onPressed: () {
               FocusScope.of(context).unfocus();
-              Navigator.of(context).pushReplacement(appRoute(SignupFlow()));
+              Navigator.of(context).pushReplacement(appRoute(const SignupFlow()));
             },
           ),
         ],

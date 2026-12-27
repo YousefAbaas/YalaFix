@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../core/auth/auth_api.dart';
@@ -69,7 +69,7 @@ class _AccountScreenState extends State<AccountScreen> {
               o.status != OrderStatus.done && o.status != OrderStatus.cancelled,
         )
         .length;
-    final warranties = kDemoData ? 1 : 0;
+    const warranties = kDemoData ? 1 : 0;
     final headerHeight = MediaQuery.paddingOf(context).top + 204;
 
     return ColoredBox(
@@ -99,9 +99,9 @@ class _AccountScreenState extends State<AccountScreen> {
               ),
             ],
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
                 FadeSlideIn(
@@ -112,13 +112,13 @@ class _AccountScreenState extends State<AccountScreen> {
                         title: l.languageTitle,
                         subtitle: languageLabel(context, locale),
                         icon: Icons.language_rounded,
-                        trailing: _Chevron(),
+                        trailing: const _Chevron(),
                         onTap: () => showLanguageSheet(context),
                       ),
                       _Row(
                         title: l.appearanceTitle,
                         icon: Icons.palette_outlined,
-                        trailing: Row(
+                        trailing: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
@@ -136,7 +136,7 @@ class _AccountScreenState extends State<AccountScreen> {
                       _Row(
                         title: l.myCurrentLocation,
                         icon: Icons.location_on_outlined,
-                        trailing: _Chevron(),
+                        trailing: const _Chevron(),
                         onTap: () => showMsg(
                           context,
                           l.comingSoonTab(l.myCurrentLocation),
@@ -145,7 +145,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height: 14),
+                const SizedBox(height: 14),
                 FadeSlideIn(
                   index: 3,
                   child: _Group(
@@ -153,7 +153,7 @@ class _AccountScreenState extends State<AccountScreen> {
                       _Row(
                         title: l.supportAndHelp,
                         icon: Icons.help_outline_rounded,
-                        trailing: _Chevron(),
+                        trailing: const _Chevron(),
                         onTap: () =>
                             showMsg(context, l.comingSoonTab(l.supportAndHelp)),
                       ),
@@ -161,7 +161,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   ),
                 ),
                 if (_current != null) ...[
-                  SizedBox(height: 14),
+                  const SizedBox(height: 14),
                   FadeSlideIn(
                     index: 3,
                     child: _Group(
@@ -169,7 +169,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         _Row(
                           title: l.changePasswordTitle,
                           icon: Icons.lock_outline_rounded,
-                          trailing: _Chevron(),
+                          trailing: const _Chevron(),
                           onTap: () => Navigator.of(context).push(
                             appRoute<void>(
                               ChangePasswordScreen(email: _current!.email),
@@ -179,14 +179,14 @@ class _AccountScreenState extends State<AccountScreen> {
                         _Row(
                           title: l.logoutAllTitle,
                           icon: Icons.devices_rounded,
-                          trailing: _Chevron(),
+                          trailing: const _Chevron(),
                           onTap: () => _logoutAll(context),
                         ),
                       ],
                     ),
                   ),
                 ],
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
                 FadeSlideIn(
                   index: 4,
                   child: _LogoutButton(
@@ -194,7 +194,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     onTap: () => _signOut(context),
                   ),
                 ),
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -222,10 +222,10 @@ class _Header extends StatelessWidget {
         ? ''
         : String.fromCharCode(source.runes.first).toUpperCase();
     return ClipRRect(
-      borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       child: Container(
         height: height,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: AlignmentDirectional.topStart,
             end: AlignmentDirectional.bottomEnd,
@@ -245,23 +245,23 @@ class _Header extends StatelessWidget {
             SafeArea(
               bottom: false,
               child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
                       l.navAccount,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
-                    SizedBox(height: 18),
+                    const SizedBox(height: 18),
                     Row(
                       children: [
                         _Avatar(initial: initial),
-                        SizedBox(width: 16),
+                        const SizedBox(width: 16),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,7 +272,7 @@ class _Header extends StatelessWidget {
                                   name.trim(),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 18,
                                     height: 1.3,
                                     fontWeight: FontWeight.w800,
@@ -298,13 +298,13 @@ class _Header extends StatelessWidget {
                             ],
                           ),
                         ),
-                        SizedBox(width: 12),
+                        const SizedBox(width: 12),
                         Pressable(
                           onTap: () =>
                               showMsg(context, l.comingSoonTab(l.editProfile)),
                           child: Container(
                             height: 36,
-                            padding: EdgeInsets.symmetric(horizontal: 14),
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.16),
                               borderRadius: BorderRadius.circular(18),
@@ -315,15 +315,15 @@ class _Header extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
+                                const Icon(
                                   Icons.edit_outlined,
                                   size: 16,
                                   color: Colors.white,
                                 ),
-                                SizedBox(width: 6),
+                                const SizedBox(width: 6),
                                 Text(
                                   l.editProfile,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: Colors.white,
@@ -354,8 +354,8 @@ class _Avatar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: 76,
     height: 76,
-    padding: EdgeInsets.all(3),
-    decoration: BoxDecoration(
+    padding: const EdgeInsets.all(3),
+    decoration: const BoxDecoration(
       shape: BoxShape.circle,
       color: _amber500,
       boxShadow: [
@@ -368,12 +368,12 @@ class _Avatar extends StatelessWidget {
     ),
     child: Container(
       alignment: Alignment.center,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+      decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
       child: initial.isEmpty
-          ? Icon(Icons.person_rounded, size: 36, color: AppColors.primary)
+          ? const Icon(Icons.person_rounded, size: 36, color: AppColors.primary)
           : Text(
               initial,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.w800,
                 color: AppColors.primary,
@@ -397,7 +397,7 @@ class _Counters extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -406,23 +406,23 @@ class _Counters extends StatelessWidget {
               value: completed,
               label: l.counterCompleted,
               icon: Icons.check_circle_outline_rounded,
-              bg: Color(0xFFE7F7EE),
-              fg: Color(0xFF16A34A),
+              bg: const Color(0xFFE7F7EE),
+              fg: const Color(0xFF16A34A),
             ),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             _Stat(
               value: ongoing,
               label: l.counterOngoing,
               icon: Icons.schedule_rounded,
-              bg: Color(0xFFE8EEFB),
+              bg: const Color(0xFFE8EEFB),
               fg: AppColors.primary,
             ),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             _Stat(
               value: warranties,
               label: l.counterWarranties,
               icon: Icons.shield_outlined,
-              bg: Color(0xFFFFF4DC),
+              bg: const Color(0xFFFFF4DC),
               fg: _amber500,
             ),
           ],
@@ -449,7 +449,7 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Expanded(
     child: Container(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
@@ -465,22 +465,22 @@ class _Stat extends StatelessWidget {
             decoration: BoxDecoration(shape: BoxShape.circle, color: bg),
             child: Icon(icon, size: 18, color: fg),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           CountUp(
             value,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 24,
               height: 1.1,
               fontWeight: FontWeight.w800,
               color: AppColors.navy,
             ),
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Text(
             label,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 11.5,
               height: 1.25,
               color: AppColors.slate500,
@@ -509,7 +509,7 @@ class _Group extends StatelessWidget {
       children: [
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0)
-            Divider(
+            const Divider(
               height: 1,
               thickness: 1,
               indent: 68,
@@ -542,7 +542,7 @@ class _Row extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(
           children: [
             Container(
@@ -554,7 +554,7 @@ class _Row extends StatelessWidget {
               ),
               child: Icon(icon, size: 20, color: AppColors.primary),
             ),
-            SizedBox(width: 14),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -562,17 +562,17 @@ class _Row extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: AppColors.ink,
                     ),
                   ),
                   if (subtitle != null) ...[
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
                       subtitle!,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12.5,
                         color: AppColors.slate500,
                       ),
@@ -619,16 +619,16 @@ class _LogoutButton extends StatelessWidget {
         height: 52,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Color(0xFFF6CACA)),
+          border: Border.all(color: const Color(0xFFF6CACA)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.logout_rounded, size: 20, color: AppColors.danger),
-            SizedBox(width: 10),
+            const Icon(Icons.logout_rounded, size: 20, color: AppColors.danger),
+            const SizedBox(width: 10),
             Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: AppColors.danger,
@@ -668,7 +668,7 @@ Future<void> _logoutAll(BuildContext context) async {
           onPressed: () => Navigator.of(ctx).pop(true),
           child: Text(
             l.logoutAllConfirm,
-            style: TextStyle(color: AppColors.danger),
+            style: const TextStyle(color: AppColors.danger),
           ),
         ),
       ],

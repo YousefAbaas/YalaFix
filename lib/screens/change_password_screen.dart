@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/auth/auth_api.dart';
 import '../core/auth/auth_error_text.dart';
@@ -83,7 +83,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           AppField(
             label: l.currentPassword,
             hint: l.currentPassword,
@@ -106,7 +106,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             error: _confirmErr,
           ),
           if (_formErr != null) AuthAlert(_formErr!),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           PrimaryButton(
             l.changePasswordAction,
             loading: _busy,
@@ -114,7 +114,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           ),
         ],
       ),
-      bottom: SizedBox.shrink(),
+      bottom: const SizedBox.shrink(),
     );
   }
 }

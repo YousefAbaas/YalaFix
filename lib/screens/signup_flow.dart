@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../animations.dart';
@@ -225,7 +225,7 @@ class _SignupFlowState extends State<SignupFlow> {
           Expanded(
             child: Text(
               context.l10n.agreeTerms,
-              style: TextStyle(fontSize: 13),
+              style: const TextStyle(fontSize: 13),
             ),
           ),
         ],
@@ -239,9 +239,9 @@ class _SignupFlowState extends State<SignupFlow> {
     children: [
       Text(
         context.l10n.location,
-        style: TextStyle(fontWeight: FontWeight.w700),
+        style: const TextStyle(fontWeight: FontWeight.w700),
       ),
-      SizedBox(height: 10),
+      const SizedBox(height: 10),
       LocationPicker(
         value: _lat == null ? null : LatLng(_lat!, _lng!),
         onChanged: (p) => setState(() {
@@ -252,37 +252,37 @@ class _SignupFlowState extends State<SignupFlow> {
       ),
       if (_lat != null)
         Padding(
-          padding: EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: 8),
           child: Text(
             '${_lat!.toStringAsFixed(4)} , ${_lng!.toStringAsFixed(4)}',
             textDirection: TextDirection.ltr,
-            style: TextStyle(color: AppColors.hint),
+            style: const TextStyle(color: AppColors.hint),
           ),
         ),
-      SizedBox(height: 10),
+      const SizedBox(height: 10),
       SizedBox(
         width: double.infinity,
         height: 42,
         child: OutlinedButton(
           onPressed: _useCurrentLocation,
           style: OutlinedButton.styleFrom(
-            backgroundColor: Color(0xFFEFF8F8),
+            backgroundColor: const Color(0xFFEFF8F8),
             foregroundColor: AppColors.navy,
-            side: BorderSide(color: AppColors.primary),
+            side: const BorderSide(color: AppColors.primary),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
           ),
           child: Text(
             context.l10n.useCurrentLocation,
-            style: TextStyle(fontWeight: FontWeight.w700),
+            style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
       ),
-      SizedBox(height: 10),
+      const SizedBox(height: 10),
       Text(
         context.l10n.locationPrivacyNote,
-        style: TextStyle(fontSize: 13, height: 1.5),
+        style: const TextStyle(fontSize: 13, height: 1.5),
       ),
     ],
   );
@@ -315,7 +315,7 @@ class _SignupFlowState extends State<SignupFlow> {
       ),
       Text(
         context.l10n.addressSavedNote,
-        style: TextStyle(fontSize: 13, height: 1.5),
+        style: const TextStyle(fontSize: 13, height: 1.5),
       ),
     ],
   );
@@ -334,19 +334,19 @@ class _SignupFlowState extends State<SignupFlow> {
         bottom: Column(
           children: [
             StepDots(_step),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             PrimaryButton(
               _step == 1 ? context.l10n.confirmLocation : context.l10n.next,
               loading: _busy,
               onPressed: _next,
             ),
             if (_step == 0) ...[
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               SecondaryButton(
                 context.l10n.haveAccount,
                 onPressed: () =>
                     Navigator.of(context)
-                        .pushReplacement(appRoute(LoginScreen())),
+                        .pushReplacement(appRoute(const LoginScreen())),
               ),
             ],
           ],

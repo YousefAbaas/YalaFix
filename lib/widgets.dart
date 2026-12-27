@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'animations.dart';
@@ -630,7 +630,7 @@ class AuthAlert extends StatelessWidget {
     tween: Tween(begin: 0, end: 1),
     duration: MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
-        : Duration(milliseconds: 320),
+        : const Duration(milliseconds: 320),
     curve: Curves.easeOutCubic,
     builder: (context, t, child) => Opacity(
       opacity: t,
@@ -648,22 +648,22 @@ class _AuthAlertBody extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
     child: Container(
-      margin: EdgeInsets.only(top: 12),
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Color(0xFFFEF2F2),
+        color: const Color(0xFFFEF2F2),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Color(0xFFFECACA)),
+        border: Border.all(color: const Color(0xFFFECACA)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline_rounded, size: 20, color: Color(0xFFB91C1C)),
-          SizedBox(width: 10),
+          const Icon(Icons.error_outline_rounded, size: 20, color: Color(0xFFB91C1C)),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               message,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 13.5,
                 height: 1.45,
                 color: Color(0xFF7F1D1D),

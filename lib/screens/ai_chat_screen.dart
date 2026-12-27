@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../core/security/text_sanitizer.dart';
@@ -77,7 +77,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     _input.clear();
     _toBottom();
     // TODO: replace with the real diagnosis API call.
-    _replyTimer = Timer(Duration(milliseconds: 1500), () {
+    _replyTimer = Timer(const Duration(milliseconds: 1500), () {
       if (!mounted) return;
       setState(() {
         _typing = false;
@@ -95,7 +95,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     } else {
       _scroll.animateTo(
         end,
-        duration: Duration(milliseconds: 320),
+        duration: const Duration(milliseconds: 320),
         curve: Curves.easeOutCubic,
       );
     }
@@ -120,9 +120,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
     _toBottom();
   }
 
-  void _openReport() => Navigator.of(context).push(appRoute(ReportScreen()));
+  void _openReport() => Navigator.of(context).push(appRoute(const ReportScreen()));
   void _openTechnicians() =>
-      Navigator.of(context).push(appRoute(TechniciansScreen()));
+      Navigator.of(context).push(appRoute(const TechniciansScreen()));
 
   @override
   void dispose() {
@@ -150,7 +150,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,
-                padding: EdgeInsetsDirectional.fromSTEB(14, 14, 14, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -167,7 +167,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                                 onTech: _openTechnicians,
                               ),
                       ),
-                    if (_typing) FadeSlideIn(child: _TypingBubble()),
+                    if (_typing) const FadeSlideIn(child: _TypingBubble()),
                   ],
                 ),
               ),
@@ -201,11 +201,11 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsetsDirectional.fromSTEB(17, 14, 19, 14),
+    padding: const EdgeInsetsDirectional.fromSTEB(17, 14, 19, 14),
     decoration: BoxDecoration(
       color: Colors.white,
-      border: Border.all(color: Color(0x750E7C86)),
-      borderRadius: BorderRadius.vertical(
+      border: Border.all(color: const Color(0x750E7C86)),
+      borderRadius: const BorderRadius.vertical(
         top: Radius.circular(5),
         bottom: Radius.circular(17),
       ),
@@ -225,17 +225,17 @@ class _Header extends StatelessWidget {
             'assets/images/assistant_bot.png',
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) =>
-                Icon(Icons.smart_toy_rounded, color: AppColors.primary, size: 26),
+                const Icon(Icons.smart_toy_rounded, color: AppColors.primary, size: 26),
           ),
         ),
-        SizedBox(width: 10),
+        const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 context.l10n.assistantTitle,
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   fontSize: 16,
                   height: 1.5,
@@ -247,15 +247,15 @@ class _Header extends StatelessWidget {
                   Container(
                     width: 9,
                     height: 9,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       color: AppColors.okGreen,
                     ),
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Text(
                     context.l10n.assistantReady,
-                    style: TextStyle(fontSize: 14, height: 1.5, color: Colors.black),
+                    style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black),
                   ),
                 ],
               ),
@@ -263,7 +263,7 @@ class _Header extends StatelessWidget {
           ),
         ),
         _box(Icons.menu_rounded, onMenu),
-        SizedBox(width: 13),
+        const SizedBox(width: 13),
         _box(
           Icons.chevron_left_rounded,
           () => Navigator.of(context).maybePop(),
@@ -292,16 +292,16 @@ class _Bubble extends StatelessWidget {
           maxWidth: math.min(280, MediaQuery.sizeOf(context).width * 0.72),
         ),
         child: Container(
-          margin: EdgeInsets.only(bottom: 14),
+          margin: const EdgeInsets.only(bottom: 14),
           // Figma: 16pt side padding, 12pt radii with a 4pt "tail" corner.
-          padding: EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
           decoration: BoxDecoration(
             color: user ? AppColors.chatBlue : AppColors.chatTeal,
             borderRadius: BorderRadiusDirectional.only(
               topStart: Radius.circular(user ? 12 : 4),
               topEnd: Radius.circular(user ? 4 : 12),
-              bottomStart: Radius.circular(12),
-              bottomEnd: Radius.circular(12),
+              bottomStart: const Radius.circular(12),
+              bottomEnd: const Radius.circular(12),
             ),
           ),
           child: Column(
@@ -311,11 +311,11 @@ class _Bubble extends StatelessWidget {
             children: [
               Text(
                 e.text,
-                style: TextStyle(color: Colors.white, fontSize: 14, height: 24 / 14),
+                style: const TextStyle(color: Colors.white, fontSize: 14, height: 24 / 14),
               ),
               Text(
                 _fmt(context, e.at),
-                style: TextStyle(color: Colors.white, fontSize: 14, height: 20 / 14),
+                style: const TextStyle(color: Colors.white, fontSize: 14, height: 20 / 14),
               ),
             ],
           ),
@@ -335,7 +335,7 @@ class _TypingBubbleState extends State<_TypingBubble>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: Duration(milliseconds: 1000),
+    duration: const Duration(milliseconds: 1000),
   );
 
   @override
@@ -358,8 +358,8 @@ class _TypingBubbleState extends State<_TypingBubble>
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: Container(
-      margin: EdgeInsets.only(bottom: 12),
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.chatTeal,
         borderRadius: BorderRadius.circular(14),
@@ -371,7 +371,7 @@ class _TypingBubbleState extends State<_TypingBubble>
           children: [
             for (var i = 0; i < 3; i++)
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 2.5),
+                margin: const EdgeInsets.symmetric(horizontal: 2.5),
                 width: 8,
                 height: 8,
                 transform: Matrix4.translationValues(
@@ -422,7 +422,7 @@ class _DiagnosisView extends StatelessWidget {
         : '$n';
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -430,20 +430,20 @@ class _DiagnosisView extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: _SeverityChip(prefix: l.severityPrefix, label: label, st: st),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           Container(
-            padding: EdgeInsets.all(17),
+            padding: const EdgeInsets.all(17),
             decoration: BoxDecoration(
               color: AppColors.chatTeal,
               // Figma: 16pt corners except a 2pt top-end corner.
-              borderRadius: BorderRadiusDirectional.only(
+              borderRadius: const BorderRadiusDirectional.only(
                 topStart: Radius.circular(16),
                 topEnd: Radius.circular(2),
                 bottomStart: Radius.circular(16),
                 bottomEnd: Radius.circular(16),
               ),
-              border: Border.all(color: Color(0xCCE2E8F0)),
-              boxShadow: [
+              border: Border.all(color: const Color(0xCCE2E8F0)),
+              boxShadow: const [
                 BoxShadow(
                   color: Color(0x0D000000),
                   blurRadius: 30,
@@ -474,11 +474,11 @@ class _DiagnosisView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         d.heading,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
@@ -488,15 +488,15 @@ class _DiagnosisView extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 11),
+                const SizedBox(height: 11),
                 Container(height: 1, color: AppColors.slate100),
-                SizedBox(height: 14),
+                const SizedBox(height: 14),
                 for (var i = 0; i < d.steps.length; i++)
                   FadeSlideIn(
                     index: i + 1,
                     dy: 8,
                     child: Padding(
-                      padding: EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 12),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -518,11 +518,11 @@ class _DiagnosisView extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               d.steps[i],
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
                                 height: 19.5 / 12,
@@ -535,15 +535,15 @@ class _DiagnosisView extends StatelessWidget {
                   ),
                 if (s == Severity.simple) ...[
                   Container(height: 1, color: AppColors.slate100),
-                  SizedBox(height: 11),
+                  const SizedBox(height: 11),
                   Row(
                     children: [
-                      Icon(Icons.info_rounded, size: 16, color: Color(0xFFF59E0B)),
-                      SizedBox(width: 8),
+                      const Icon(Icons.info_rounded, size: 16, color: Color(0xFFF59E0B)),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           d.note,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
                             height: 19.5 / 12,
@@ -554,7 +554,7 @@ class _DiagnosisView extends StatelessWidget {
                   ),
                 ] else
                   Container(
-                    padding: EdgeInsets.all(11),
+                    padding: const EdgeInsets.all(11),
                     decoration: BoxDecoration(
                       color: st.warnBg,
                       borderRadius: BorderRadius.circular(12),
@@ -564,14 +564,14 @@ class _DiagnosisView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: EdgeInsets.only(top: 2),
+                          padding: const EdgeInsets.only(top: 2),
                           child: Icon(
                             Icons.warning_rounded,
                             size: 16,
                             color: st.warnIcon,
                           ),
                         ),
-                        SizedBox(width: 8),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             d.note,
@@ -589,20 +589,20 @@ class _DiagnosisView extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           Center(
             child: Text(
               s == Severity.simple
                   ? l.assistantResultQuestion
                   : l.recommendedStep,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: AppColors.slate400,
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           _actions(context, s),
         ],
       ),
@@ -626,12 +626,12 @@ class _DiagnosisView extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
         ),
         style: FilledButton.styleFrom(
           foregroundColor: fg,
           backgroundColor: bg ?? Colors.white,
-          padding: EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: border == null ? BorderSide.none : BorderSide(color: border),
@@ -666,7 +666,7 @@ class _DiagnosisView extends StatelessWidget {
           Icons.call_rounded,
           onTech,
           fg: Colors.white,
-          bg: Color(0xFF4F46E5),
+          bg: const Color(0xFF4F46E5),
         ),
         _btn(
           context.l10n.actionPrepareFullReport,
@@ -706,7 +706,7 @@ class _DiagnosisView extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: two[0]),
-        SizedBox(width: 8),
+        const SizedBox(width: 8),
         Expanded(child: two[1]),
       ],
     );
@@ -726,34 +726,34 @@ class _InputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     // Figma: white at 90% with a hairline top border.
-    padding: EdgeInsetsDirectional.fromSTEB(14, 15, 14, 14),
-    decoration: BoxDecoration(
+    padding: const EdgeInsetsDirectional.fromSTEB(14, 15, 14, 14),
+    decoration: const BoxDecoration(
       color: Color(0xE6FFFFFF),
       border: Border(top: BorderSide(color: Color(0xE6E2E8F0))),
     ),
     child: Container(
-      padding: EdgeInsetsDirectional.fromSTEB(9, 7, 9, 7),
+      padding: const EdgeInsetsDirectional.fromSTEB(9, 7, 9, 7),
       decoration: BoxDecoration(
         color: AppColors.slate100,
         borderRadius: BorderRadius.circular(9999),
-        border: Border.all(color: Color(0xE6E2E8F0)),
+        border: Border.all(color: const Color(0xE6E2E8F0)),
       ),
       child: Row(
         children: [
-          Icon(Icons.photo_camera_outlined, size: 20, color: AppColors.slate500),
-          SizedBox(width: 12),
-          Icon(Icons.mic_none_rounded, size: 20, color: AppColors.slate500),
-          SizedBox(width: 6),
+          const Icon(Icons.photo_camera_outlined, size: 20, color: AppColors.slate500),
+          const SizedBox(width: 12),
+          const Icon(Icons.mic_none_rounded, size: 20, color: AppColors.slate500),
+          const SizedBox(width: 6),
           Expanded(
             child: TextField(
               controller: controller,
               enabled: enabled,
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => onSend(),
-              style: TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 14),
               decoration: InputDecoration(
                 hintText: context.l10n.assistantInputHint,
-                hintStyle: TextStyle(color: AppColors.slate400, fontSize: 12),
+                hintStyle: const TextStyle(color: AppColors.slate400, fontSize: 12),
                 border: InputBorder.none,
                 isDense: true,
               ),
@@ -762,11 +762,11 @@ class _InputBar extends StatelessWidget {
           PressScale(
             child: Material(
               color: AppColors.ink,
-              shape: CircleBorder(),
+              shape: const CircleBorder(),
               child: InkWell(
-                customBorder: CircleBorder(),
+                customBorder: const CircleBorder(),
                 onTap: enabled ? onSend : null,
-                child: SizedBox(
+                child: const SizedBox(
                   width: 36,
                   height: 36,
                   child: Icon(Icons.send_rounded, color: Colors.white, size: 16),
@@ -883,7 +883,7 @@ class _SeverityChip extends StatelessWidget {
       border: Border.all(color: st.chipBorder),
     ),
     child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -895,7 +895,7 @@ class _SeverityChip extends StatelessWidget {
               child: Icon(st.chipIcon, size: 14, color: Colors.white),
             ),
           ),
-          SizedBox(width: 8),
+          const SizedBox(width: 8),
           Text(
             prefix,
             style: TextStyle(
@@ -906,7 +906,7 @@ class _SeverityChip extends StatelessWidget {
               color: st.label,
             ),
           ),
-          SizedBox(width: 8),
+          const SizedBox(width: 8),
           Flexible(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -914,7 +914,7 @@ class _SeverityChip extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Text(
                   label,
                   style: TextStyle(
@@ -945,30 +945,30 @@ class _HistoryDrawer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(12, 8, 12, 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 4),
             child: Row(
               children: [
-                Icon(Icons.auto_awesome, color: AppColors.chatBlue),
-                SizedBox(width: 8),
+                const Icon(Icons.auto_awesome, color: AppColors.chatBlue),
+                const SizedBox(width: 8),
                 Text(
                   context.l10n.assistantTitle,
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
                 ),
-                Spacer(),
+                const Spacer(),
                 IconButton(
-                  icon: Icon(Icons.search_rounded),
+                  icon: const Icon(Icons.search_rounded),
                   onPressed: () =>
                       showMsg(context, context.l10n.comingSoonSearchChats),
                 ),
                 IconButton(
-                  icon: Icon(Icons.close_rounded),
+                  icon: const Icon(Icons.close_rounded),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),
           ),
           Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(16, 8, 16, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 12),
             child: PrimaryButton(
               context.l10n.newChat,
               icon: Icons.edit_outlined,
@@ -977,14 +977,14 @@ class _HistoryDrawer extends StatelessWidget {
           ),
           Expanded(
             child: ListView(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
                 for (final g in SampleData(context.l10n).history) ...[
                   Padding(
-                    padding: EdgeInsets.only(top: 10, bottom: 8),
+                    padding: const EdgeInsets.only(top: 10, bottom: 8),
                     child: Text(
                       g.title,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -995,8 +995,8 @@ class _HistoryDrawer extends StatelessWidget {
                       onTap: () =>
                           showMsg(context, context.l10n.comingSoonOpenChat),
                       child: Container(
-                        margin: EdgeInsets.only(bottom: 8),
-                        padding: EdgeInsets.symmetric(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 12,
                         ),
@@ -1006,21 +1006,21 @@ class _HistoryDrawer extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.chat_bubble_outline_rounded,
                               size: 16,
                               color: AppColors.navy,
                             ),
-                            SizedBox(width: 8),
+                            const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 item.title,
-                                style: TextStyle(fontSize: 13.5),
+                                style: const TextStyle(fontSize: 13.5),
                               ),
                             ),
                             Text(
                               item.time,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 11.5,
                                 color: AppColors.hint,
                               ),

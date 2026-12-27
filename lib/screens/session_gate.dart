@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/auth/auth_api.dart';
 import '../core/auth/auth_scope.dart';
@@ -34,7 +34,7 @@ class _SessionGateState extends State<SessionGate> {
             body: AppLoadingView(),
           );
         }
-        return snapshot.data == null ? OnboardingScreen() : MainShell();
+        return snapshot.data == null ? const OnboardingScreen() : const MainShell();
       },
     );
   }

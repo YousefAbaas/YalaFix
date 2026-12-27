@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../l10n/l10n.dart';
@@ -28,14 +28,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _index = 0;
 
   void _finish() =>
-      Navigator.of(context).pushReplacement(appRoute(WelcomeScreen()));
+      Navigator.of(context).pushReplacement(appRoute(const WelcomeScreen()));
 
   void _next() {
     if (_index == _images.length - 1) {
       _finish();
     } else {
       _controller.nextPage(
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
       );
     }
@@ -66,7 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPressed: _finish,
                 child: Text(
                   context.l10n.skip,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppColors.navy,
                     fontWeight: FontWeight.w600,
                   ),
@@ -81,35 +81,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 itemBuilder: (_, i) {
                   final p = pages[i];
                   return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Column(
                       children: [
                         Expanded(
                           child: Image.asset(
                             p.image,
                             fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => Icon(
+                            errorBuilder: (_, __, ___) => const Icon(
                               Icons.image_outlined,
                               size: 120,
                               color: AppColors.dotOff,
                             ),
                           ),
                         ),
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
                         Text(
                           p.title,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                             color: Colors.black87,
                           ),
                         ),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
                           p.body,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 15,
                             color: AppColors.hint,
                             height: 1.5,
@@ -121,17 +121,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
               ),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             StepDots(_index),
-            SizedBox(height: 32),
+            const SizedBox(height: 32),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: PrimaryButton(
                 last ? context.l10n.startNow : context.l10n.next,
                 onPressed: _next,
               ),
             ),
-            SizedBox(height: 56),
+            const SizedBox(height: 56),
           ],
         ),
       ),

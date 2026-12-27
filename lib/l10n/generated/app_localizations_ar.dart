@@ -1,11 +1,10 @@
-// ignore_for_file: type=lint
-// GENERATED CODE - see app_localizations.dart.
-
+// ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
-/// The translations for ar.
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
 class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
@@ -17,7 +16,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String greeting(String name) {
-    return 'أهلاً ${name}';
+    return 'أهلاً $name';
   }
 
   @override
@@ -40,7 +39,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String comingSoonTab(String title) {
-    return '${title} - قريباً';
+    return '$title - قريباً';
   }
 
   @override
@@ -150,7 +149,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String errTooManyAttempts(int seconds) {
-    return 'محاولات كثيرة. أعد المحاولة بعد ${seconds} ث';
+    return 'محاولات كثيرة. أعد المحاولة بعد $seconds ث';
   }
 
   @override
@@ -193,7 +192,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errDistrictRequired => 'أدخل الحي أو المنطقة';
 
   @override
-  String get errUseLocationFirst => 'اضغط "استخدم موقعي الحالي" أولاً';
+  String get errUseLocationFirst => 'اضغط \"استخدم موقعي الحالي\" أولاً';
 
   @override
   String get errLocationPermission => 'يرجى السماح بالوصول إلى الموقع';
@@ -237,7 +236,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addressSavedNote =>
-      'سيحفظ هذا الموقع ك "العنوان الرئيسي" و يمكنك تعديله عند تقديم طلب صيانة';
+      'سيحفظ هذا الموقع ك \"العنوان الرئيسي\" و يمكنك تعديله عند تقديم طلب صيانة';
 
   @override
   String get confirmLocation => 'تأكيد الموقع';
@@ -302,7 +301,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String assistantWelcome(String name) {
-    return 'أهلاً ${name} أنا مساعدك الذكي، صف لي ماذا يحدث لك أو أرسل لنا صورة أو سجل صوت وسأحدد العطل فوراً!';
+    return 'أهلاً $name أنا مساعدك الذكي، صف لي ماذا يحدث لك أو أرسل لنا صورة أو سجل صوت وسأحدد العطل فوراً!';
   }
 
   @override
@@ -314,7 +313,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String severityLabel(String label) {
-    return 'تقييم الخطورة: ${label}';
+    return 'تقييم الخطورة: $label';
   }
 
   @override
@@ -504,7 +503,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reportSentSummary(String id, String eta) {
-    return 'التقرير ${id} • ${eta}';
+    return 'التقرير $id • $eta';
   }
 
   @override
@@ -522,7 +521,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sendReportTo(String name) {
-    return 'إرسال التقرير إلى ${name}';
+    return 'إرسال التقرير إلى $name';
   }
 
   @override
@@ -580,125 +579,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
-  String get changePasswordTitle => 'تغيير كلمة المرور';
-
-  @override
-  String get currentPassword => 'كلمة المرور الحالية';
-
-  @override
-  String get newPasswordLabel => 'كلمة المرور الجديدة';
-
-  @override
-  String get changePasswordAction => 'تحديث كلمة المرور';
-
-  @override
-  String get passwordUpdated => 'تم تحديث كلمة المرور';
-
-  @override
-  String get errCurrentPassword => 'كلمة المرور الحالية غير صحيحة';
-
-  @override
-  String get errCurrentRequired => 'أدخل كلمة المرور الحالية';
-
-  @override
-  String get errSessionExpired => 'انتهت الجلسة. يرجى تسجيل الدخول من جديد';
-
-  @override
-  String get logoutAllTitle => 'تسجيل الخروج من جميع الأجهزة';
-
-  @override
-  String get logoutAllBody => 'سيتم تسجيل خروجك من كل الأجهزة بما فيها هذا الجهاز، وستحتاج إلى تسجيل الدخول من جديد';
-
-  @override
-  String get logoutAllConfirm => 'تسجيل الخروج من الكل';
-
-  @override
-  String get dialogCancel => 'إلغاء';
-
-  @override
-  String get severityPrefix => 'تقييم الخطورة:';
-
-  @override
-  String get zoomIn => 'تكبير';
-
-  @override
-  String get zoomOut => 'تصغير';
-
-  @override
-  String get errRateLimited => 'محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى';
-
-  @override
-  String get errValidation => 'يرجى التحقق من المعلومات المدخلة والمحاولة مرة أخرى';
-
-  @override
-  String get errEmailTaken => 'يوجد حساب بهذا البريد الإلكتروني مسبقاً. جرّب تسجيل الدخول';
-
-  @override
-  String get errCodeInvalid => 'الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزاً جديداً';
-
-  @override
-  String get verifyEmailTitle => 'تأكيد البريد الإلكتروني';
-
-  @override
-  String get verifyEmailBody => 'أرسلنا رمز تحقق من 6 أرقام إلى:';
-
-  @override
-  String get verifyAction => 'تأكيد';
-
-  @override
-  String get verifyNow => 'تأكيد البريد';
-
-  @override
-  String get resendCode => 'إعادة إرسال الرمز';
-
-  @override
-  String get codeResent => 'تم إرسال رمز جديد';
-
-  @override
-  String get resetCodeSent => 'إذا كان هناك حساب بهذا البريد فقد أرسلنا إليه رمزاً';
-
-  @override
-  String get loading => 'جارٍ التحميل';
-
-  @override
-  String get serviceInspectDiagnoseNote => 'تخصم من التكلفة عند الموافقة على الإصلاح';
-
-  @override
-  String get serviceCleaningMaintenanceNote => 'غسيل الوحدة الداخلية والخارجية';
-
-  @override
-  String get serviceRefrigerantRefillNote => 'شامل فحص الضغط والتأكد من عدم التسريب';
-
-  @override
   String get inspectionFee => 'رسوم المعاينة';
 
   @override
   String price(int amount) {
-    return '${amount} ر.س';
+    return '$amount ر.س';
   }
 
   @override
   String distanceKm(num km) {
-    return '${km} كم';
+    return '$km كم';
   }
 
   @override
   String distanceAndEta(num km, int minutes) {
-    return '${km} كم  •  ${minutes} د';
+    return '$km كم  •  $minutes د';
   }
 
   @override
   String etaWithinMinutes(int count) {
-    return intl.Intl.pluralLogic(
+    String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      zero: 'الآن',
-      one: 'خلال دقيقة واحدة',
+      other: 'خلال $count دقيقة',
+      many: 'خلال $count دقيقة',
+      few: 'خلال $count دقائق',
       two: 'خلال دقيقتين',
-      few: 'خلال ${count} دقائق',
-      many: 'خلال ${count} دقيقة',
-      other: 'خلال ${count} دقيقة',
+      one: 'خلال دقيقة واحدة',
+      zero: 'الآن',
     );
+    return '$_temp0';
   }
 
   @override
@@ -706,14 +616,14 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      zero: 'لا تقييمات',
-      one: 'تقييم واحد',
+      other: '$count تقييم',
+      many: '$count تقييماً',
+      few: '$count تقييمات',
       two: 'تقييمان',
-      few: '${count} تقييمات',
-      many: '${count} تقييماً',
-      other: '${count} تقييم',
+      one: 'تقييم واحد',
+      zero: 'لا تقييمات',
     );
-    return '(${_temp0})';
+    return '($_temp0)';
   }
 
   @override
@@ -721,14 +631,14 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      zero: 'لا تقييمات',
-      one: 'تقييم واحد',
+      other: '$count تقييم',
+      many: '$count تقييماً',
+      few: '$count تقييمات',
       two: 'تقييمان',
-      few: '${count} تقييمات',
-      many: '${count} تقييماً',
-      other: '${count} تقييم',
+      one: 'تقييم واحد',
+      zero: 'لا تقييمات',
     );
-    return '${rating} (${_temp0})';
+    return '$rating ($_temp0)';
   }
 
   @override
@@ -880,13 +790,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errLoginInvalid => 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
 
   @override
-  String get errNetwork => 'تعذّر الاتصال بـ YalaFix. تحقق من الاتصال وحاول مجدداً';
+  String get errNetwork =>
+      'تعذّر الاتصال بـ YalaFix. تحقق من الاتصال وحاول مجدداً';
 
   @override
   String get errTimeout => 'الخادم يستغرق وقتاً طويلاً. حاول مجدداً';
 
   @override
-  String get errCustomerOnly => 'هذا التطبيق مخصص لحسابات العملاء فقط. حسابات المشرفين والفنيين لا يمكنها تسجيل الدخول هنا';
+  String get errCustomerOnly =>
+      'هذا التطبيق مخصص لحسابات العملاء فقط. حسابات المشرفين والفنيين لا يمكنها تسجيل الدخول هنا';
 
   @override
   String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى';
@@ -895,10 +807,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout => 'تسجيل الخروج';
 
   @override
-  String get errEmailNotVerified => 'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول';
+  String get errEmailNotVerified =>
+      'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول';
 
   @override
-  String get errAccountLocked => 'هذا الحساب موقوف أو محظور. يرجى التواصل مع الدعم';
+  String get errAccountLocked =>
+      'هذا الحساب موقوف أو محظور. يرجى التواصل مع الدعم';
 
   @override
   String get ordersTitle => 'طلبات جارية';
@@ -950,7 +864,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String orderTitle(String number, String device) {
-    return 'طلب #${number} - ${device}';
+    return 'طلب #$number - $device';
   }
 
   @override
@@ -1024,9 +938,107 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String civilDefenseDialFailed(String number) {
-    return 'تعذّر إجراء الاتصال. يرجى الاتصال بالرقم ${number} يدوياً';
+    return 'تعذّر إجراء الاتصال. يرجى الاتصال بالرقم $number يدوياً';
   }
 
   @override
   String get accountSignedInAs => 'تم تسجيل الدخول بحساب';
+
+  @override
+  String get serviceInspectDiagnoseNote =>
+      'تخصم من التكلفة عند الموافقة على الإصلاح';
+
+  @override
+  String get serviceCleaningMaintenanceNote => 'غسيل الوحدة الداخلية والخارجية';
+
+  @override
+  String get serviceRefrigerantRefillNote =>
+      'شامل فحص الضغط والتأكد من عدم التسريب';
+
+  @override
+  String get loading => 'جارٍ التحميل';
+
+  @override
+  String get errRateLimited =>
+      'محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى';
+
+  @override
+  String get errValidation =>
+      'يرجى التحقق من المعلومات المدخلة والمحاولة مرة أخرى';
+
+  @override
+  String get errEmailTaken =>
+      'يوجد حساب بهذا البريد الإلكتروني مسبقاً. جرّب تسجيل الدخول';
+
+  @override
+  String get errCodeInvalid =>
+      'الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزاً جديداً';
+
+  @override
+  String get verifyEmailTitle => 'تأكيد البريد الإلكتروني';
+
+  @override
+  String get verifyEmailBody => 'أرسلنا رمز تحقق من 6 أرقام إلى:';
+
+  @override
+  String get verifyAction => 'تأكيد';
+
+  @override
+  String get verifyNow => 'تأكيد البريد';
+
+  @override
+  String get resendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get codeResent => 'تم إرسال رمز جديد';
+
+  @override
+  String get resetCodeSent =>
+      'إذا كان هناك حساب بهذا البريد فقد أرسلنا إليه رمزاً';
+
+  @override
+  String get zoomIn => 'تكبير';
+
+  @override
+  String get zoomOut => 'تصغير';
+
+  @override
+  String get severityPrefix => 'تقييم الخطورة:';
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get changePasswordAction => 'تحديث كلمة المرور';
+
+  @override
+  String get passwordUpdated => 'تم تحديث كلمة المرور';
+
+  @override
+  String get errCurrentPassword => 'كلمة المرور الحالية غير صحيحة';
+
+  @override
+  String get errCurrentRequired => 'أدخل كلمة المرور الحالية';
+
+  @override
+  String get errSessionExpired => 'انتهت الجلسة. يرجى تسجيل الدخول من جديد';
+
+  @override
+  String get logoutAllTitle => 'تسجيل الخروج من جميع الأجهزة';
+
+  @override
+  String get logoutAllBody =>
+      'سيتم تسجيل خروجك من كل الأجهزة بما فيها هذا الجهاز، وستحتاج إلى تسجيل الدخول من جديد';
+
+  @override
+  String get logoutAllConfirm => 'تسجيل الخروج من الكل';
+
+  @override
+  String get dialogCancel => 'إلغاء';
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../animations.dart';
 import '../l10n/l10n.dart';
@@ -44,12 +44,12 @@ class HomeScreen extends StatelessWidget {
 
     final blocks = <Widget>[
       _Header(name: name),
-      SizedBox(height: 10),
+      const SizedBox(height: 10),
       _DiagnosisBanner(
         onDiagnose: () =>
             Navigator.of(context).push(appRoute(AiChatScreen(userName: name))),
         onInstant: () =>
-            Navigator.of(context).push(appRoute(TechniciansScreen())),
+            Navigator.of(context).push(appRoute(const TechniciansScreen())),
       ),
       _SectionHeader(
         title: l.latestOngoingRequests,
@@ -60,13 +60,13 @@ class HomeScreen extends StatelessWidget {
       else
         for (final r in requests) ...[
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 25),
+            padding: const EdgeInsets.symmetric(horizontal: 25),
             child: Pressable(
               onTap: () => showMsg(context, l.comingSoonRequestDetails),
               child: _RequestCard(request: r),
             ),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
         ],
       if (requests.isNotEmpty) ...[
         _SectionHeader(
@@ -86,7 +86,7 @@ class HomeScreen extends StatelessWidget {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: EdgeInsets.only(top: 10, bottom: 24),
+        padding: const EdgeInsets.only(top: 10, bottom: 24),
         children: [
           for (var i = 0; i < blocks.length; i++)
             FadeSlideIn(index: i, child: blocks[i]),
@@ -104,18 +104,18 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 22),
+      padding: const EdgeInsets.symmetric(horizontal: 22),
       child: Row(
         children: [
-          _Avatar(size: 50),
-          SizedBox(width: 12),
+          const _Avatar(size: 50),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   l.greeting(name),
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     height: 32 / 20,
                     fontWeight: FontWeight.w700,
@@ -124,7 +124,7 @@ class _Header extends StatelessWidget {
                 ),
                 Text(
                   l.homeSubtitle,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 12,
                     height: 22 / 12,
                     color: _bodyGrey,
@@ -135,7 +135,7 @@ class _Header extends StatelessWidget {
           ),
           _BellButton(
             onTap: () =>
-                Navigator.of(context).push(appRoute(NotificationsScreen())),
+                Navigator.of(context).push(appRoute(const NotificationsScreen())),
           ),
         ],
       ),
@@ -153,7 +153,7 @@ class _Avatar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
-    decoration: BoxDecoration(
+    decoration: const BoxDecoration(
       shape: BoxShape.circle,
       color: AppColors.slate200,
     ),
@@ -183,9 +183,9 @@ class _BellButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           shape: BoxShape.circle,
-          border: Border.all(color: Color(0x7AC4C6D2)),
+          border: Border.all(color: const Color(0x7AC4C6D2)),
         ),
-        child: Stack(
+        child: const Stack(
           alignment: Alignment.center,
           children: [
             Icon(
@@ -220,12 +220,12 @@ class _DiagnosisBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 25),
+      padding: const EdgeInsets.symmetric(horizontal: 25),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
               color: AppColors.slate200,
               offset: Offset(5, 5),
@@ -234,7 +234,7 @@ class _DiagnosisBanner extends StatelessWidget {
           ],
         ),
         child: Padding(
-          padding: EdgeInsets.all(12),
+          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -243,10 +243,10 @@ class _DiagnosisBanner extends StatelessWidget {
                 children: [
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: Color(0xFFE6ECFF),
+                      color: const Color(0xFFE6ECFF),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: SizedBox(
+                    child: const SizedBox(
                       width: 44,
                       height: 44,
                       child: Icon(
@@ -256,14 +256,14 @@ class _DiagnosisBanner extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: 4),
+                  const SizedBox(width: 4),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           l.homeProblemTitle,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 16,
                             height: 20 / 16,
                             fontWeight: FontWeight.w700,
@@ -272,7 +272,7 @@ class _DiagnosisBanner extends StatelessWidget {
                         ),
                         Text(
                           l.homeProblemBody,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 14,
                             height: 24 / 14,
                             color: AppColors.ink,
@@ -283,14 +283,14 @@ class _DiagnosisBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               _BannerButton(
                 label: l.startNewDiagnosis,
                 icon: Icons.auto_awesome,
                 filled: true,
                 onTap: onDiagnose,
               ),
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               _BannerButton(
                 label: l.requestInstantTechnician,
                 icon: Icons.engineering_outlined,
@@ -358,13 +358,13 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsetsDirectional.fromSTEB(16, 32, 16, 16),
+    padding: const EdgeInsetsDirectional.fromSTEB(16, 32, 16, 16),
     child: Row(
       children: [
         Expanded(
           child: Text(
             title,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               height: 24 / 14,
               fontWeight: FontWeight.w700,
@@ -376,19 +376,19 @@ class _SectionHeader extends StatelessWidget {
           onTap: onMore,
           borderRadius: BorderRadius.circular(8),
           child: Padding(
-            padding: EdgeInsets.all(2),
+            padding: const EdgeInsets.all(2),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                const Icon(
                   Icons.arrow_circle_left_outlined,
                   size: 16,
                   color: AppColors.ink,
                 ),
-                SizedBox(width: 4),
+                const SizedBox(width: 4),
                 Text(
                   context.l10n.viewMore,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 14,
                     height: 24 / 14,
                     color: AppColors.ink,
@@ -412,8 +412,8 @@ class _RequestCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final done = request.done;
-    final bg = done ? Color(0xFFBBF7D0) : AppColors.slate200;
-    final fg = done ? Color(0xFF08444A) : AppColors.navy;
+    final bg = done ? const Color(0xFFBBF7D0) : AppColors.slate200;
+    final fg = done ? const Color(0xFF08444A) : AppColors.navy;
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: ColoredBox(
@@ -422,7 +422,7 @@ class _RequestCard extends StatelessWidget {
           children: [
             Container(height: 4, color: AppColors.primary),
             Padding(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -431,7 +431,7 @@ class _RequestCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           request.title,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 14,
                             height: 24 / 14,
                             fontWeight: FontWeight.w700,
@@ -439,14 +439,14 @@ class _RequestCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       DecoratedBox(
                         decoration: BoxDecoration(
                           color: bg,
                           borderRadius: BorderRadius.circular(32),
                         ),
                         child: Padding(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                             horizontal: 8,
                             vertical: 4,
                           ),
@@ -460,7 +460,7 @@ class _RequestCard extends StatelessWidget {
                                 size: 12,
                                 color: fg,
                               ),
-                              SizedBox(width: 4),
+                              const SizedBox(width: 4),
                               Text(
                                 done ? l.statusDone : l.statusInProgress,
                                 style: TextStyle(
@@ -475,28 +475,28 @@ class _RequestCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       Text(
                         request.date,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 14,
                           height: 24 / 14,
                           color: AppColors.slate400,
                         ),
                       ),
-                      Spacer(),
+                      const Spacer(),
                       Text(
                         l.viewDetails,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           height: 20 / 12,
                           color: AppColors.ink,
                         ),
                       ),
-                      SizedBox(width: 4),
-                      Icon(Icons.open_in_full, size: 17, color: AppColors.ink),
+                      const SizedBox(width: 4),
+                      const Icon(Icons.open_in_full, size: 17, color: AppColors.ink),
                     ],
                   ),
                 ],
@@ -525,13 +525,13 @@ class _WarrantyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Color(0xCCE2E8F0)),
-          boxShadow: [
+          border: Border.all(color: const Color(0xCCE2E8F0)),
+          boxShadow: const [
             BoxShadow(
               color: Color(0x0D000000),
               blurRadius: 2,
@@ -544,18 +544,18 @@ class _WarrantyCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(height: 4, color: Color(0xFF15803D)),
+              Container(height: 4, color: const Color(0xFF15803D)),
               Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(17, 13, 17, 14),
+                padding: const EdgeInsetsDirectional.fromSTEB(17, 13, 17, 14),
                 child: _WarrantyTitleRow(device: device),
               ),
               DecoratedBox(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Color(0x99F8FAFC),
                   border: Border(top: BorderSide(color: AppColors.slate100)),
                 ),
                 child: Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(16, 13, 16, 14),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 16, 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -563,13 +563,13 @@ class _WarrantyCard extends StatelessWidget {
                         children: [
                           Text.rich(
                             TextSpan(
-                              style: TextStyle(fontSize: 12, height: 16 / 12),
+                              style: const TextStyle(fontSize: 12, height: 16 / 12),
                               children: [
                                 TextSpan(
                                   text: l.warrantyValidUntil,
-                                  style: TextStyle(color: AppColors.slate600),
+                                  style: const TextStyle(color: AppColors.slate600),
                                 ),
-                                TextSpan(
+                                const TextSpan(
                                   text: '30/5/2026',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w700,
@@ -579,20 +579,20 @@ class _WarrantyCard extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Spacer(),
+                          const Spacer(),
                           DecoratedBox(
                             decoration: BoxDecoration(
-                              color: Color(0xB3D1FAE5),
+                              color: const Color(0xB3D1FAE5),
                               borderRadius: BorderRadius.circular(9999),
                             ),
                             child: Padding(
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
                                 vertical: 2,
                               ),
                               child: Text(
                                 l.sampleWarrantyRemaining,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 11,
                                   height: 16 / 11,
                                   fontWeight: FontWeight.w700,
@@ -603,9 +603,9 @@ class _WarrantyCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 8),
-                      _ProgressBar(fraction: 0.72),
-                      SizedBox(height: 16),
+                      const SizedBox(height: 8),
+                      const _ProgressBar(fraction: 0.72),
+                      const SizedBox(height: 16),
                       Row(
                         children: [
                           Expanded(
@@ -616,7 +616,7 @@ class _WarrantyCard extends StatelessWidget {
                               onTap: onDocument,
                             ),
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           _FooterButton(
                             label: l.requestMaintenance,
                             filled: false,
@@ -647,41 +647,41 @@ class _WarrantyTitleRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: _greenBadgeBg,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Color(0xFFD1FAE5)),
+          border: Border.all(color: const Color(0xFFD1FAE5)),
         ),
-        child: SizedBox(
+        child: const SizedBox(
           width: 48,
           height: 48,
           child: Icon(Icons.laptop_outlined, size: 24, color: _greenText),
         ),
       ),
-      SizedBox(width: 12),
+      const SizedBox(width: 12),
       Text(
         device,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 16,
           height: 22 / 16,
           fontWeight: FontWeight.w700,
           color: AppColors.ink,
         ),
       ),
-      SizedBox(width: 8),
+      const SizedBox(width: 8),
       DecoratedBox(
         decoration: BoxDecoration(
           color: _greenBadgeBg,
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: Color(0x99A7F3D0)),
+          border: Border.all(color: const Color(0x99A7F3D0)),
         ),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.check, size: 12, color: _greenText),
-              SizedBox(width: 4),
+              const Icon(Icons.check, size: 12, color: _greenText),
+              const SizedBox(width: 4),
               Text(
                 context.l10n.warrantyValid,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 10,
                   height: 15 / 10,
                   fontWeight: FontWeight.w700,
@@ -692,14 +692,14 @@ class _WarrantyTitleRow extends StatelessWidget {
           ),
         ),
       ),
-      Spacer(),
+      const Spacer(),
       DecoratedBox(
         decoration: BoxDecoration(
           color: _greenBadgeBg,
           shape: BoxShape.circle,
-          border: Border.all(color: Color(0xFFA7F3D0)),
+          border: Border.all(color: const Color(0xFFA7F3D0)),
         ),
-        child: SizedBox(
+        child: const SizedBox(
           width: 28,
           height: 28,
           child: Icon(Icons.verified_user, size: 16, color: _greenText),
@@ -726,14 +726,14 @@ class _ProgressBar extends StatelessWidget {
         tween: Tween<double>(begin: 0, end: fraction),
         duration: reduceMotion(context)
             ? Duration.zero
-            : Duration(milliseconds: 900),
+            : const Duration(milliseconds: 900),
         curve: Curves.easeInOutCubic,
         builder: (context, value, _) => FractionallySizedBox(
           alignment: AlignmentDirectional.centerStart,
           widthFactor: value,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: Color(0xFF10B981),
+              color: const Color(0xFF10B981),
               borderRadius: BorderRadius.circular(9999),
             ),
           ),
@@ -757,7 +757,7 @@ class _FooterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = filled ? Colors.white : Color(0xFF334155);
+    final fg = filled ? Colors.white : const Color(0xFF334155);
     return Pressable(
       onTap: onTap,
       child: Container(
@@ -766,7 +766,7 @@ class _FooterButton extends StatelessWidget {
           vertical: filled ? 8 : 9,
         ),
         decoration: BoxDecoration(
-          color: filled ? Color(0xFF1E40AF) : Colors.white,
+          color: filled ? const Color(0xFF1E40AF) : Colors.white,
           borderRadius: BorderRadius.circular(12),
           border: filled ? null : Border.all(color: AppColors.slate200),
         ),
@@ -776,7 +776,7 @@ class _FooterButton extends StatelessWidget {
           children: [
             if (icon != null) ...[
               Icon(icon, size: 14, color: fg),
-              SizedBox(width: 6),
+              const SizedBox(width: 6),
             ],
             Text(
               label,
@@ -800,7 +800,7 @@ class _EmptyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 25),
+    padding: const EdgeInsets.symmetric(horizontal: 25),
     child: DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,

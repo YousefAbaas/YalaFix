@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../animations.dart';
@@ -27,7 +27,7 @@ class PermissionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AuthScaffold(
       title: context.l10n.createAccount,
-      body: Text(context.l10n.permissionsIntro, style: TextStyle(fontSize: 14)),
+      body: Text(context.l10n.permissionsIntro, style: const TextStyle(fontSize: 14)),
       bottom: PrimaryButton(
         context.l10n.createMyAccount,
         onPressed: () => _finish(context),

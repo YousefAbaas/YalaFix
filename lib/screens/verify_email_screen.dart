@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/auth/auth_api.dart';
 import '../core/auth/auth_error_text.dart';
@@ -56,7 +56,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   void _startCooldown() {
     _timer?.cancel();
     _cooldown = _cooldownSeconds;
-    _timer = Timer.periodic(Duration(seconds: 1), (t) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
         t.cancel();
         return;
@@ -133,24 +133,24 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           Text(
             l.verifyEmailBody,
-            style: TextStyle(fontSize: 14, height: 1.6, color: AppColors.hint),
+            style: const TextStyle(fontSize: 14, height: 1.6, color: AppColors.hint),
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Text(
             widget.email,
             textDirection: TextDirection.ltr,
-            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
           ),
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           OtpField(
             controller: _code,
             error: _err,
             onChanged: (_) => setState(() => _err = null),
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           PrimaryButton(l.verifyAction, loading: _busy, onPressed: _verify),
         ],
       ),

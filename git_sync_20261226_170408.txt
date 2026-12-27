@@ -1,0 +1,50 @@
+﻿Repo: D:\YalaFix | Branch: master
+[OK] git fetch origin (exit=0)
+Target upstream: origin/master
+[OK] Local changes stashed as: auto_sync_20261226_170407
+[OK] Synced via ff-only (e4079fc -> dc895c5)
+--- Incoming Commits ---
+dc895c5 Merge pull request #19 from YousefAbaas/ui/keyboard-safe-login
+4745d9c test: await the simulated keyboard action
+90400ea fix: prevent secondary auth button overflow
+905f1a1 test: use zero view insets in keyboard regression
+4bc5d25 fix: keep login form stable with keyboard open
+0792321 Merge pull request #18 from YousefAbaas/ui/improve-login-screen
+bcbf357 ui: refine login screen layout and spacing
+695a00c test: give the signed-in account tests a working token refresh
+0ea58b7 Account security: change password, log out of all devices, profile refreshed from the server
+93787fc Account header shows the user's name; README and backend requirements match the real API state
+--- Changed Files (stat) ---
+ README.md                                    |  10 +-
+ docs/BACKEND_REQUIREMENTS.md                 |  28 +++--
+ lib/core/auth/auth_api.dart                  |  49 ++++++++-
+ lib/core/auth/auth_error_text.dart           |   3 +
+ lib/l10n/app_ar.arb                          |  14 ++-
+ lib/l10n/app_en.arb                          |  48 +++++++++
+ lib/l10n/generated/app_localizations.dart    |  36 +++++++
+ lib/l10n/generated/app_localizations_ar.dart |  36 +++++++
+ lib/l10n/generated/app_localizations_en.dart |  36 +++++++
+ lib/screens/account_screen.dart              | 152 +++++++++++++++++++++++----
+ lib/screens/change_password_screen.dart      | 120 +++++++++++++++++++++
+ lib/screens/login_screen.dart                | 109 ++++++++++++-------
+ lib/widgets.dart                             |  75 +++++++++++--
+ test/core/auth_api_test.dart                 |  80 ++++++++++++++
+ test/screens/login_flow_test.dart            |  90 ++++++++++++++++
+ 15 files changed, 798 insertions(+), 88 deletions(-)
+[WARN] Stash pop had conflicts; inspect with 'git stash list':
+	%YalaFix%android%app%build.gradle.kts%
+	android/build.gradle.kts.bak
+	android/gradle/wrapper/gradle-wrapper.properties.bak
+	build_err.txt
+	build_out.txt
+	diag_report.txt
+	diag_yalaFix.ps1
+	fail_tails.txt
+	flutter_upgrade_resumable.ps1
+	g_err.txt
+	g_out.txt
+	quick_rep.txt
+	sync_master.ps1
+
+The stash entry is kept in case you need it again.
+Elapsed: 5.94s

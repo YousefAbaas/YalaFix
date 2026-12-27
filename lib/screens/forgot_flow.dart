@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../animations.dart';
@@ -161,13 +161,13 @@ class _ForgotFlowState extends State<ForgotFlow> {
         ][_step],
         body: Column(
           children: [
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             StepSwitcher(step: _step, child: _stepBody()),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             PrimaryButton(context.l10n.next, loading: _busy, onPressed: _next),
           ],
         ),
-        bottom: SizedBox.shrink(),
+        bottom: const SizedBox.shrink(),
       ),
     );
   }
@@ -178,7 +178,7 @@ class OtpField extends StatefulWidget {
   final TextEditingController controller;
   final String? error;
   final ValueChanged<String> onChanged;
-  const OtpField({
+  const OtpField({super.key, 
     required this.controller,
     required this.onChanged,
     this.error,
@@ -223,7 +223,7 @@ class _OtpFieldState extends State<OtpField> {
                 children: [
                   for (var i = 0; i < 6; i++)
                     AnimatedContainer(
-                      duration: Duration(milliseconds: 180),
+                      duration: const Duration(milliseconds: 180),
                       width: 46,
                       height: 52,
                       alignment: Alignment.center,
@@ -243,13 +243,13 @@ class _OtpFieldState extends State<OtpField> {
                         ),
                       ),
                       child: AnimatedSwitcher(
-                        duration: Duration(milliseconds: 140),
+                        duration: const Duration(milliseconds: 140),
                         transitionBuilder: (w, a) =>
                             ScaleTransition(scale: a, child: w),
                         child: Text(
                           i < text.length ? text[i] : '',
                           key: ValueKey('$i${i < text.length ? text[i] : ''}'),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                           ),
@@ -266,7 +266,7 @@ class _OtpFieldState extends State<OtpField> {
                     focusNode: _focus,
                     autofocus: true,
                     keyboardType: TextInputType.number,
-                    autofillHints: [AutofillHints.oneTimeCode],
+                    autofillHints: const [AutofillHints.oneTimeCode],
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(6),
@@ -281,14 +281,14 @@ class _OtpFieldState extends State<OtpField> {
           ),
         ),
         AnimatedSize(
-          duration: Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 200),
           child: widget.error == null
-              ? SizedBox(width: double.infinity)
+              ? const SizedBox(width: double.infinity)
               : Padding(
-                  padding: EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     widget.error!,
-                    style: TextStyle(color: AppColors.error, fontSize: 12),
+                    style: const TextStyle(color: AppColors.error, fontSize: 12),
                   ),
                 ),
         ),
