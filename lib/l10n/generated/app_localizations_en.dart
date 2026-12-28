@@ -589,6 +589,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTechNow => 'Order the technician now';
 
   @override
+  String get errPasswordChangedAfterSignup => 'This account was already created with a different password. Use that password, or sign up with another e-mail.';
+
+  @override
   String get inspectionFee => 'Inspection fee';
 
   @override

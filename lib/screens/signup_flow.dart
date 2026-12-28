@@ -16,7 +16,10 @@ import 'permissions_screen.dart';
 import 'package:latlong2/latlong.dart';
 import '../location_picker.dart';
 
-/// 3 steps: 0 = account info, 1 = map location, 2 = address details.
+/// Sign-up stages: 0 = account info (creates the account and sends the
+/// e-mail code), then the code screen, 1 = map location, 2 = address details.
+/// From stage 1 on the account exists and the user is signed in, so going
+/// back to the account form is not offered.
 class SignupFlow extends StatefulWidget {
   const SignupFlow({super.key});
   @override
@@ -38,11 +41,11 @@ class _SignupFlowState extends State<SignupFlow> {
   String? _govErr, _cityErr, _areaErr;
   double? _lat, _lng;
   bool _busy = false;
-  String? _formErr, _registeredEmail;
+  String? _formErr, _registeredEmail, _registeredPassword;
 
   bool _validateAccount() {
     setState(() {
-      _nameErr = _name.text.trim().isEmpty
+      _nameErr = _name.text.trim().length < 2
           ? context.l10n.errNameRequired
           : null;
       _emailErr = isValidEmail(_email.text) ? null : context.l10n.errEmailCheck;
@@ -83,6 +86,13 @@ class _SignupFlowState extends State<SignupFlow> {
     final auth = AuthScope.of(context);
     final navigator = Navigator.of(context);
     final email = _email.text.trim();
+    final password = _pass.text;
+    if (_registeredEmail == email && _registeredPassword != password) {
+      // The account already exists with the first password; signing in after
+      // verification would fail with the new one.
+      setState(() => _passErr = l.errPasswordChangedAfterSignup);
+      return;
+    }
     setState(() {
       _busy = true;
       _formErr = null;
@@ -92,13 +102,14 @@ class _SignupFlowState extends State<SignupFlow> {
         await auth.registerCustomer(
           fullName: sanitizeChatText(_name.text, maxLength: 150),
           email: email,
-          password: _pass.text,
+          password: password,
         );
         _registeredEmail = email;
+        _registeredPassword = password;
       }
       if (!mounted) return;
       final verified = await navigator.push<bool>(
-        appRoute<bool>(VerifyEmailScreen(email: email, password: _pass.text)),
+        appRoute<bool>(VerifyEmailScreen(email: email, password: password)),
       );
       if (verified == true && mounted) setState(() => _step = 1);
     } on ApiException catch (e) {
@@ -326,7 +337,8 @@ class _SignupFlowState extends State<SignupFlow> {
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _step--);
+        // Stage 1 is the first one after the account exists: no way back.
+        if (!didPop && _step > 1) setState(() => _step--);
       },
       child: AuthScaffold(
         title: context.l10n.createAccount,

@@ -1326,5 +1326,9 @@
   "dialogCancel": "Cancel",
   "@dialogCancel": {
     "description": "Account security."
+  },
+  "errPasswordChangedAfterSignup": "This account was already created with a different password. Use that password, or sign up with another e-mail.",
+  "@errPasswordChangedAfterSignup": {
+    "description": "Sign-up."
   }
 }

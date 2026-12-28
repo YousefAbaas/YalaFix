@@ -579,6 +579,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderTechNow => 'اطلب الفني الآن';
 
   @override
+  String get errPasswordChangedAfterSignup => 'تم إنشاء هذا الحساب بكلمة مرور مختلفة. استخدم كلمة المرور نفسها أو سجّل ببريد آخر.';
+
+  @override
   String get inspectionFee => 'رسوم المعاينة';
 
   @override

@@ -1157,6 +1157,9 @@ abstract class AppLocalizations {
   /// **'Order the technician now'**
   String get orderTechNow;
 
+  /// Sign-up
+  String get errPasswordChangedAfterSignup;
+
   /// Technicians.
   ///
   /// In en, this message translates to:
