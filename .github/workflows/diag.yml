@@ -1,0 +1,35 @@
+name: Diagnose master failures (temporary)
+on:
+  push:
+    branches: [claude/diag]
+jobs:
+  tests-pinned:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          cache: true
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - name: Tests on the pinned version
+        run: |
+          flutter test --reporter expanded > /tmp/t.txt 2>&1 || true
+          grep -nE "\[E\]|Failed to load|Expected:|Actual:|Error:|The following|Some tests failed" /tmp/t.txt | cut -c1-260 | head -30 | sed 's/%/ /g; s/^/::error::/'
+          tail -3 /tmp/t.txt | sed 's/^/::error::TAIL /'
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - name: Build debug-signed release APK and show why it fails
+        run: |
+          keytool -genkeypair -keystore android/app/demo.jks -alias demo -keyalg RSA -keysize 2048 -validity 30 -storepass demo-pass-12345 -keypass demo-pass-12345 -dname "CN=YalaFix demo"
+          printf 'storeFile=demo.jks\nstorePassword=demo-pass-12345\nkeyAlias=demo\nkeyPassword=demo-pass-12345\n' > android/key.properties
+          flutter build apk --release --dart-define=DEMO_DATA=true --target-platform android-arm64 > /tmp/b.txt 2>&1 || true
+          grep -nE "FAILURE|What went wrong|Execution failed|Could not|error:|Error|Unsupported|429|not found|Exception" /tmp/b.txt | cut -c1-260 | head -20 | sed 's/%/ /g; s/^/::error::/'
+          tail -15 /tmp/b.txt | cut -c1-240 | sed 's/%/ /g; s/^/::error::TAIL /'
