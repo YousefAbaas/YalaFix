@@ -1,0 +1,5 @@
+{
+  "name": "YalaFix",
+  "description": "An AI-assisted home-maintenance app: diagnose a fault, get a technical report, and book a verified technician.",
+  "requestFramePermissions": ["geolocation", "camera"]
+}
