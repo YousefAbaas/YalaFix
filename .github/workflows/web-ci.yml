@@ -54,7 +54,7 @@ jobs:
 
       - name: Verify production bundle contains no development runtime
         run: |
-          if grep -rqE 'jsxDEV|react-dom-client\\.development|/app/applet' web-client/dist/assets; then
+          if grep -rqE 'jsxDEV|react-dom-client\.development|/app/applet' web-client/dist/assets; then
             echo "ERROR: Development runtime artifacts detected in production build."
             exit 1
           fi
