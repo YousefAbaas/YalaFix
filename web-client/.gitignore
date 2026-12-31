@@ -1,0 +1,12 @@
+# Web client dependencies and build output
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local environment files (keep the example template)
+.env
+.env.*
+!.env.example

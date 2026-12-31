@@ -2,28 +2,16 @@ name: Web CI
 
 on:
   pull_request:
+    branches:
+      - master
     paths:
-      - 'src/**'
-      - 'public/**'
-      - 'index.html'
-      - 'package.json'
-      - 'bun.lock'
-      - 'tsconfig.json'
-      - 'vite.config.ts'
-      - 'lighthouserc.json'
+      - 'web-client/**'
       - '.github/workflows/web-ci.yml'
   push:
     branches:
-      - main
+      - master
     paths:
-      - 'src/**'
-      - 'public/**'
-      - 'index.html'
-      - 'package.json'
-      - 'bun.lock'
-      - 'tsconfig.json'
-      - 'vite.config.ts'
-      - 'lighthouserc.json'
+      - 'web-client/**'
       - '.github/workflows/web-ci.yml'
 
 concurrency:
@@ -47,22 +35,26 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
+        working-directory: web-client
         run: bun install --frozen-lockfile
 
-      - name: Typecheck
+      - name: Lint and typecheck
+        working-directory: web-client
         run: bun run lint
 
-      - name: Run unit & SSR integration tests
+      - name: Run unit and SSR tests
+        working-directory: web-client
         run: bun test
 
       - name: Build production bundle
+        working-directory: web-client
         env:
           NODE_ENV: production
         run: bun run build
 
-      - name: Verify production bundle contains no dev runtime
+      - name: Verify production bundle contains no development runtime
         run: |
-          if grep -rqE 'jsxDEV|react-dom-client\.development|/app/applet' dist/assets/*.js; then
+          if grep -rqE 'jsxDEV|react-dom-client\\.development|/app/applet' web-client/dist/assets; then
             echo "ERROR: Development runtime artifacts detected in production build."
             exit 1
           fi
@@ -71,5 +63,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: yalafix-web-dist
-          path: dist/
+          path: web-client/dist/
           retention-days: 7
