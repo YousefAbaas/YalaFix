@@ -280,6 +280,7 @@ class AuthApi {
   Future<void> logoutAll() async {
     final response = await authorizedSend('POST', '/api/v1/auth/logout-all');
     if (response.statusCode != 200) throw _toException(response);
+    _sessionGeneration++;
     await _session.signOut();
   }
 
