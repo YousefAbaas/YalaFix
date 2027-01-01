@@ -85,8 +85,8 @@ class _MainShellState extends State<MainShell> {
           child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
         ),
       ),
-      // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four fixed
-      // 84x40 pills (77pt tall). The selected pill is solid and shows its icon.
+      // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four
+      // responsive-width pills (44-84x40). The selected pill shows its icon.
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           color: AppColors.blue100,
