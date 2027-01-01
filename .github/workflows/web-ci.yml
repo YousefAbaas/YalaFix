@@ -6,12 +6,20 @@ on:
       - master
     paths:
       - 'web-client/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'web-client/package.json'
+      - 'web-client/bun.lock'
       - '.github/workflows/web-ci.yml'
   push:
     branches:
       - master
     paths:
       - 'web-client/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'web-client/package.json'
+      - 'web-client/bun.lock'
       - '.github/workflows/web-ci.yml'
 
 concurrency:
