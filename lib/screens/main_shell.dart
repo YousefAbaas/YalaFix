@@ -37,6 +37,13 @@ class _MainShellState extends State<MainShell> {
     l.navAccount,
   ];
 
+  Widget _tab() => switch (_i) {
+    0 => HomeScreen(userName: widget.userName),
+    2 => const MessagesScreen(showBack: false),
+    1 => const OrdersScreen(),
+    _ => const AccountScreen(),
+  };
+
   @override
   Widget build(BuildContext context) {
     // System back returns to the first tab before leaving the app.
@@ -53,14 +60,23 @@ class _MainShellState extends State<MainShell> {
     final labels = _labels(context.l10n);
     return Scaffold(
       body: RepaintBoundary(
-        child: IndexedStack(
-          index: _i,
-          children: [
-            HomeScreen(userName: widget.userName),
-            const OrdersScreen(),
-            const MessagesScreen(showBack: false),
-            const AccountScreen(),
-          ],
+        child: AnimatedSwitcher(
+          duration: reduceMotion(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 260),
+          switchInCurve: Curves.easeOutExpo,
+          switchOutCurve: Curves.easeIn,
+          transitionBuilder: (child, anim) => FadeTransition(
+            opacity: anim,
+            child: SlideTransition(
+              position: Tween(
+                begin: const Offset(0, 0.02),
+                end: Offset.zero,
+              ).animate(anim),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
         ),
       ),
       // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four
