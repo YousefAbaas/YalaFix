@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -454,4 +455,103 @@ void main() {
       expect(await session.isSignedIn, isFalse);
     });
   });
+
+  group('auth lifecycle hardening', () {
+    test('API URL validation rejects unsupported schemes and preserves IPv6', () {
+      expect(
+        ApiConfig.resolveBaseUrl('https://api.yalafix.app///', isRelease: true),
+        'https://api.yalafix.app',
+      );
+      expect(
+        ApiConfig.resolveBaseUrl('http://localhost:8000/', isRelease: false),
+        'http://localhost:8000',
+      );
+      expect(
+        ApiConfig.resolveBaseUrl('http://[::1]:8000///', isRelease: false),
+        'http://[::1]:8000',
+      );
+      expect(
+        ApiConfig.resolveBaseUrl('http://[::1]:8000/api///', isRelease: false),
+        'http://[::1]:8000/api',
+      );
+      expect(
+        () => ApiConfig.resolveBaseUrl('http://api.yalafix.app', isRelease: false),
+        throwsA(isA<FormatException>()),
+      );
+      expect(
+        () => ApiConfig.resolveBaseUrl('http://localhost:8000', isRelease: true),
+        throwsA(isA<FormatException>()),
+      );
+
+      for (final unsupported in [
+        'ftp://localhost:8000',
+        'file:///tmp/yalafix-api',
+        'javascript:alert(1)',
+      ]) {
+        expect(
+          () => ApiConfig.resolveBaseUrl(unsupported, isRelease: false),
+          throwsA(isA<FormatException>()),
+          reason: 'Unsupported URL scheme must be rejected: $unsupported',
+        );
+      }
+    });
+
+    test('a stale 401 request is never retried with another account token', () async {
+      final session = SessionStore(MemorySecureStore());
+      await session.save(
+        access: 'account-a-access',
+        refresh: 'account-a-refresh',
+      );
+      final requestStarted = Completer<void>();
+      final releaseFirstResponse = Completer<void>();
+      var protectedCalls = 0;
+      var refreshCalls = 0;
+      final seenAuth = <String>[];
+
+      final api = _api((request) async {
+        final path = request.url.path;
+        if (path.endsWith('/auth/login')) {
+          return _json(_loginBody(access: 'account-b-access'));
+        }
+        if (path.endsWith('/auth/refresh')) {
+          refreshCalls++;
+          return _json(
+            _refreshBody('account-b-refreshed', 'account-b-refresh-2'),
+          );
+        }
+
+        protectedCalls++;
+        seenAuth.add(request.headers['Authorization'] ?? '');
+        if (protectedCalls == 1) {
+          requestStarted.complete();
+          await releaseFirstResponse.future;
+          return _json({'error': {'code': 'token_expired'}}, 401);
+        }
+        return _json({'ok': true});
+      }, session);
+
+      final pending = api.authorizedSend('GET', '/api/v1/private');
+      await requestStarted.future;
+
+      // A second account signs in while the first account's request is in flight.
+      await api.login(email: 'b@example.com', password: 'secret');
+      releaseFirstResponse.complete();
+
+      await expectLater(
+        pending,
+        throwsA(
+          isA<ApiException>().having(
+            (error) => error.code,
+            'code',
+            'not_authenticated',
+          ),
+        ),
+      );
+      expect(protectedCalls, 1);
+      expect(seenAuth, ['Bearer account-a-access']);
+      expect(refreshCalls, 0);
+      expect(await session.accessToken, 'account-b-access');
+    });
+  });
+
 }

@@ -16,7 +16,45 @@ class ApiConfig {
     defaultValue: 'https://yalafix.147-45-79-108.sslip.io',
   );
 
-  static Uri endpoint(String path) => Uri.parse('$baseUrl$path');
+  /// Validates and normalizes the backend base URL.
+  /// HTTPS is mandatory in release builds and for every non-loopback host.
+  static String resolveBaseUrl(
+    String raw, {
+    bool isRelease = const bool.fromEnvironment('dart.vm.product'),
+  }) {
+    final parsed = Uri.tryParse(raw.trim());
+    if (parsed == null) {
+      throw const FormatException('Invalid API base URL configuration.');
+    }
+
+    final scheme = parsed.scheme.toLowerCase();
+    final host = parsed.host.toLowerCase();
+    if (!parsed.hasScheme ||
+        !parsed.hasAuthority ||
+        !const {'http', 'https'}.contains(scheme) ||
+        host.isEmpty ||
+        parsed.userInfo.isNotEmpty ||
+        parsed.hasQuery ||
+        parsed.hasFragment) {
+      throw const FormatException('Invalid API base URL configuration.');
+    }
+
+    // Uri.host excludes IPv6 brackets, so ::1 is recognized as loopback.
+    final isLoopback =
+        host == 'localhost' || host == '127.0.0.1' || host == '::1';
+    if (scheme != 'https' && (isRelease || !isLoopback)) {
+      throw const FormatException('API base URL must use HTTPS.');
+    }
+
+    final normalizedPath = parsed.path.replaceAll(RegExp(r'/+$'), '');
+    return parsed.replace(scheme: scheme, path: normalizedPath).toString();
+  }
+
+  static Uri endpoint(String path) {
+    final base = resolveBaseUrl(baseUrl);
+    final normalizedPath = path.startsWith('/') ? path : '/$path';
+    return Uri.parse('$base$normalizedPath');
+  }
 }
 
 /// Failure with a stable [code]; the UI maps codes to localized text, so
@@ -80,6 +118,14 @@ class AuthApi {
   final SessionStore _session;
   final http.Client _client;
   Future<String>? _refreshing;
+  int? _refreshingGeneration;
+  int _sessionGeneration = 0;
+  void Function()? _onSessionCleared;
+
+  /// Called when a rejected refresh token forces local sign-out.
+  void setSessionClearedListener(void Function()? listener) {
+    _onSessionCleared = listener;
+  }
 
   Future<AuthUser> login({
     required String email,
@@ -122,6 +168,7 @@ class AuthApi {
         message: 'Customer accounts only.',
       );
     }
+    _sessionGeneration++;
     await _session.save(access: access, refresh: refresh);
     await _session.saveUser(jsonEncode(user.toJson()));
     return user;
@@ -153,9 +200,25 @@ class AuthApi {
     String path, {
     Map<String, dynamic>? body,
   }) async {
+    // Bind this request to the account that was active when it started. A
+    // late 401 must never be retried with a token from a newly signed-in user.
+    final generation = _sessionGeneration;
+
+    void ensureSessionIsCurrent() {
+      if (generation != _sessionGeneration) {
+        throw const ApiException(
+          statusCode: 401,
+          code: 'not_authenticated',
+          message: 'Session changed.',
+        );
+      }
+    }
+
     var token = await _session.accessToken;
+    ensureSessionIsCurrent();
     if (token == null || token.isEmpty) {
       final refresh = await _session.refreshToken;
+      ensureSessionIsCurrent();
       if (refresh == null || refresh.isEmpty) {
         throw const ApiException(
           statusCode: 401,
@@ -164,16 +227,24 @@ class AuthApi {
         );
       }
       token = await _refreshOnce();
+      ensureSessionIsCurrent();
     }
+
     final first = await _sendWithToken(method, path, token, body);
+    ensureSessionIsCurrent();
     if (first.statusCode != 401) return first;
 
-    // Another request may already have refreshed the token.
+    // Reuse a freshly rotated token only if the session generation is intact.
     final current = await _session.accessToken;
+    ensureSessionIsCurrent();
     final fresh = (current != null && current.isNotEmpty && current != token)
         ? current
         : await _refreshOnce();
-    return _sendWithToken(method, path, fresh, body);
+    ensureSessionIsCurrent();
+
+    final retried = await _sendWithToken(method, path, fresh, body);
+    ensureSessionIsCurrent();
+    return retried;
   }
 
   /// Releases the underlying HTTP client when no longer needed.
@@ -209,6 +280,7 @@ class AuthApi {
   Future<void> logoutAll() async {
     final response = await authorizedSend('POST', '/api/v1/auth/logout-all');
     if (response.statusCode != 200) throw _toException(response);
+    _sessionGeneration++;
     await _session.signOut();
   }
 
@@ -271,6 +343,7 @@ class AuthApi {
   /// clears the local session so sign-out never waits on the network.
   Future<void> logout() async {
     final refresh = await _session.refreshToken;
+    _sessionGeneration++;
     if (refresh != null && refresh.isNotEmpty) {
       try {
         await _guard(
@@ -290,15 +363,34 @@ class AuthApi {
   }
 
   Future<String> _refreshOnce() {
+    final generation = _sessionGeneration;
     final inFlight = _refreshing;
-    if (inFlight != null) return inFlight;
-    final future = _refreshAccessToken().whenComplete(() => _refreshing = null);
+    if (inFlight != null && _refreshingGeneration == generation) {
+      return inFlight;
+    }
+
+    late final Future<String> future;
+    future = _refreshAccessToken().whenComplete(() {
+      if (identical(_refreshing, future)) {
+        _refreshing = null;
+        _refreshingGeneration = null;
+      }
+    });
     _refreshing = future;
+    _refreshingGeneration = generation;
     return future;
   }
 
   Future<String> _refreshAccessToken() async {
+    final generation = _sessionGeneration;
     final refresh = await _session.refreshToken;
+    if (generation != _sessionGeneration) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'not_authenticated',
+        message: 'Session changed.',
+      );
+    }
     if (refresh == null || refresh.isEmpty) {
       throw const ApiException(
         statusCode: 401,
@@ -306,6 +398,7 @@ class AuthApi {
         message: 'No saved session.',
       );
     }
+
     final response = await _guard(
       () => _client.post(
         ApiConfig.endpoint('/api/v1/auth/refresh'),
@@ -315,13 +408,19 @@ class AuthApi {
     );
     if (response.statusCode != 200) {
       final error = _toException(response);
-      if (const {401, 403}.contains(response.statusCode)) {
+      if (const {401, 403}.contains(response.statusCode) &&
+          generation == _sessionGeneration) {
+        _sessionGeneration++;
         await _session.signOut();
+        _onSessionCleared?.call();
       }
       throw error;
     }
+
     final dataValue = _decode(response.body)['data'];
-    final data = dataValue is Map<String, dynamic> ? dataValue : const <String, dynamic>{};
+    final data = dataValue is Map<String, dynamic>
+        ? dataValue
+        : const <String, dynamic>{};
     final access = data['access_token']?.toString() ?? '';
     if (access.isEmpty) {
       throw const ApiException(
@@ -330,10 +429,19 @@ class AuthApi {
         message: 'Incomplete refresh response.',
       );
     }
-    // The server rotates refresh tokens: keep the new one or the next
-    // refresh would be rejected.
+    if (generation != _sessionGeneration) {
+      throw const ApiException(
+        statusCode: 401,
+        code: 'not_authenticated',
+        message: 'Session changed.',
+      );
+    }
+
     final rotated = data['refresh_token']?.toString() ?? '';
-    await _session.save(access: access, refresh: rotated.isEmpty ? refresh : rotated);
+    await _session.save(
+      access: access,
+      refresh: rotated.isEmpty ? refresh : rotated,
+    );
     return access;
   }
 

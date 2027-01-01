@@ -21,7 +21,7 @@ Future<void> main() async {
   );
 }
 
-class YalaFixApp extends StatelessWidget {
+class YalaFixApp extends StatefulWidget {
   const YalaFixApp({super.key, required this.localeController, this.auth});
 
   final LocaleController localeController;
@@ -34,18 +34,67 @@ class YalaFixApp extends StatelessWidget {
   );
 
   @override
+  State<YalaFixApp> createState() => _YalaFixAppState();
+}
+
+class _YalaFixAppState extends State<YalaFixApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+  AuthApi? _boundAuth;
+
+  AuthApi get _effectiveAuth => widget.auth ?? YalaFixApp._signedOut;
+
+  @override
+  void initState() {
+    super.initState();
+    _bindSessionClearedListener(_effectiveAuth);
+  }
+
+  @override
+  void didUpdateWidget(covariant YalaFixApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final previous = oldWidget.auth ?? YalaFixApp._signedOut;
+    final next = _effectiveAuth;
+    if (!identical(previous, next)) {
+      previous.setSessionClearedListener(null);
+      _bindSessionClearedListener(next);
+    }
+  }
+
+  void _bindSessionClearedListener(AuthApi api) {
+    _boundAuth = api;
+    api.setSessionClearedListener(_handleSessionCleared);
+  }
+
+  void _handleSessionCleared() {
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null) return;
+
+    navigator.pushAndRemoveUntil<void>(
+      MaterialPageRoute<void>(builder: (_) => const SessionGate()),
+      (_) => false,
+    );
+  }
+
+  @override
+  void dispose() {
+    _boundAuth?.setSessionClearedListener(null);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return AuthScope(
-      api: auth ?? _signedOut,
+      api: _effectiveAuth,
       child: LocaleScope(
-        controller: localeController,
+        controller: widget.localeController,
         child: ListenableBuilder(
-          listenable: localeController,
+          listenable: widget.localeController,
           builder: (context, _) => MaterialApp(
+            navigatorKey: _navigatorKey,
             onGenerateTitle: (c) => c.l10n.appTitle,
             debugShowCheckedModeBanner: false,
             // null = follow the device; direction (RTL/LTR) follows the locale.
-            locale: localeController.locale,
+            locale: widget.localeController.locale,
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             localeListResolutionCallback: resolveLocale,
