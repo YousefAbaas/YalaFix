@@ -58,6 +58,12 @@ class _MainShellState extends State<MainShell> {
 
   Widget _scaffold(BuildContext context) {
     final labels = _labels(context.l10n);
+    // Keep each tab tappable on narrow screens without expanding the
+    // hit target into a zero-width/offstage layout.
+    final tabWidth = math.max(
+      44.0,
+      math.min(84.0, (MediaQuery.sizeOf(context).width - 52) / _icons.length),
+    );
     return Scaffold(
       body: RepaintBoundary(
         child: AnimatedSwitcher(
@@ -79,9 +85,8 @@ class _MainShellState extends State<MainShell> {
           child: KeyedSubtree(key: ValueKey(_i), child: _tab()),
         ),
       ),
-      // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four
-      // responsive pills (up to 84x40, 77pt tall) so narrow screens never
-      // overflow. The selected pill is solid and shows its icon.
+      // Figma "bar": #DFE5F1 sheet with 16pt top corners holding four fixed
+      // 84x40 pills (77pt tall). The selected pill is solid and shows its icon.
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           color: AppColors.blue100,
@@ -106,70 +111,61 @@ class _MainShellState extends State<MainShell> {
             children: [
               for (var i = 0; i < _icons.length; i++) ...[
                 if (i > 0) const SizedBox(width: 8),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.center,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 84),
-                      child: Semantics(
-                        button: true,
-                        selected: _i == i,
-                        label: labels[i],
-                        child: Pressable(
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            setState(() => _i = i);
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 260),
-                            curve: Curves.easeOutExpo,
-                            width: double.infinity,
-                            height: 40,
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: _i == i
-                                  ? AppColors.primary
-                                  : AppColors.actionSubtle,
-                              borderRadius: BorderRadius.circular(999),
-                              boxShadow: _i == i
-                                  ? const [
-                                      BoxShadow(
-                                        color: Color(0x40254A9B),
-                                        blurRadius: 12,
-                                        offset: Offset(0, 4),
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 200),
-                              transitionBuilder: (w, a) => FadeTransition(
-                                opacity: a,
-                                child: ScaleTransition(scale: a, child: w),
-                              ),
-                              child: _i == i
-                                  ? Icon(
-                                      _icons[i],
-                                      key: ValueKey('i$i'),
-                                      color: Colors.white,
-                                      size: 20,
-                                    )
-                                  : Text(
-                                      labels[i],
-                                      key: ValueKey('t$i'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        height: 24 / 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.navy,
-                                      ),
-                                    ),
-                            ),
-                          ),
+                Semantics(
+                  button: true,
+                  selected: _i == i,
+                  label: labels[i],
+                  child: Pressable(
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      setState(() => _i = i);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 260),
+                      curve: Curves.easeOutExpo,
+                      width: tabWidth,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: _i == i
+                            ? AppColors.primary
+                            : AppColors.actionSubtle,
+                        borderRadius: BorderRadius.circular(999),
+                        boxShadow: _i == i
+                            ? const [
+                                BoxShadow(
+                                  color: Color(0x40254A9B),
+                                  blurRadius: 12,
+                                  offset: Offset(0, 4),
+                                ),
+                              ]
+                            : null,
+                      ),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 200),
+                        transitionBuilder: (w, a) => FadeTransition(
+                          opacity: a,
+                          child: ScaleTransition(scale: a, child: w),
                         ),
+                        child: _i == i
+                            ? Icon(
+                                _icons[i],
+                                key: ValueKey('i$i'),
+                                color: Colors.white,
+                                size: 20,
+                              )
+                            : Text(
+                                labels[i],
+                                key: ValueKey('t$i'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  height: 24 / 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.navy,
+                                ),
+                              ),
                       ),
                     ),
                   ),
