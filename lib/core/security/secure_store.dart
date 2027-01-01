@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Where secrets live. Tokens and credentials go ONLY through this
@@ -25,17 +26,46 @@ class PlatformSecureStore implements SecureStore {
   final FlutterSecureStorage _storage;
 
   @override
-  Future<String?> read(String key) => _storage.read(key: key);
+  Future<String?> read(String key) async {
+    try {
+      return await _storage.read(key: key);
+    } on PlatformException {
+      // Android Keystore keys can be invalidated after backup/restore or OS
+      // changes; remove the unreadable entry instead of crash-looping.
+      await _safeDelete(key);
+      return null;
+    }
+  }
 
   @override
-  Future<void> write(String key, String value) =>
-      _storage.write(key: key, value: value);
+  Future<void> write(String key, String value) async {
+    try {
+      await _storage.write(key: key, value: value);
+    } on PlatformException {
+      await _safeDelete(key);
+      await _storage.write(key: key, value: value);
+    }
+  }
 
   @override
-  Future<void> delete(String key) => _storage.delete(key: key);
+  Future<void> delete(String key) => _safeDelete(key);
 
   @override
-  Future<void> clear() => _storage.deleteAll();
+  Future<void> clear() async {
+    try {
+      await _storage.deleteAll();
+    } on PlatformException {
+      // Ignore if underlying keystore entry is already unreadable.
+    }
+  }
+
+  Future<void> _safeDelete(String key) async {
+    try {
+      await _storage.delete(key: key);
+    } on PlatformException {
+      // Ignore if underlying keystore entry is already unreadable.
+    }
+  }
 }
 
 /// In-memory implementation for tests.

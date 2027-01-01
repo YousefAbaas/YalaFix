@@ -15,8 +15,9 @@ The OpenAPI document now covers the authentication lifecycle (all under `/api/v1
 | `POST register/customer` | yes: password 10 to 128 characters, name 2 to 150 |
 | `POST email/verification/request` and `.../confirm` | yes: 6-digit code after sign-up and from the sign-in error |
 | `POST password/forgot` and `password/reset` | yes: forgot-password flow |
-| `GET me` | not yet: the app shows the name and e-mail returned by login |
-| change password, change e-mail, list or revoke sessions, logout-all | not yet |
+| `GET me` | yes: `AuthApi.fetchProfile()` refreshes the saved profile |
+| `POST password/change` and `POST logout-all` | yes: wired in `account_screen.dart` / `change_password_screen.dart` |
+| change e-mail, list or revoke individual sessions | not yet |
 
 Error codes the app understands: `VALIDATION_ERROR` (400), `INVALID_CREDENTIALS` and `TOKEN_INVALID` (401), `EMAIL_NOT_VERIFIED` and `FORBIDDEN` (403), `EMAIL_ALREADY_REGISTERED` (409), `ACCOUNT_SUSPENDED` (423), `RATE_LIMITED` (429). The app shows its own translated text, so the codes must stay stable.
 
@@ -29,10 +30,10 @@ Conventions to keep: JSON, `Authorization: Bearer <access>`, paths under `/api/v
 | 1 | Customer sign-up (done in the API and the app) | `POST /auth/register/` with name (max 60), email, password, governorate, city, area, latitude, longitude | `permissions_screen.dart` (TODO: send signup data) |
 | 2 | E-mail verification (done) | `POST /auth/verify-email/`, `POST /auth/resend-verification/` | login already returns `email_not_verified` |
 | 3 | Password reset (done) | `POST /auth/password-reset/request/` (email), `.../verify/` (6-digit code), `.../confirm/` (new password) | `forgot_flow.dart` |
-| 4 | Current user (API ready: `GET /auth/me`; not wired in the app) | `GET /me/` (id, email, name, role) | account tab shows the saved e-mail only |
+| 4 | Current user (wired: `GET /auth/me` via `AuthApi.fetchProfile()`) | `GET /me/` (id, email, name, role) | account tab shows saved name/e-mail and refreshes on mount |
 | 5 | Account deletion | `DELETE /me/` | App Store and Google Play expect an in-app way to delete an account when sign-up exists; check the current store rules |
 
-Rules the backend must enforce itself (the app only guards the UX): password at least 8 characters with letters and digits, not a common password, not the e-mail name; rate limit and lockout for login and for the 6-digit code.
+Rules the backend must enforce itself (the app only guards the UX): password at least 10 characters with letters and digits, not a common password, not the e-mail name; rate limit and lockout for login and for the 6-digit code.
 
 ## Needed for the main flow
 

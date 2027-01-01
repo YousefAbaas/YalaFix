@@ -73,8 +73,9 @@ class _ForgotFlowState extends State<ForgotFlow> {
               newPassword: _pass.text,
             );
             if (!mounted) return;
+            final messenger = ScaffoldMessenger.of(context);
             Navigator.of(context).pop();
-            showMsg(context, l.passwordChanged);
+            messenger.showSnackBar(SnackBar(content: Text(l.passwordChanged)));
           },
           (e) {
             if (e.code == 'token_invalid') {

@@ -1,0 +1,18 @@
+{
+  "name": "yalafix-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "web-client"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd web-client dev",
+    "build": "bun run --cwd web-client build",
+    "lint": "bun run --cwd web-client lint",
+    "typecheck": "bun run --cwd web-client typecheck",
+    "test": "bun run --cwd web-client test",
+    "e2e": "bun run --cwd web-client e2e",
+    "preview": "bun run --cwd web-client preview"
+  }
+}

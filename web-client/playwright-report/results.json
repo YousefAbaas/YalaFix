@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "consoleErrorsCount": 4,
+    "pageErrorsCount": 0
+  },
+  "perfSummary": {
+    "onboardingAr": {
+      "fcpMs": 144,
+      "lcpMs": 548,
+      "cls": 0,
+      "tbtMs": 0,
+      "loadedFonts": [
+        "Almarai:400",
+        "Almarai:700",
+        "Almarai:800"
+      ],
+      "webpCount": 1,
+      "brokenImages": 0,
+      "overflowX": false
+    },
+    "homeAr": {
+      "lcpMs": 452,
+      "cls": 0,
+      "tbtMs": 0,
+      "overflowX": false
+    },
+    "desktopEn": {
+      "lcpMs": 456,
+      "cls": 0,
+      "tbtMs": 0,
+      "overflowX": false
+    }
+  },
+  "results": [
+    {
+      "name": "Mobile AR RTL: Startup, Onboarding, Language Switch, Back/Forward",
+      "status": "PASS",
+      "ms": 2766,
+      "meta": {
+        "fcpMs": 144,
+        "lcpMs": 548,
+        "cls": 0,
+        "tbtMs": 0,
+        "loadedFonts": [
+          "Almarai:400",
+          "Almarai:700",
+          "Almarai:800"
+        ],
+        "webpCount": 1,
+        "brokenImages": 0,
+        "overflowX": false
+      }
+    },
+    {
+      "name": "Mobile AR RTL: Login validation/errors, VerifyEmail UI, ForgotFlow, Signup + Leaflet",
+      "status": "PASS",
+      "ms": 5163,
+      "meta": {
+        "leafletLoadedOnStep0": false,
+        "leafletLoadedOnStep1": true
+      }
+    },
+    {
+      "name": "Mobile AR RTL: MainShell, Orders, Messages, Notifications, Account, Dialogs, Techs, Report, AI Chat",
+      "status": "PASS",
+      "ms": 10495,
+      "meta": {
+        "lcpMs": 452,
+        "cls": 0,
+        "tbtMs": 0,
+        "overflowX": false
+      }
+    },
+    {
+      "name": "Mobile EN LTR: MainShell nav pill layout, Language Switch AR<->EN, zero clipping",
+      "status": "PASS",
+      "ms": 2626,
+      "meta": {
+        "btnClipCheck": {
+          "scrollWidth": 60,
+          "clientWidth": 60,
+          "text": ""
+        },
+        "navOverflow": false,
+        "dirAfter": "rtl"
+      }
+    },
+    {
+      "name": "Desktop 1280x800: Centered viewport, zero overflow, session expiry redirects to welcome",
+      "status": "PASS",
+      "ms": 1936,
+      "meta": {
+        "lcpMs": 456,
+        "cls": 0,
+        "tbtMs": 0,
+        "overflowX": false
+      }
+    }
+  ],
+  "consoleErrors": [
+    {
+      "case": "ar-auth",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "case": "ar-auth",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "case": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "case": "desktop",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "pageErrors": []
+}

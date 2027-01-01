@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../security/secure_store.dart';
+import '../security/validators.dart';
 
 /// Backend location. Override per build:
 /// `flutter run --dart-define=API_BASE_URL=https://api.example.com`
@@ -88,7 +89,7 @@ class AuthApi {
       () => _client.post(
         ApiConfig.endpoint('/api/v1/auth/login'),
         headers: _jsonHeaders,
-        body: jsonEncode({'email': email.trim(), 'password': password}),
+        body: jsonEncode({'email': normalizeEmail(email), 'password': password}),
       ),
     );
     if (response.statusCode != 200) throw _toException(response);
@@ -137,26 +138,32 @@ class AuthApi {
       final value = jsonDecode(raw);
       if (value is! Map<String, dynamic>) return null;
       final user = AuthUser.fromJson(value);
+      if (user.id.isEmpty || user.email.isEmpty) return null;
       return user.role.toUpperCase() == 'CUSTOMER' ? user : null;
     } catch (_) {
       return null;
     }
   }
 
-  /// Authenticated JSON request. On HTTP 401 the access token is refreshed
-  /// once (shared between concurrent callers) and the request is retried.
+  /// Authenticated JSON request. On HTTP 401 (or a missing access token while
+  /// a refresh token is still stored) the access token is refreshed once
+  /// (shared between concurrent callers) and the request is retried.
   Future<http.Response> authorizedSend(
     String method,
     String path, {
     Map<String, dynamic>? body,
   }) async {
-    final token = await _session.accessToken;
+    var token = await _session.accessToken;
     if (token == null || token.isEmpty) {
-      throw const ApiException(
-        statusCode: 401,
-        code: 'not_authenticated',
-        message: 'Sign in required.',
-      );
+      final refresh = await _session.refreshToken;
+      if (refresh == null || refresh.isEmpty) {
+        throw const ApiException(
+          statusCode: 401,
+          code: 'not_authenticated',
+          message: 'Sign in required.',
+        );
+      }
+      token = await _refreshOnce();
     }
     final first = await _sendWithToken(method, path, token, body);
     if (first.statusCode != 401) return first;
@@ -168,6 +175,9 @@ class AuthApi {
         : await _refreshOnce();
     return _sendWithToken(method, path, fresh, body);
   }
+
+  /// Releases the underlying HTTP client when no longer needed.
+  void close() => _client.close();
 
   /// Current profile from the server; also refreshes the saved copy.
   /// Returns null when the response carries no profile.
@@ -208,32 +218,36 @@ class AuthApi {
     required String email,
     required String password,
   }) => _post('/api/v1/auth/register/customer', {
-    'email': email.trim(),
+    'email': normalizeEmail(email),
     'password': password,
     'full_name': fullName.trim(),
   }, expect: 201);
 
-  Future<void> requestEmailVerification(String email) =>
-      _post('/api/v1/auth/email/verification/request', {'email': email.trim()});
+  Future<void> requestEmailVerification(String email) => _post(
+    '/api/v1/auth/email/verification/request',
+    {'email': normalizeEmail(email)},
+  );
 
   Future<void> confirmEmailVerification({
     required String email,
     required String code,
   }) => _post('/api/v1/auth/email/verification/confirm', {
-    'email': email.trim(),
+    'email': normalizeEmail(email),
     'code': code,
   });
 
   /// Always answers generically, so it never reveals whether the e-mail exists.
-  Future<void> requestPasswordReset(String email) =>
-      _post('/api/v1/auth/password/forgot', {'email': email.trim()});
+  Future<void> requestPasswordReset(String email) => _post(
+    '/api/v1/auth/password/forgot',
+    {'email': normalizeEmail(email)},
+  );
 
   Future<void> resetPassword({
     required String email,
     required String code,
     required String newPassword,
   }) => _post('/api/v1/auth/password/reset', {
-    'email': email.trim(),
+    'email': normalizeEmail(email),
     'code': code,
     'new_password': newPassword,
   });
@@ -301,7 +315,7 @@ class AuthApi {
     );
     if (response.statusCode != 200) {
       final error = _toException(response);
-      if (const {400, 401, 403}.contains(response.statusCode)) {
+      if (const {401, 403}.contains(response.statusCode)) {
         await _session.signOut();
       }
       throw error;

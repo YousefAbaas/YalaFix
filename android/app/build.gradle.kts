@@ -12,11 +12,11 @@ val keystoreProperties = Properties().apply {
     if (f.exists()) f.inputStream().use { load(it) }
 }
 val hasReleaseKey = keystoreProperties.containsKey("storeFile")
-val releasePackagingTasks = setOf("assembleRelease", "bundleRelease")
+val releasePackagingTaskPattern = Regex("^(assemble|bundle).*Release$")
 
 // Release APKs and bundles must never silently fall back to the debug key.
 gradle.taskGraph.whenReady {
-    if (!hasReleaseKey && allTasks.any { it.name in releasePackagingTasks }) {
+    if (!hasReleaseKey && allTasks.any { releasePackagingTaskPattern.matches(it.name) }) {
         throw GradleException("android/key.properties is missing - release builds require the YalaFix signing key. See docs/RELEASING.md")
     }
 }

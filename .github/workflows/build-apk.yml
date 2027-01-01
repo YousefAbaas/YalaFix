@@ -45,4 +45,4 @@ jobs:
           gh release delete demo --cleanup-tag --yes || true
           gh release create demo YalaFix-demo.apk --prerelease --target "${{ github.sha }}" \
             --title "YalaFix demo build" \
-            --notes "Demo build (DEMO_DATA=true, debug-signed, arm64). Commit ${{ github.sha }}."
+            --notes "Demo build (DEMO_DATA=true, signed with temporary demo key, arm64). Commit ${{ github.sha }}."

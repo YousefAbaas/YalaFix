@@ -8,14 +8,38 @@ import '../widgets.dart';
 import 'tech_chat_screen.dart';
 
 /// Conversations list (also used as a tab, hence [showBack]).
-class MessagesScreen extends StatelessWidget {
+class MessagesScreen extends StatefulWidget {
   final bool showBack;
   const MessagesScreen({super.key, this.showBack = true});
 
   @override
+  State<MessagesScreen> createState() => _MessagesScreenState();
+}
+
+class _MessagesScreenState extends State<MessagesScreen> {
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final conversations = SampleData(context.l10n).conversations;
-    final unread = conversations.where((c) => c.unread).length;
+    final all = SampleData(context.l10n).conversations;
+    final q = _query.trim().toLowerCase();
+    final conversations = q.isEmpty
+        ? all
+        : all
+            .where(
+              (c) =>
+                  c.tech.name.toLowerCase().contains(q) ||
+                  c.last.toLowerCase().contains(q),
+            )
+            .toList();
+    final unread = all.where((c) => c.unread).length;
     return Container(
       color: const Color(0xFFF1F2F8),
       child: SafeArea(
@@ -24,15 +48,25 @@ class MessagesScreen extends StatelessWidget {
             AppTopBar(
               context.l10n.conversationsTitle,
               badge: unread,
-              showBack: showBack,
+              showBack: widget.showBack,
             ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 10),
               child: TextField(
+                controller: _search,
+                onChanged: (v) => setState(() => _query = v),
                 decoration: InputDecoration(
                   hintText: context.l10n.searchHint,
                   hintStyle: const TextStyle(color: AppColors.hint, fontSize: 13),
-                  suffixIcon: const Icon(Icons.search_rounded, color: AppColors.hint),
+                  suffixIcon: _query.isEmpty
+                      ? const Icon(Icons.search_rounded, color: AppColors.hint)
+                      : IconButton(
+                          icon: const Icon(Icons.close_rounded, color: AppColors.hint),
+                          onPressed: () {
+                            _search.clear();
+                            setState(() => _query = '');
+                          },
+                        ),
                   filled: true,
                   fillColor: const Color(0xFFE9ECF3),
                   isDense: true,
@@ -146,30 +180,30 @@ class NotificationsScreen extends StatefulWidget {
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
   // TODO: load from the notifications endpoint.
-  late final _items = <(String, bool)>[
-    (context.l10n.sampleNotification, false),
-  ];
-
-  int get _unread => _items.where((e) => !e.$2).length;
+  final Set<int> _read = {};
 
   @override
   Widget build(BuildContext context) {
+    final items = <(String, bool)>[
+      (context.l10n.sampleNotification, _read.contains(0)),
+    ];
+    final unread = items.where((e) => !e.$2).length;
     return Scaffold(
       backgroundColor: const Color(0xFFF1F2F8),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppTopBar(context.l10n.notificationsTitle, badge: _unread),
+            AppTopBar(context.l10n.notificationsTitle, badge: unread),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
               child: PressScale(
                 child: FilledButton.icon(
-                  onPressed: _unread == 0
+                  onPressed: unread == 0
                       ? null
                       : () => setState(() {
-                          for (var i = 0; i < _items.length; i++) {
-                            _items[i] = (_items[i].$1, true);
+                          for (var i = 0; i < items.length; i++) {
+                            _read.add(i);
                           }
                         }),
                   icon: const Icon(Icons.done_rounded, size: 16),
@@ -188,7 +222,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
             ),
             Expanded(
-              child: _items.isEmpty
+              child: items.isEmpty
                   ? Center(
                       child: Text(
                         context.l10n.noNotifications,
@@ -198,7 +232,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   : ListView(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       children: [
-                        for (var i = 0; i < _items.length; i++)
+                        for (var i = 0; i < items.length; i++)
                           FadeSlideIn(
                             index: i,
                             child: AnimatedContainer(
@@ -206,7 +240,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               padding: const EdgeInsets.all(14),
                               margin: const EdgeInsets.only(bottom: 8),
                               decoration: BoxDecoration(
-                                color: _items[i].$2
+                                color: items[i].$2
                                     ? Colors.transparent
                                     : Colors.white,
                                 borderRadius: BorderRadius.circular(12),
@@ -216,17 +250,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 children: [
                                   Icon(
                                     Icons.notifications_none_rounded,
-                                    color: _items[i].$2
+                                    color: items[i].$2
                                         ? AppColors.hint
                                         : AppColors.primary,
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
-                                      _items[i].$1,
+                                      items[i].$1,
                                       style: TextStyle(
                                         fontSize: 13.5,
-                                        fontWeight: _items[i].$2
+                                        fontWeight: items[i].$2
                                             ? FontWeight.w400
                                             : FontWeight.w700,
                                       ),

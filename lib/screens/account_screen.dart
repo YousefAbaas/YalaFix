@@ -34,6 +34,7 @@ class AccountScreen extends StatefulWidget {
 class _AccountScreenState extends State<AccountScreen> {
   AuthUser? _current;
   bool _started = false;
+  bool _busy = false;
 
   @override
   void didChangeDependencies() {
@@ -53,7 +54,34 @@ class _AccountScreenState extends State<AccountScreen> {
       final fresh = await api.fetchProfile();
       if (mounted && fresh != null) setState(() => _current = fresh);
     } on ApiException {
-      // Offline or expired: keep what is saved.
+      // If a refresh rejection cleared the saved session, leave the shell;
+      // otherwise (offline / transient error) keep showing the cached profile.
+      final stillSignedIn = await api.restoreSession();
+      if (!mounted || stillSignedIn != null) return;
+      unawaited(
+        Navigator.of(context)
+            .pushAndRemoveUntil(appRoute(const WelcomeScreen()), (_) => false),
+      );
+    }
+  }
+
+  Future<void> _handleSignOut() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _signOut(context);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _handleLogoutAll() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _logoutAll(context);
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -61,14 +89,17 @@ class _AccountScreenState extends State<AccountScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final locale = LocaleScope.of(context).locale;
-    final orders = SampleData(l).orders;
-    final done = orders.where((o) => o.status == OrderStatus.done).length;
+    final orders = kDemoData ? SampleData(l).orders : null;
+    final done =
+        orders?.where((o) => o.status == OrderStatus.done).length ?? 0;
     final ongoing = orders
-        .where(
-          (o) =>
-              o.status != OrderStatus.done && o.status != OrderStatus.cancelled,
-        )
-        .length;
+            ?.where(
+              (o) =>
+                  o.status != OrderStatus.done &&
+                  o.status != OrderStatus.cancelled,
+            )
+            .length ??
+        0;
     const warranties = kDemoData ? 1 : 0;
     final headerHeight = MediaQuery.paddingOf(context).top + 204;
 
@@ -180,7 +211,7 @@ class _AccountScreenState extends State<AccountScreen> {
                           title: l.logoutAllTitle,
                           icon: Icons.devices_rounded,
                           trailing: const _Chevron(),
-                          onTap: () => _logoutAll(context),
+                          onTap: _busy ? () {} : _handleLogoutAll,
                         ),
                       ],
                     ),
@@ -191,7 +222,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   index: 4,
                   child: _LogoutButton(
                     label: l.logout,
-                    onTap: () => _signOut(context),
+                    onTap: _busy ? null : _handleSignOut,
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -605,7 +636,7 @@ class _Chevron extends StatelessWidget {
 
 class _LogoutButton extends StatelessWidget {
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   const _LogoutButton({required this.label, required this.onTap});
 
   @override
@@ -615,7 +646,9 @@ class _LogoutButton extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
-      child: Container(
+      child: Opacity(
+        opacity: onTap == null ? 0.6 : 1,
+        child: Container(
         height: 52,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -637,6 +670,7 @@ class _LogoutButton extends StatelessWidget {
           ],
         ),
       ),
+    ),
     ),
   );
 }

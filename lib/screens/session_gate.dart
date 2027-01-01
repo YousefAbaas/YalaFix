@@ -34,7 +34,10 @@ class _SessionGateState extends State<SessionGate> {
             body: AppLoadingView(),
           );
         }
-        return snapshot.data == null ? const OnboardingScreen() : const MainShell();
+        final user = snapshot.data;
+        return user == null
+            ? const OnboardingScreen()
+            : MainShell(userName: user.fullName);
       },
     );
   }

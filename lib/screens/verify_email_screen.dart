@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/auth/auth_api.dart';
 import '../core/auth/auth_error_text.dart';
 import '../core/auth/auth_scope.dart';
+import '../core/security/attempt_limiter.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -35,6 +36,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   static const _cooldownSeconds = 30;
 
   final _code = TextEditingController();
+  final _limiter = AttemptLimiter();
   Timer? _timer;
   bool _busy = false;
   bool _verified = false;
@@ -72,6 +74,12 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     final l = context.l10n;
     final auth = AuthScope.of(context);
     final navigator = Navigator.of(context);
+    if (_limiter.isLocked) {
+      setState(
+        () => _err = l.errTooManyAttempts(_limiter.remaining.inSeconds),
+      );
+      return;
+    }
     if (_code.text.length != 6) {
       setState(() => _err = l.errOtpLength);
       return;
@@ -86,12 +94,16 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
           email: widget.email,
           code: _code.text,
         );
+        _limiter.reset();
         _verified = true;
       }
       await auth.login(email: widget.email, password: widget.password);
       if (!mounted) return;
       navigator.pop(true);
     } on ApiException catch (e) {
+      if (!_verified && (e.code == 'token_invalid' || e.statusCode == 400 || e.statusCode == 401)) {
+        _limiter.registerFailure();
+      }
       if (mounted) setState(() => _err = authErrorText(l, e));
     } finally {
       if (mounted) setState(() => _busy = false);

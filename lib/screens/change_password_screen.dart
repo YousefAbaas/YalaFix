@@ -51,8 +51,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         newPassword: _next.text,
       );
       if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
       navigator.pop();
-      showMsg(context, l.passwordUpdated);
+      messenger.showSnackBar(SnackBar(content: Text(l.passwordUpdated)));
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {

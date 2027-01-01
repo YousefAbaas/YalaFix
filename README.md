@@ -95,7 +95,7 @@ docs/screenshots/      UI design previews used in this README
 
 ## Security
 - Secrets and tokens only go through `SecureStore` (Keychain / Android Keystore) - `lib/core/security/secure_store.dart`; never SharedPreferences or logs.
-- Password policy (8+ characters, letters and digits, no common passwords, not the e-mail name), e-mail normalisation, chat/name sanitising (control and bidi-override characters stripped), and a client-side attempt limiter for code entry. These are UX guards: **the backend must enforce the same rules and the real rate limit.**
+- Password policy (10+ characters, letters and digits, no common passwords, not the e-mail name), e-mail normalisation, chat/name sanitising (control and bidi-override characters stripped), and a client-side attempt limiter for code entry. These are UX guards: **the backend must enforce the same rules and the real rate limit.**
 - Android: backup disabled, cleartext HTTP blocked, system CAs only, R8 shrinking on release. iOS: no ATS exceptions, privacy manifest included.
 - No analytics, ads or crash-reporting SDK; fonts are bundled (no runtime downloads).
 

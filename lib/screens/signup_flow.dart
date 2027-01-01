@@ -85,7 +85,7 @@ class _SignupFlowState extends State<SignupFlow> {
     final l = context.l10n;
     final auth = AuthScope.of(context);
     final navigator = Navigator.of(context);
-    final email = _email.text.trim();
+    final email = normalizeEmail(_email.text);
     final password = _pass.text;
     if (_registeredEmail == email && _registeredPassword != password) {
       // The account already exists with the first password; signing in after
@@ -143,7 +143,7 @@ class _SignupFlowState extends State<SignupFlow> {
       Navigator.of(context).pushReplacement(
         appRoute(
           PermissionsScreen(
-            userName: sanitizeChatText(_name.text, maxLength: 60),
+            userName: sanitizeChatText(_name.text, maxLength: 150),
           ),
         ),
       );

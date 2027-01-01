@@ -28,22 +28,13 @@ class _TechChatScreenState extends State<TechChatScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
   // TODO: load/stream from the backend (WebSocket/Firebase) instead of mock text.
-  late final List<_Msg> _msgs = [
-    _Msg(
-      context.l10n.sampleChatMsg1,
-      mine: false,
-      time: context.l10n.sampleTime1145,
-    ),
-    _Msg(
-      context.l10n.sampleChatMsg2,
-      mine: true,
-      time: context.l10n.sampleTime1146,
-    ),
-    _Msg(
-      context.l10n.sampleChatMsg3,
-      mine: false,
-      time: context.l10n.sampleTime1146,
-    ),
+  final List<_Msg> _sent = [];
+
+  List<_Msg> _messages(AppLocalizations l) => [
+    _Msg(l.sampleChatMsg1, mine: false, time: l.sampleTime1145),
+    _Msg(l.sampleChatMsg2, mine: true, time: l.sampleTime1146),
+    _Msg(l.sampleChatMsg3, mine: false, time: l.sampleTime1146),
+    ..._sent,
   ];
 
   void _send() {
@@ -51,7 +42,7 @@ class _TechChatScreenState extends State<TechChatScreen> {
     if (t.isEmpty) return;
     setState(
       () =>
-          _msgs.add(_Msg(t, mine: true, time: TimeOfDay.now().format(context))),
+          _sent.add(_Msg(t, mine: true, time: TimeOfDay.now().format(context))),
     );
     _input.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -230,12 +221,12 @@ class _TechChatScreenState extends State<TechChatScreen> {
                   children: [
                     if (widget.reportId != null)
                       FadeSlideIn(child: _reportCard()),
-                    for (var i = 0; i < _msgs.length; i++)
+                    for (final (i, msg) in _messages(context.l10n).indexed)
                       FadeSlideIn(
-                        key: ObjectKey(_msgs[i]),
+                        key: ValueKey(i),
                         index: i + 1,
                         dy: 10,
-                        child: _bubble(_msgs[i]),
+                        child: _bubble(msg),
                       ),
                   ],
                 ),

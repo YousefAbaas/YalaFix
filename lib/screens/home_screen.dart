@@ -380,8 +380,10 @@ class _SectionHeader extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
-                  Icons.arrow_circle_left_outlined,
+                Icon(
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.arrow_circle_left_outlined
+                      : Icons.arrow_circle_right_outlined,
                   size: 16,
                   color: AppColors.ink,
                 ),
