@@ -56,3 +56,20 @@ GoogleService-Info.plist
 
 # Obfuscation symbols are archived per release outside git
 symbols/
+
+# Node / workspace wrapper artifacts
+node_modules/
+**/node_modules/
+.aistudio/
+
+# Android Gradle local build/report output
+/android/build/
+android/.gradle/
+
+# Local Windows diagnostic scripts & log dumps
+core_diag_*/
+heal_logs_*/
+run_logs_*/
+git_sync_*.txt
+yalafix_session_updates.zip
+apply_yalafix_updates.ps1

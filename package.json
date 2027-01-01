@@ -3,9 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "workspaces": [
-    "web-client"
-  ],
   "scripts": {
     "dev": "bun run --cwd web-client dev",
     "build": "bun run --cwd web-client build",
