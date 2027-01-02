@@ -237,11 +237,11 @@ class _Header extends StatelessWidget {
                   Container(
                     width: 9,
                     height: 9,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: isActive
-                        ? const Color(0xFF12B59D)
-                        : AppColors.okGreen,
+                          ? const Color(0xFF12B59D)
+                          : AppColors.okGreen,
                     ),
                   ),
                   const SizedBox(width: 8),
