@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n/l10n.dart';
 import 'theme.dart';
+import 'widgets/ai_energy_visualizer.dart';
 
 /// The app's loading indicator: a gear that turns one tooth at a time, instead
 /// of the generic circular spinner. YalaFix is about home repairs, so the wait
@@ -75,7 +76,7 @@ class AppLoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AppLoader(size: size),
+          AiEnergyVisualizer(size: size * 2.1),
           if (label != null) ...[
             const SizedBox(height: 12),
             Text(

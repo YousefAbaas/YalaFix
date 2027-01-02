@@ -4,6 +4,7 @@ import '../animations.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../widgets/ai_energy_visualizer.dart';
 import '../art.dart';
 import 'language_sheet.dart';
 import 'login_screen.dart';
@@ -28,9 +29,20 @@ class WelcomeScreen extends StatelessWidget {
                   const FadeSlideIn(
                     dy: 24,
                     duration: Duration(milliseconds: 600),
-                    child: PopIn(child: AppLogo(height: 150)),
+                    child: PopIn(
+                      child: SizedBox.square(
+                        dimension: 224,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            AiEnergyVisualizer(size: 224),
+                            AppLogo(height: 132),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 90),
+                  const SizedBox(height: 52),
                   FadeSlideIn(
                     index: 2,
                     child: PrimaryButton(

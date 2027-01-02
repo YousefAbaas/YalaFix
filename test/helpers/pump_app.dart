@@ -14,6 +14,13 @@ Future<LocaleController> pumpApp(
 }) async {
   tester.platformDispatcher.localesTestValue = device;
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+  // App-flow tests use pumpAndSettle. Keep decorative infinite animations
+  // static here; dedicated motion tests cover the animated behaviour.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
   final controller = LocaleController(MemoryLocaleStore(savedLanguage));
   await tester.pumpWidget(YalaFixApp(localeController: controller, auth: auth));
   await tester.pumpAndSettle();
