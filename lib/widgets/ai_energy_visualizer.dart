@@ -105,22 +105,8 @@ class _EnergyPainter extends CustomPainter {
     final pulse = 0.96 + 0.035 * math.sin(phase * math.pi * 2);
     final radius = side * 0.345 * pulse;
 
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = const Color(0xFF02040A),
-    );
-
-    final backdrop = RadialGradient(
-      colors: [
-        _blue.withValues(alpha: active ? 0.19 : 0.12),
-        const Color(0xFF02040A),
-      ],
-    ).createShader(Rect.fromCircle(center: center, radius: side * 0.52));
-    canvas.drawCircle(
-      center,
-      side * 0.52,
-      Paint()..shader = backdrop,
-    );
+    // Keep the canvas transparent so the energy ring blends into the
+    // welcome screen background without a dark circular frame.
 
     final ringRect = Rect.fromCircle(center: center, radius: radius);
     final ringShader = const SweepGradient(
