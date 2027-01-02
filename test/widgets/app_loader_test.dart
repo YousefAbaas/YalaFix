@@ -19,7 +19,7 @@ void main() {
   testWidgets('the full-screen energy loader announces Loading', (tester) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -32,7 +32,6 @@ void main() {
     expect(find.byType(AiEnergyVisualizer), findsOneWidget);
     semantics.dispose();
   });
-
 
   testWidgets('the gear turns and announces "Loading"', (tester) async {
     final semantics = tester.ensureSemantics();
