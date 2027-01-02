@@ -58,8 +58,8 @@ class _AppLoaderState extends State<AppLoader>
   );
 }
 
-/// A centred [AppLoader] for whole-screen waits. It fades in after a short
-/// delay so loads that finish quickly do not flash a gear.
+/// A centred, branded indicator for whole-screen waits. It fades in after a
+/// short delay so loads that finish quickly do not flash the animation.
 class AppLoadingView extends StatelessWidget {
   final double size;
   final String? label;
@@ -76,7 +76,11 @@ class AppLoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AiEnergyVisualizer(size: size * 2.1),
+          Semantics(
+            label: label ?? context.l10n.loading,
+            liveRegion: true,
+            child: AiEnergyVisualizer(size: size * 2.1),
+          ),
           if (label != null) ...[
             const SizedBox(height: 12),
             Text(
