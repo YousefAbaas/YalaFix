@@ -11,6 +11,7 @@ import '../core/emergency/dialer.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../widgets/ai_energy_visualizer.dart';
 import 'report_screen.dart';
 import 'technicians_screen.dart';
 
@@ -146,7 +147,10 @@ class _AiChatScreenState extends State<AiChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            _Header(onMenu: () => _scaffold.currentState?.openDrawer()),
+            _Header(
+              onMenu: () => _scaffold.currentState?.openDrawer(),
+              isActive: _typing,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,
@@ -182,7 +186,8 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
 class _Header extends StatelessWidget {
   final VoidCallback onMenu;
-  const _Header({required this.onMenu});
+  final bool isActive;
+  const _Header({required this.onMenu, required this.isActive});
 
   Widget _box(IconData icon, VoidCallback onTap, {TextDirection? dir}) =>
       Pressable(
@@ -212,22 +217,7 @@ class _Header extends StatelessWidget {
     ),
     child: Row(
       children: [
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.white,
-            border: Border.all(color: AppColors.ink, width: 1.5),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Image.asset(
-            'assets/images/assistant_bot.png',
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) =>
-                const Icon(Icons.smart_toy_rounded, color: AppColors.primary, size: 26),
-          ),
-        ),
+        AiEnergyVisualizer(size: 46, active: isActive),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
@@ -249,7 +239,9 @@ class _Header extends StatelessWidget {
                     height: 9,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.okGreen,
+                      color: isActive
+                        ? const Color(0xFF12B59D)
+                        : AppColors.okGreen,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -325,75 +317,29 @@ class _Bubble extends StatelessWidget {
   }
 }
 
-class _TypingBubble extends StatefulWidget {
+class _TypingBubble extends StatelessWidget {
   const _TypingBubble();
-  @override
-  State<_TypingBubble> createState() => _TypingBubbleState();
-}
-
-class _TypingBubbleState extends State<_TypingBubble>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1000),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (reduceMotion(context)) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.chatTeal,
-        borderRadius: BorderRadius.circular(14),
+      padding: const EdgeInsets.all(5),
+      decoration: const BoxDecoration(
+        color: Color(0xFF02040A),
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x551E4D9B),
+            blurRadius: 22,
+            spreadRadius: 1,
+          ),
+        ],
       ),
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (_, __) => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < 3; i++)
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 2.5),
-                width: 8,
-                height: 8,
-                transform: Matrix4.translationValues(
-                  0,
-                  -4 * _wave((_c.value - i * 0.16) % 1.0),
-                  0,
-                ),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withAlpha(
-                    (140 + 115 * _wave((_c.value - i * 0.16) % 1.0)).round(),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+      child: const AiEnergyVisualizer(size: 96, active: true),
     ),
   );
-
-  // 0 -> 1 -> 0 bump during the first half of the cycle.
-  double _wave(double t) => t < 0.5 ? Curves.easeInOut.transform(t * 2) : 0;
 }
 
 class _DiagnosisView extends StatelessWidget {
